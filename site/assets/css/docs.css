@@ -190,6 +190,7 @@
 .docs-table-wide :is(th, td):nth-child(2) { min-width: 11em; }
 .docs-table-wide :is(th, td):nth-child(3) { min-width: 94px; }
 .docs-table-wide td:nth-child(n + 4) { white-space: nowrap; }
+.docs-table td.bom-purchase-link { min-inline-size: 13em; white-space: normal; }
 .docs-article img { height: auto; border-radius: 6px; }
 .docs-table img { display: inline-block; }
 .docs-table td a { white-space: normal; }
