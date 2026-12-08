@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Connect, calibrate, and operate MM-Hand with the desktop console.">
+  <title>Desktop Software Guide | MM-Hand</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=standalone">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script src="../assets/js/main-v3.js?v=20261118-next" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="docs-skip-link" href="#guide">Skip to document</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab homepage">
+        <img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a class="active" href="../doc.html">Docs</a>
+        <a href="../#contact">Contact</a>
+        <a href="../order.html">Order</a>
+        <a href="../team.html">Team</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-shell docs-layout">
+    <details class="docs-toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+          <ol role="list">
+            <li><a href="#connect-and-test-the-hand"><span class="docs-number">1</span> <span>Connect and test the hand</span></a>
+              <ol role="list">
+                <li><a href="#install-once"><span class="docs-number">1.1</span> <span>Install once</span></a></li>
+                <li><a href="#open-the-console-and-connect-p4"><span class="docs-number">1.2</span> <span>Open the console and connect P4</span></a></li>
+                <li><a href="#move-one-joint-and-stop"><span class="docs-number">1.3</span> <span>Move one joint and stop</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#calibrate-the-hand"><span class="docs-number">2</span> <span>Calibrate the hand</span></a>
+              <ol role="list">
+                <li><a href="#motor-ids-and-renumbering"><span class="docs-number">2.1</span> <span>Motor IDs and renumbering</span></a></li>
+                <li><a href="#tactile-sensor-ids-and-mapping"><span class="docs-number">2.2</span> <span>Tactile sensor IDs and mapping</span></a></li>
+                <li><a href="#capture-the-joint-endpoints"><span class="docs-number">2.3</span> <span>Capture the joint endpoints</span></a></li>
+                <li><a href="#refine-fingertip-contact-optional"><span class="docs-number">2.4</span> <span>Refine fingertip contact (optional)</span></a></li>
+                <li><a href="#run-the-motor-sweep"><span class="docs-number">2.5</span> <span>Run the motor sweep</span></a></li>
+                <li><a href="#restore-a-saved-calibration"><span class="docs-number">2.6</span> <span>Restore a saved calibration</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#camera-and-glove-teleoperation"><span class="docs-number">3</span> <span>Camera and glove teleoperation</span></a>
+              <ol role="list">
+                <li><a href="#install-tracking"><span class="docs-number">3.1</span> <span>Install tracking</span></a></li>
+                <li><a href="#preview-the-left-hand"><span class="docs-number">3.2</span> <span>Preview the left hand</span></a></li>
+                <li><a href="#drive-the-tested-hand"><span class="docs-number">3.3</span> <span>Drive the tested hand</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#agilex-arm-with-pico"><span class="docs-number">4</span> <span>AgileX arm with PICO</span></a>
+              <ol role="list">
+                <li><a href="#prepare-the-arm-console"><span class="docs-number">4.1</span> <span>Prepare the arm console</span></a></li>
+                <li><a href="#match-the-simulated-and-physical-base"><span class="docs-number">4.2</span> <span>Match the simulated and physical base</span></a></li>
+                <li><a href="#connect-follow-and-stop"><span class="docs-number">4.3</span> <span>Connect, follow and stop</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#desktop-software-reference"><span class="docs-number">5</span> <span>Desktop software reference</span></a>
+              <ol role="list">
+                <li><a href="#connection-and-motion"><span class="docs-number">5.1</span> <span>Connection and motion</span></a></li>
+                <li><a href="#ros-2"><span class="docs-number">5.2</span> <span>ROS 2</span></a></li>
+                <li><a href="#arm-and-headset"><span class="docs-number">5.3</span> <span>Arm and headset</span></a></li>
+                <li><a href="#recording-and-diagnostics"><span class="docs-number">5.4</span> <span>Recording and diagnostics</span></a></li>
+                <li><a href="#versions-and-files"><span class="docs-number">5.5</span> <span>Versions and files</span></a></li>
+              </ol>
+            </li>
+          </ol>
+      </nav>
+    </details>
+
+    <article class="docs-article" aria-labelledby="guide">
+      <header>
+        <a class="docs-back" href="../doc.html">← All docs</a>
+        <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Desktop Software Guide</span></h1>
+      </header>
+
+      <p>The hand console runs in a browser on the Linux computer connected to the left MM-Hand 1.5. Choose a section for your task.</p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Section</th>
+<th scope="col">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#connect-and-test-the-hand">1. Connect and test the hand</a></td>
+<td>Install the core console, connect the P4, and move one joint.</td>
+</tr>
+<tr>
+<td><a href="#calibrate-the-hand">2. Calibrate the hand</a></td>
+<td>Verify motor IDs and tactile module mapping, then calibrate the hand or restore a saved calibration.</td>
+</tr>
+<tr>
+<td><a href="#camera-and-glove-teleoperation">3. Camera and glove teleoperation</a></td>
+<td>Drive a tested hand with a camera or a MANUS glove.</td>
+</tr>
+<tr>
+<td><a href="#agilex-arm-with-pico">4. AgileX arm with PICO</a></td>
+<td>Operate an AgileX Nero arm with a PICO controller.</td>
+</tr>
+<tr>
+<td><a href="#desktop-software-reference">5. Desktop software reference</a></td>
+<td>Troubleshoot connections, inspect recordings, and check software versions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h2 id="connect-and-test-the-hand" tabindex="-1"><span class="docs-anchor-alias" id="1-connect-and-test-the-hand" aria-hidden="true"></span><span class="docs-number">1</span> Connect and test the hand</h2>
+
+      <p>Use the core console for this test. You need the assembled left hand, its power supply, a USB data cable and an Ubuntu 24.04 computer. The hand's P4 and S3 firmware must match core revision <code>2086495</code>. Feetech servos require firmware 3.10 or later.</p>
+
+      <h3 id="install-once" tabindex="-1"><span class="docs-number">1.1</span> Install once</h3>
+
+      <p>Open a terminal. These commands place the core software in your home folder.</p>
+
+      <pre tabindex="0"><code class="language-bash">sudo apt update
+sudo apt install -y git usbutils python3.12-venv libegl1 libopengl0
+cd ~
+git clone https://github.com/mm-hand/mmhand-core-software.git
+cd ~/mmhand-core-software
+git checkout 2086495
+git rev-parse --short HEAD
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r desktop/requirements.txt pillow scipy
+python -c "import serial, numpy, cv2, nicegui, PIL, scipy; print('Python deps OK')"
+sudo usermod -aG dialout "$USER"
+</code></pre>
+
+      <p><strong>Expected:</strong> the revision starts with <code>2086495</code> and Python prints <code>Python deps OK</code>. Log out of Ubuntu and back in. Run <code>id -nG</code> in a new terminal and check for <code>dialout</code>.</p>
+
+      <h3 id="open-the-console-and-connect-p4" tabindex="-1"><span class="docs-number">1.2</span> Open the console and connect P4</h3>
+
+      <pre tabindex="0"><code class="language-bash">cd ~/mmhand-core-software
+source .venv/bin/activate
+python run.py --no-ros2
+</code></pre>
+
+      <p>Open the URL printed in the terminal. Leave the terminal running. <strong>Expected:</strong> the browser opens <code>MM-Hand Console</code>. Offline badges show <code>UNKNOWN</code>, as in the figures below.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-overview.png" width="1000" alt="MM-Hand console top bar, status badges, and tabs." height="139" loading="lazy" decoding="async"><figcaption>Figure 3. Console top bar: device pickers, Errors, Save Data, STOP. The status badges and page tabs sit below the bar. Screenshots were taken without a hand connected, so states show UNKNOWN.</figcaption></figure>
+
+      <p>1 P4 device and Connect · 2 S3 device and Connect · 3 palm camera and Connect · 4 Errors · 5 Save Data · 6 STOP.</p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.2.'">
+<li>Support the hand, clear the fingers and locate <strong>■ STOP</strong>. Power the hand and connect the computer to the <strong>P4 native USB</strong> port.</li>
+<li>In the top bar, select the P4 serial device and click its <strong>Connect</strong> button. <strong>Expected:</strong> the button changes to <code>Disconnect</code> and <code>Online · Rx age</code> refreshes. If it stays blank or stale, use the <a href="#connection-and-motion">connection checks</a>.</li>
+<li>Check calibration. For a new hand, changed tendons or motors, missing calibration, or unresolved warnings, follow <a href="#calibrate-the-hand">Calibrate the hand</a> before enabling control. For a hand with its verified calibration loaded, check the tested joint is <code>READY</code> and its feedback is live.</li>
+</ol>
+
+      <h3 id="move-one-joint-and-stop" tabindex="-1"><span class="docs-number">1.3</span> Move one joint and stop</h3>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-feedback-control.png" width="900" alt="Feedback Control detail: top buttons and the CMC joint row." height="376" loading="lazy" decoding="async"><figcaption>Figure 7. Feedback Control detail: top buttons and one complete joint row (CMC J20). The other joints use the same layout.</figcaption></figure>
+
+      <p>1 ENABLE Selected · 2 ENABLE All · 3 Send Selected · 4 ROS2 INPUT · 5 joint checkbox · 6 per-joint readouts (Enc, Current, ROS2 Target, Raw, Control ABS) · 7 Target field and slider (releasing the slider sends) · 8 Send · 9 Min/Max range.</p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.3.'">
+<li>Open <strong>Control → Feedback Control</strong>. Tick <strong>one joint</strong> (⑤), then click <strong>ENABLE Selected</strong> (①). <strong>Expected:</strong> that row shows <code>ENABLED</code>, mode shows <code>FEEDBACK</code> and the hand holds its pose.</li>
+<li>Read <strong>Current</strong> (⑥), the measured angle in degrees. Enter a nearby angle inside the row's <strong>Min/Max</strong> limits (⑨) in <strong>Target (°)</strong> (⑦). Click that row's <strong>Send</strong> (⑧). The slider also sends on release.</li>
+<li><strong>Expected:</strong> the selected joint moves smoothly and <code>Current</code> approaches the target. If motion is unexpected, feedback stops updating, or a fault appears, click <strong>■ STOP</strong> and inspect <strong>Errors</strong>.</li>
+<li>Click <strong>■ STOP</strong> to end the test. <strong>Expected:</strong> motion stops and the stop latches. When finished, press <code>Ctrl+C</code> in the core terminal and power off the hand. Closing the browser alone leaves the console running.</li>
+</ol>
+
+      <p>To drive the tested hand from a camera or glove, continue to <a href="#camera-and-glove-teleoperation">Camera and glove teleoperation</a>.</p>
+
+      <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-anchor-alias" id="2-calibrate-the-hand" aria-hidden="true"></span><span class="docs-number">2</span> Calibrate the hand</h2>
+
+      <p>Use this procedure for a new hand or after motor replacement, tendon work or loss of calibration. Start with the <a href="#open-the-console-and-connect-p4">P4 connected</a>, the hand supported and the console idle. If you have a verified bundle for this specific hand and its current mechanism, see <a href="#restore-a-saved-calibration">Restore a saved calibration</a>.</p>
+
+      <p>On a new or serviced hand, check <a href="#motor-ids-and-renumbering">motor IDs</a> and <a href="#tactile-sensor-ids-and-mapping">tactile module positions</a> as needed before capturing joint endpoints. If both have already been verified, go straight to <a href="#capture-the-joint-endpoints">Capture the joint endpoints</a>.</p>
+
+      <h3 id="motor-ids-and-renumbering" tabindex="-1"><span class="docs-number">2.1</span> Motor IDs and renumbering</h3>
+
+      <p>Renumbering changes a Feetech <strong>servo ID</strong>. Use the fixed joint and tendon assignments below to identify each motor before changing its address. Check the IDs when a servo was replaced or rewired, a scan does not return 27 servos, a motor is missing, or a renumber was interrupted.</p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">What it is</th>
+<th scope="col">Where to see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joint <code>J00</code>–<code>J20</code></td>
+<td>One controlled degree of freedom. The hand has 21 joints.</td>
+<td>Calibration and Control rows, Plot</td>
+</tr>
+<tr>
+<td>Motor <code>M00</code>–<code>M26</code></td>
+<td>Product motor channel and tendon direction. The hand has 27 motors; abduction/adduction and thumb CMC joints use two motors. The joint binding is fixed.</td>
+<td>Motor Calibration, Direct Control, Diagnostics, CSV</td>
+</tr>
+<tr>
+<td>Servo ID</td>
+<td>Feetech address on a servo bus, 0–252. The product target for <code>M00</code>–<code>M26</code> is ID 0–26.</td>
+<td><code>Current ID</code> and <code>New ID</code> in Renumber Motor</td>
+</tr>
+<tr>
+<td>BUS0–BUS3</td>
+<td>Four 1 Mbaud servo UART buses. The P4 discovers which bus each servo answers on at startup. The bus is not part of the product motor map.</td>
+<td><code>BUS</code> column after a scan, Diagnostics routes, motor firmware warning</td>
+</tr>
+<tr>
+<td>Assembly target ID</td>
+<td>The number in the in-app joint-motor diagram. For the product binding it equals the motor number M.</td>
+<td>Figure 17</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>A product motor is controlled only while it answers at its target ID 0–26. The maintenance dialog accepts IDs up to 252, but addresses above 26 are outside the product control mapping. A complete hand has 27 servos at the 27 target IDs.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-renumber-controls.png" width="900" alt="Renumber Motor controls." height="523" loading="lazy" decoding="async"><figcaption>Figure 16. Settings → Renumber Motor: scan buttons, warning, ID table header and Buzz note. The capture is offline; the BUS / Current ID / New ID rows appear after a scan.</figcaption></figure>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-joint-motor-ids.png" width="900" alt="In-app joint-motor designation diagram." height="506" loading="lazy" decoding="async"><figcaption>Figure 17. Joint-motor designation diagram from Settings → Renumber Motor. Its numbers are assembly target IDs; the tendon labels map them to joints. The diagram does not show BUS numbers.</figcaption></figure>
+
+      <p>The diagram's numbers match the joint-motor table below and the product binding in <code>desktop/resources/config/robot_model.json</code>. Use it to identify a physical motor before assigning a target ID.</p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Joint</th>
+<th scope="col">Motor(s)</th>
+<th scope="col">Finger</th>
+<th scope="col">Tendon / function</th>
+<th scope="col">Target servo ID(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J00</code></td>
+<td><code>M00</code>, <code>M01</code></td>
+<td>Pinky</td>
+<td>AA radial, AA ulnar</td>
+<td>0, 1</td>
+</tr>
+<tr>
+<td><code>J01</code></td>
+<td><code>M02</code></td>
+<td>Pinky</td>
+<td>MCP-FE</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>J02</code></td>
+<td><code>M03</code></td>
+<td>Pinky</td>
+<td>PIP</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>J03</code></td>
+<td><code>M04</code></td>
+<td>Pinky</td>
+<td>DIP</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>J04</code></td>
+<td><code>M05</code>, <code>M06</code></td>
+<td>Ring</td>
+<td>AA radial, AA ulnar</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td><code>J05</code></td>
+<td><code>M07</code></td>
+<td>Ring</td>
+<td>MCP-FE</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>J06</code></td>
+<td><code>M08</code></td>
+<td>Ring</td>
+<td>PIP</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>J07</code></td>
+<td><code>M09</code></td>
+<td>Ring</td>
+<td>DIP</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>J08</code></td>
+<td><code>M10</code>, <code>M11</code></td>
+<td>Middle</td>
+<td>AA radial, AA ulnar</td>
+<td>10, 11</td>
+</tr>
+<tr>
+<td><code>J09</code></td>
+<td><code>M12</code></td>
+<td>Middle</td>
+<td>MCP-FE</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>J10</code></td>
+<td><code>M13</code></td>
+<td>Middle</td>
+<td>PIP</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>J11</code></td>
+<td><code>M14</code></td>
+<td>Middle</td>
+<td>DIP</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>J12</code></td>
+<td><code>M15</code>, <code>M16</code></td>
+<td>Index</td>
+<td>AA radial, AA ulnar</td>
+<td>15, 16</td>
+</tr>
+<tr>
+<td><code>J13</code></td>
+<td><code>M17</code></td>
+<td>Index</td>
+<td>MCP-FE</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>J14</code></td>
+<td><code>M18</code></td>
+<td>Index</td>
+<td>PIP</td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>J15</code></td>
+<td><code>M19</code></td>
+<td>Index</td>
+<td>DIP</td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>J16</code></td>
+<td><code>M20</code>, <code>M21</code></td>
+<td>Thumb</td>
+<td>AA tendon pair</td>
+<td>20, 21</td>
+</tr>
+<tr>
+<td><code>J17</code></td>
+<td><code>M22</code></td>
+<td>Thumb</td>
+<td>MCP-FE</td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>J18</code></td>
+<td><code>M23</code></td>
+<td>Thumb</td>
+<td>PIP</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>J19</code></td>
+<td><code>M24</code></td>
+<td>Thumb</td>
+<td>DIP</td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>J20</code></td>
+<td><code>M25</code>, <code>M26</code></td>
+<td>Thumb</td>
+<td>CMC tendon pair</td>
+<td>25, 26</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p><strong>BUS assignment is not fixed in software.</strong> The P4 learns it by scanning the four buses at startup, so it depends on the harness on your hand. Read it from the <code>BUS</code> column after a scan, from <strong>Diagnostics → Routes</strong>, or from a motor firmware warning such as <code>M02 / BUS0 / ID2</code>. Record the 27 BUS values for your hand; they are not shown in Figure 17.</p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.1.'">
+<li><strong>Prepare the hand.</strong> Support the hand and clear its travel. Power it, connect the P4 and wait for <code>Online · Rx age</code> to change. Open <strong>Settings → Renumber Motor</strong>. <strong>Expected:</strong> both Scan buttons are enabled, and the status line no longer asks you to connect P4.</li>
+<li><strong>Run the quick scan.</strong> Click <strong>Scan (0–30)</strong>. <strong>Expected:</strong> progress reaches <code>124/124</code>, then <code>Found 27 servos.</code> on a complete hand, and 27 rows appear with <code>BUS</code>, current ID, <strong>New ID</strong> and <strong>Buzz</strong>.</li>
+<li><strong>Run the full scan when needed.</strong> Click <strong>Scan (0–253)</strong> if a servo is missing, an ID may be above 30, or a servo was found at 253. <strong>Expected:</strong> progress reaches <code>1016/1016</code>. Each responding BUS/ID address produces one row. Multiple motors sharing that address can appear as one row.</li>
+<li><strong>Identify one motor at a time.</strong> Hold <strong>Buzz</strong> on a row and watch the hand. <strong>Expected:</strong> that servo moves about 11.25° towards tendon release and back; other servos stay still. Use Figure 17 and the table to name the physical joint and tendon.</li>
+<li><strong>Separate duplicate IDs.</strong> If more than one servo responds to a single <strong>Buzz</strong> command, treat that BUS/ID as a suspected duplicate. Power down before changing connections. Isolate and identify each servo, then scan and assign its correct ID separately. Power down before reconnecting the full hand and rescan.</li>
+<li><strong>Enter target IDs.</strong> Set each row's <strong>New ID</strong> to the M number for that physical motor. <strong>Expected:</strong> targets are 0–26, each target is used once, and all 27 rows have a value.</li>
+<li><strong>Renumber.</strong> Click <strong>Renumber All</strong>. <strong>Expected:</strong> the status shows <code>Renumbering step i/n: BUSb IDold → IDnew</code>, then <code>Motor IDs verified.</code> If the console reports a failure or missing motors, use the full scan to verify the current addresses before retrying.</li>
+<li><strong>Rescan and confirm.</strong> Run <strong>Scan (0–30)</strong> again. <strong>Expected:</strong> <code>Found 27 servos.</code>; one row per target ID 0–26; no duplicate BUS/ID; no missing or unexpected servo.</li>
+<li><strong>Recalibrate before control.</strong> An ID change invalidates the motor calibration and coordinate references for the affected product IDs. Check that the saved manual joint endpoints are still valid before the motor sweep. Run <a href="#run-the-motor-sweep"><strong>Motor Calibration</strong></a> for the affected joints and repeat the single-joint test.</li>
+</ol>
+
+      <ul>
+<li>New IDs must be integers 0–252 and unique across all four buses. The console rejects a target already present on another bus. 253 is a temporary address used during ID exchanges; do not assign it.</li>
+<li>The P4 firmware must support the ID maintenance protocol and must not be stopped or controlled by another owner. A handshake failure usually means the console and P4 firmware do not match.</li>
+<li><strong>Buzz moves servos.</strong> Keep hands and cables clear; releasing the button lets the current pulse finish. Servos sharing BUS and ID move together.</li>
+<li>If renumbering fails or the console loses the P4 during the operation, power down, reconnect and run <strong>Scan (0–253)</strong> before changing anything else.</li>
+</ul>
+
+      <h3 id="tactile-sensor-ids-and-mapping" tabindex="-1"><span class="docs-number">2.2</span> Tactile sensor IDs and mapping</h3>
+
+      <p>The console maps 15 tactile modules to the left hand. In revision <code>2086495</code>, use <strong>Plot → Hand</strong> to identify modules and verify their positions. The desktop console has no tactile ID editor.</p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Finger</th>
+<th scope="col">Tip (T)</th>
+<th scope="col">Distal pad (D)</th>
+<th scope="col">Proximal pad (P)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pinky</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Ring</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Thumb</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>These are <strong>logical slot numbers</strong>. In the full tactile CSV, the same module is identified by <code>finger_name</code> and <code>sensor_index</code> (0 = tip, 1 = distal pad, 2 = proximal pad). The configured models are <strong>DP-S2015-Elite PXSR-STDDP03G</strong> for the tip (52 sensing points) and <strong>IP-S1610-Elite PXSR-STDIP03B</strong> for the pads (25 sensing points each).</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-tactile-map.png" width="900" alt="Logical tactile module slots on the palm side of a left hand." height="590" loading="lazy" decoding="async"><figcaption>Figure 18. Logical tactile slots, palm-side schematic. Use the touch test to verify the corresponding locations on your hand.</figcaption></figure>
+
+      <p><strong>Check the feedback</strong></p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.2.'">
+<li>Keep motion disabled and open <strong>Plot → Hand</strong>. If using the desktop S3 USB connection, click <strong>Connect</strong> for S3 and confirm its <code>Rx age</code> updates.</li>
+<li>Lightly touch one module at a time. Start with the pinky tip (slot 0), then its two pads (1 and 2). Continue with Ring, Middle, Index and Thumb. <strong>Expected:</strong> the responding force arrow appears on the matching finger and segment. With valid <code>FULL</code> data, the display also shows per-point colours and a heatmap.</li>
+<li>To capture evidence, enable <strong>05_tactile_full</strong> in <strong>Save Data</strong> and repeat one touch at a time while <code>FULL</code> data is available. Check the corresponding <code>finger_name</code> and <code>sensor_index</code> rows for a change in force. The summary CSV provides per-finger readings.</li>
+</ol>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">What you see</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tactile NONE</code> or no response on any finger</td>
+<td>Check S3 power and the sensor connection. Check the S3 USB link if using it, or the S3-to-P4 link if using the P4 relay.</td>
+</tr>
+<tr>
+<td><code>SUMMARY</code> with no heatmap</td>
+<td>Summary data gives force arrows. Per-point colours and heatmaps require valid <code>FULL</code> data. Both desktop S3 and P4 relay paths can carry full data.</td>
+</tr>
+<tr>
+<td>One module fails to respond</td>
+<td>Compare with an adjacent module, then check the affected module and its connection.</td>
+</tr>
+<tr>
+<td>Response appears on the wrong finger or segment</td>
+<td>Record the touched location and the responding slot. Verify the harness and module positions against the board and wiring diagram.</td>
+</tr>
+<tr>
+<td>Response cuts in and out</td>
+<td>Check power and cabling. The summary CSV includes full-frame drop, CRC and sequence mismatch counters.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h3 id="capture-the-joint-endpoints" tabindex="-1"><span class="docs-number">2.3</span> Capture the joint endpoints</h3>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-joint-calibration.png" width="820" alt="Joint Calibration detail: toolbar and the Thumb group." height="356" loading="lazy" decoding="async"><figcaption>Figure 4. Joint Calibration detail. The Thumb group is shown; every other finger uses the same layout and controls.</figcaption></figure>
+
+      <p>1 toolbar (Load / Clear Manual / Release tendons) · 2 Manual count · 3 finger group checkbox · 4 joint row (checkbox, joint name, UNKNOWN, Raw) · 5 Manual Min and Set Min · 6 Manual Max and Set Max · 7 manual span, URDF span, and JSON status.</p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.3.'">
+<li>Open <strong>Calibration → Joint Calibration</strong>. Work on one joint at a time. Move it gently by hand and confirm that <strong>Raw</strong> changes. A stationary reading requires an encoder or connection check before capture.</li>
+<li>Bring the joint to the physical pose corresponding to its <strong>URDF minimum angle</strong> and click <strong>Set Min</strong> in that row. At the pose for its <strong>URDF maximum angle</strong>, click <strong>Set Max</strong>. Stop at the mechanical limits. If the endpoint direction is uncertain, especially for thumb rotation or side-to-side motion, confirm the hand's joint orientation before saving.</li>
+<li>The console checks the ordered pair and rejects equal or reversed endpoints. If capture fails, confirm the two poses and repeat that joint. For a saved pair, compare <strong>Manual Span</strong> with <strong>URDF Span</strong>. If the row shows <code>OFFSET</code>, resolve the discrepancy before the motor sweep.</li>
+<li><strong>Expected:</strong> each completed row shows saved endpoints. Continue until <code>Manual: 21/21</code>. Leave <strong>Release Tendons</strong> for maintenance. It moves the mechanism and resets motor calibration and multi-turn anchors.</li>
+</ol>
+
+      <h3 id="refine-fingertip-contact-optional" tabindex="-1"><span class="docs-number">2.4</span> Refine fingertip contact (optional)</h3>
+
+      <p>For standard endpoint calibration, continue to <a href="#run-the-motor-sweep">Run the motor sweep</a>. For dual-tactile refinement, connect the S3 sensor bridge to the desktop and confirm its <code>Rx age</code> updates.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-contact-calibration.png" width="900" alt="Contact Calibration page." height="523" loading="lazy" decoding="async"><figcaption>Figure 5. Contact Calibration: zero the tactile sensors, record a slide, solve, and save.</figcaption></figure>
+
+      <p>1 tactile zeroing · 2 Start / Stop / Delete recording · 3 Solve / Save / Clear · 4 correction checkboxes · 5 required prerequisites · 6 recorded samples · 7 3D pose preview.</p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.4.'">
+<li>Open <strong>Calibration → Contact Calibration</strong>. With the fingertips unloaded, click <strong>Tactile sensor force zeroing</strong>, then <strong>Start recording</strong>. Hold still for about two seconds. <strong>Expected:</strong> <code>Dual tactile · Ready</code>.</li>
+<li>Slide two fingertip sensor faces about 1 cm against each other, then lift. <strong>Expected:</strong> <code>Trajectory N captured</code>. Click <strong>Stop recording</strong>.</li>
+<li>Select <strong>Encoder correction (k/b)</strong>, then <strong>Solve</strong>. When <code>Fit complete</code> appears, click <strong>Save Contact Calibration</strong>. Run the motor sweep to apply the correction.</li>
+</ol>
+
+      <h3 id="run-the-motor-sweep" tabindex="-1"><span class="docs-number">2.5</span> Run the motor sweep</h3>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-motor-calibration.png" width="900" alt="Motor Calibration page." height="523" loading="lazy" decoding="async"><figcaption>Figure 6. Motor Calibration: automatic sweep with per-joint endpoints, ABS limits, return offset, and travel shortfall.</figcaption></figure>
+
+      <p>1 Load Joint &amp; Motor Calibration · 2 Calibrate Selected / Calibrate All · 3 selected count · 4 finger group and joint checkbox · 5 Motor / ABS / Load table · 6 Auto Min/Max/Span plus ABS limits, Return offset, and Travel shortfall.</p>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.5.'">
+<li>Confirm P4 is online and idle, <code>Manual: 21/21</code> is complete and control parameters show <code>APPLIED</code>.</li>
+<li>Clear the entire hand and keep <strong>■ STOP</strong> within reach. Open <strong>Calibration → Motor Calibration</strong>. Select the required joints and click <strong>Calibrate Selected</strong>, or use <strong>Calibrate All</strong> for a full calibration. The selected joints move automatically.</li>
+<li><strong>Expected:</strong> the calibrated joints reach <code>READY</code>. For a full hand, check <code>READY 21/21</code>, <code>Motor multi-turn position: KNOWN</code> and no <code>FAILED</code> rows. Open <strong>Errors</strong> for a failed joint and address the reported cause before retrying it.</li>
+<li>Back up <code>calibration_bundle.mmcal.json</code> outside the repository. Its default folder is <code>desktop/resources/config</code>. Return to <a href="#move-one-joint-and-stop">Move one joint and stop</a>.</li>
+</ol>
+
+      <h3 id="restore-a-saved-calibration" tabindex="-1"><span class="docs-number">2.6</span> Restore a saved calibration</h3>
+
+      <p>With P4 idle, choose <strong>Load Joint &amp; Motor Calibration</strong>, select the hand's <code>.mmcal.json</code>, review validation and scope, then click <strong>Load to P4</strong>. Check the restored joint states before returning to the motion test. The previous bundle is copied to <code>backups/</code> in the data directory.</p>
+
+      <h2 id="camera-and-glove-teleoperation" tabindex="-1"><span class="docs-anchor-alias" id="3-camera-and-glove-teleoperation" aria-hidden="true"></span><span class="docs-number">3</span> Camera and glove teleoperation</h2>
+
+      <p>First check that the left hand passes the <a href="#move-one-joint-and-stop">single-joint test</a>. You can preview tracking in the browser before letting it control the physical hand.</p>
+
+      <h3 id="install-tracking" tabindex="-1"><span class="docs-number">3.1</span> Install tracking</h3>
+
+      <p>Install <a href="https://github.com/conda-forge/miniforge#install">Miniforge for Linux</a>, initialize Bash and reopen the terminal. Check that <code>mamba --version</code> works. Get the tracking software:</p>
+
+      <pre tabindex="0"><code class="language-bash">sudo apt update
+sudo apt install -y git git-lfs g++ make wget
+git lfs install
+cd ~
+git clone https://github.com/mm-hand/mmhand-teleop.git
+cd ~/mmhand-teleop
+git checkout ac96173
+git lfs pull
+mamba env create -f environment.yml
+conda activate mmhand
+</code></pre>
+
+      <p>If you received the November 19 runnable package, extract it to <code>~/mmhand-teleop</code> and run the last two commands in that folder. Figures 1 and 2 use that package. Later builds place the palm camera in the core console.</p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Input</th>
+<th scope="col">Set up your device in the tracking environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RGB camera, CPU (MediaPipe)</td>
+<td>Use the camera setup commands below. For a D435 select the RGB capture node.</td>
+</tr>
+<tr>
+<td>NVIDIA GPU (WiLoR)</td>
+<td>Install <code>python -m pip install -r input/wilor/requirements.txt</code>. Verify <code>CUDAExecutionProvider</code> appears in <code>python -c "import onnxruntime as o; print(o.get_available_providers())"</code>.</td>
+</tr>
+<tr>
+<td>MANUS glove</td>
+<td>With the licensed MANUS Core SDK available, run <code>make -C input/manus/assets</code>, then <code>python -m input.manus.calibration --side left</code>. Complete the glove calibration prompts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>For MediaPipe, run:</p>
+
+      <pre tabindex="0"><code class="language-bash">cd ~/mmhand-teleop
+mkdir -p input/mediapipe/assets
+test -s input/mediapipe/assets/hand_landmarker.task || wget -O input/mediapipe/assets/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+python -m pip install --no-deps -r input/mediapipe/requirements.txt
+python -c "import mediapipe; print('MediaPipe OK')"
+</code></pre>
+
+      <h3 id="preview-the-left-hand" tabindex="-1"><span class="docs-number">3.2</span> Preview the left hand</h3>
+
+      <pre tabindex="0"><code class="language-bash">cd ~/mmhand-teleop
+conda activate mmhand
+python track.py --no-ros
+</code></pre>
+
+      <p><span class="docs-number">3.2.1</span> <strong>Connect your tracking input</strong></p>
+
+      <p>Open the printed URL. Select <code>mediapipe</code>, <code>wilor</code> or <code>manus</code> under <strong>Input</strong>. For camera tracking, choose the RGB camera under <strong>Camera</strong>. Click <strong>Connect</strong> and show your left palm or move your calibrated left glove.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/teleop-console-overview.png" width="900" alt="MM-Hand Teleop console." height="506" loading="lazy" decoding="async"><figcaption>Figure 1. Teleop console: connection bar (top), status bar, gesture camera, and 3D panels. The screenshot is from the 2026-11-19 release; newer builds do not show the palm-camera row.</figcaption></figure>
+
+      <p>1 Input · 2 Camera · 3 Connect/Disconnect · 4 Palm camera · 5 Palm Connect · 6 ROS output · 7 status bar · 8 gesture camera · 9 MMHand palm stereo · 10 input hand · 11 retargeted MMHand.</p>
+
+      <p><span class="docs-number">3.2.2</span> <strong>Verify left-hand tracking</strong></p>
+
+      <p><strong>Expected:</strong> the input hand and retargeted model follow your left hand. With MediaPipe, the camera image shows a 21-point skeleton. Once tracking works, press <code>Ctrl+C</code> in the tracking terminal.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="520" alt="MediaPipe left-hand detection with a 21-point skeleton." height="390" loading="lazy" decoding="async"><figcaption>Figure 2. Successful MediaPipe detection of the left hand.</figcaption></figure>
+
+      <h3 id="drive-the-tested-hand" tabindex="-1"><span class="docs-number">3.3</span> Drive the tested hand</h3>
+
+      <p>Use two terminals on the Ubuntu 24.04 host. Keep the two Python environments separate. If the core console from the manual test is still running, press <strong>■ STOP</strong> and exit its process first.</p>
+
+      <p><strong>Terminal 1 — core console.</strong> Install <a href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html">ROS 2 Jazzy for Ubuntu</a> and configure its apt repository first. Set up a ROS-capable core environment once:</p>
+
+      <pre tabindex="0"><code class="language-bash">sudo apt install ros-jazzy-ros-base ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-std-msgs
+cd ~/mmhand-core-software
+source /opt/ros/jazzy/setup.bash
+python3.12 -m venv --system-site-packages .venv-ros
+source .venv-ros/bin/activate
+python -m pip install -r desktop/requirements.txt pillow scipy
+</code></pre>
+
+      <p>For each session:</p>
+
+      <pre tabindex="0"><code class="language-bash">cd ~/mmhand-core-software
+source /opt/ros/jazzy/setup.bash
+source .venv-ros/bin/activate
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+python -c "import rclpy, std_msgs"
+python run.py
+</code></pre>
+
+      <p><strong>Terminal 2 — tracking.</strong></p>
+
+      <pre tabindex="0"><code class="language-bash">cd ~/mmhand-teleop
+conda activate mmhand
+python track.py
+</code></pre>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.3.'">
+<li>Open each program's printed URL. Connect the P4 in the core console. In the tracking console, reconnect your input and verify tracking and <strong>ROS output</strong>. Both terminals must use the same <code>ROS_DOMAIN_ID</code>.</li>
+<li>Support the hand, clear its range of motion and check that the input pose is close to the hand's pose. In <strong>Control → Feedback Control</strong>, select one calibrated joint, click <strong>ENABLE Selected</strong>, then switch on <strong>ROS2 INPUT</strong>. The input can now command that joint.</li>
+<li><strong>Expected:</strong> <code>ROS2 Target</code> changes with a small input movement and <code>Current</code> follows. If either check fails, press <strong>■ STOP</strong> and use the <a href="#ros-2">ROS 2 checks</a>.</li>
+<li>To finish, press <strong>■ STOP</strong> in the core console, exit both terminal processes with <code>Ctrl+C</code> and power off. To resume after a stop, check the workspace, reselect and enable the joint, then authorize <strong>ROS2 INPUT</strong> again.</li>
+</ol>
+
+      <h2 id="agilex-arm-with-pico" tabindex="-1"><span class="docs-anchor-alias" id="4-agilex-arm-with-pico" aria-hidden="true"></span><span class="docs-number">4</span> AgileX arm with PICO</h2>
+
+      <p>Use this section for an AgileX Nero arm with a PICO 4 Ultra and one USB-CAN channel per arm. The arm console operates independently of the hand. The screenshots show the November 19 delivery in simulation.</p>
+
+      <h3 id="prepare-the-arm-console" tabindex="-1"><span class="docs-number">4.1</span> Prepare the arm console</h3>
+
+      <p>On Ubuntu 24.04, open a terminal in the extracted arm software folder containing <code>setup.py</code>, <code>requirements.txt</code> and <code>third_party/pyAgxArm</code>. Use the delivery that includes the <strong>Power Port Facing</strong> settings and matching headset APK. <a href="https://github.com/mm-hand/mmhand-agilex-control">Arm software repository</a></p>
+
+      <pre tabindex="0"><code class="language-bash">sudo apt update
+sudo apt install -y git build-essential python3.12-dev python3.12-venv adb usbutils can-utils libusb-1.0-0
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e ./third_party/pyAgxArm
+python setup.py build_ext --inplace
+python -c "import ik_solver; print('IK OK')"
+</code></pre>
+
+      <p><strong>Expected:</strong> <code>IK OK</code>. Connect the headset with USB debugging enabled. Accept the authorization prompt inside the headset, then run:</p>
+
+      <pre tabindex="0"><code class="language-bash">adb devices
+adb install -r apk/generated_apk/pico_head_relative_pose.apk
+ip -details link show type can
+</code></pre>
+
+      <p><strong>Expected:</strong> ADB lists the headset as <code>device</code>, the APK install reports <code>Success</code>, and each connected adapter has a CAN interface. For an existing, inactive <code>can0</code> with the arm stopped, configure it before opening the console:</p>
+
+      <pre tabindex="0"><code class="language-bash">sudo ip link set can0 down
+sudo ip link set can0 type can bitrate 1000000
+sudo ip link set can0 up
+ip -details link show can0
+</code></pre>
+
+      <p>Check for <code>UP</code> and <code>bitrate 1000000</code>. Substitute the actual interface name for the connected side. From the project folder, with the environment active, run <code>python run.py</code> and open the URL printed in the terminal.</p>
+
+      <h3 id="match-the-simulated-and-physical-base" tabindex="-1"><span class="docs-number">4.2</span> Match the simulated and physical base</h3>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-main-ui.png" width="860" alt="Arm teleoperation main interface." height="645" loading="lazy" decoding="async"><figcaption>Figure 11. Arm console: 1 Connect Arms, 2 ROS 2 Output, 3 STOP, 4 tabs, 5 status bar, 6 legend, 7 System Log.</figcaption></figure>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '4.2.'">
+<li>Press <strong>STOP</strong>. <strong>Expected:</strong> <code>System: STOPPED</code> and the <strong>Start</strong> button appears.</li>
+<li>In <strong>Settings</strong>, check <strong>Startup Pose</strong> for the connected side. Match <strong>Power Port Facing</strong> to the real base. Choose <strong>Front</strong> or <strong>Down</strong> as shown below. For another mounting, use verified base-frame measurements with <strong>Custom</strong>.</li>
+<li>Click <strong>Apply</strong>. <strong>Expected:</strong> <code>Settings applied.</code> On <strong>Arm Simulation</strong>, confirm the magenta marker matches the physical power port before connecting.</li>
+</ol>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-settings.png" width="860" alt="Arm Settings page." height="645" loading="lazy" decoding="async"><figcaption>Figure 12. Settings: 1 Startup Pose, 2 Base Frames, 3 Power Port Facing, 4 Apply, 5 Restore Defaults.</figcaption></figure>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-orientation.png" width="820" alt="Front and Down power-port orientations." height="445" loading="lazy" decoding="async"><figcaption>Figure 13. Front and Down power-port orientations. Schematic only: check the real port and the magenta marker before Connect/Start.</figcaption></figure>
+
+      <h3 id="connect-follow-and-stop" tabindex="-1"><span class="docs-number">4.3</span> Connect, follow and stop</h3>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-connect-dialog.png" width="820" alt="Connect Arms dialog." height="615" loading="lazy" decoding="async"><figcaption>Figure 14. Connect Arms: 1 arm rows, 2 channel, 3 Connect/Disconnect, 4 Close.</figcaption></figure>
+
+      <ol class="docs-steps" data-depth="2" style="--step-prefix: '4.3.'">
+<li>Support the arm, clear its full startup path and have the hardware emergency stop within reach. <strong>Connect Arms</strong> enables the real arm. Select the wired side and its CAN channel, then click <strong>Connect</strong>. <strong>Expected:</strong> the side reaches <code>STOPPED</code> and the System Log records the connection.</li>
+<li>Click <strong>Start</strong>, confirm that the real and simulated bases match, and confirm <strong>Start</strong> in the dialog. The arm moves to its startup pose. <strong>Expected:</strong> <code>STARTUP → ALIGNING → TELEOP</code>.</li>
+<li>Move the controller slowly. Check that the physical arm and simulated arm move in the same direction. If feedback becomes stale, stop immediately.</li>
+</ol>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-start-dialog.png" width="820" alt="Start dialog." height="615" loading="lazy" decoding="async"><figcaption>Figure 15. Start dialog: 1 message, 2 Cancel, 3 Start.</figcaption></figure>
+
+      <p>Press <strong>STOP</strong> to end following. It holds the arm with power applied. Support the arm before exiting the process with <code>Ctrl+C</code> and follow the equipment shutdown procedure. <strong>Disconnect</strong> alone does not guarantee torque is off. For a missing CAN channel or headset connection, see <a href="#arm-and-headset">Arm and headset</a>.</p>
+
+      <h2 id="desktop-software-reference" tabindex="-1"><span class="docs-anchor-alias" id="5-desktop-software-reference" aria-hidden="true"></span><span class="docs-number">5</span> Desktop software reference</h2>
+
+      <p><a href="#connection-and-motion">Connection and motion</a> · <a href="#ros-2">ROS 2</a> · <a href="#arm-and-headset">Arm and headset</a> · <a href="#recording-and-diagnostics">Recording and diagnostics</a> · <a href="#versions-and-files">Versions and files</a></p>
+
+      <h3 id="connection-and-motion" tabindex="-1"><span class="docs-number">5.1</span> Connection and motion</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">What you see</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No P4 device</td>
+<td>Run <code>lsusb</code> and <code>ls /dev/ttyACM*</code>. The native USB port reports <code>303a:1001</code>. <code>1a86:55d3</code> identifies the CH343 flashing port. Check the data cable and <code>dialout</code> membership.</td>
+</tr>
+<tr>
+<td>Port opens but stays stale</td>
+<td>Confirm P4 power, the selected device and its cable. Wait for changing <code>Rx age</code> before using the hand. Handshake rejection calls for a console and board firmware from the same revision.</td>
+</tr>
+<tr>
+<td><code>Raw</code> stays fixed on one joint</td>
+<td>Confirm fresh P4 feedback, then inspect the affected encoder, the S3 sensor board and the S3-to-P4 CAN link. A live desktop USB link alone does not establish encoder health.</td>
+</tr>
+<tr>
+<td>Calibration or enable refused</td>
+<td>Open <strong>Errors</strong> and <strong>Diagnostics</strong>. Check online/idle state, selected joints, live encoder feedback and applied parameters. For a sweep, confirm <code>Manual: 21/21</code>.</td>
+</tr>
+<tr>
+<td><code>OFFSET</code>, <code>WEAK RETURN</code>, <code>HIGH FRICTION</code> or <code>FAILED</code></td>
+<td>Inspect the joint's captured poses, assembly, spring return, tendon routing and preload. Correct the reported issue, then retry the affected joints.</td>
+</tr>
+<tr>
+<td>Send has no effect</td>
+<td>Check the selected row is <code>ENABLED</code> in <code>FEEDBACK</code> mode. Compare <code>Current</code> with the requested angle and its limits. Stop on collision, overload, stale feedback or a workspace warning.</td>
+</tr>
+<tr>
+<td>Connection dropped</td>
+<td>Reconnect, verify live feedback and reselect the intended joints. Enable again only after checking conditions at the hand.</td>
+</tr>
+<tr>
+<td>Camera missing or busy</td>
+<td>Select a colour UVC node, release it from other processes and refresh. Connect the optional palm camera separately.</td>
+</tr>
+<tr>
+<td>Empty 3D model or <code>STL contains no vertices</code></td>
+<td>From the tracking repository run <code>git lfs pull</code>. Confirm the STL files contain mesh data rather than LFS pointers.</td>
+</tr>
+<tr>
+<td><code>ERROR · wilor</code> on a CPU host</td>
+<td>Select <code>mediapipe</code> and connect the RGB camera. For <code>WAITING</code>, check the preview, lighting and visibility of the left palm.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h3 id="ros-2" tabindex="-1"><span class="docs-number">5.2</span> ROS 2</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publisher active</td>
+<td>In the tracking environment, <code>ros2 topic echo /mmhand/joint_angle_deg --once</code> prints 21 finite angles in degrees, J00–J20 order.</td>
+</tr>
+<tr>
+<td>Subscriber receiving</td>
+<td>In the core console, <code>ROS2 Target</code> updates on the enabled joint as the input moves. <code>Current</code> shows the measured response.</td>
+</tr>
+<tr>
+<td>No target in the core</td>
+<td>Check <code>ROS2 INPUT</code>, joint enable state and both terminals' <code>ROS_DOMAIN_ID</code> and <code>RMW_IMPLEMENTATION</code>. Verify <code>import rclpy, std_msgs</code> succeeds in each Python environment.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>The core subscribes to <code>/mmhand/joint_angle_deg</code> (<code>std_msgs/msg/Float32MultiArray</code>). Tracking also publishes <code>/mmhand/keypoints</code> and, with WiLoR or MANUS, <code>/mmhand/finger_pad_directions</code>. The example sine sender sends <strong>absolute angles centred on 0°</strong> to all 21 channels. A small amplitude can still request a large move from the current pose. Use the <a href="#move-one-joint-and-stop">manual procedure</a> for first motion.</p>
+
+      <h3 id="arm-and-headset" tabindex="-1"><span class="docs-number">5.3</span> Arm and headset</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">What you see</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adb devices</code> is empty or unauthorized</td>
+<td>Check the USB cable and debugging setting, then accept the headset prompt. If Linux reports permission errors, check its Android udev rules and your <code>plugdev</code> membership.</td>
+</tr>
+<tr>
+<td><code>PICO Input: WAITING</code></td>
+<td>Check the matching APK, headset wake state and System Log. Start the console with real PICO input. Demo mode can still enable a physical arm through <strong>Connect Arms</strong>.</td>
+</tr>
+<tr>
+<td>CAN channel missing, down or <code>BUS-OFF</code></td>
+<td>Stop the arm and process. Inspect USB-CAN adapter, driver, power, wiring, termination and bitrate. Give each connected arm its own channel.</td>
+</tr>
+<tr>
+<td>No Start button or mounting change refused</td>
+<td>Press <strong>STOP</strong> and wait for <code>STOPPED</code>. Apply and verify settings before starting again.</td>
+</tr>
+<tr>
+<td>Feedback stale during following</td>
+<td>Press <strong>STOP</strong> immediately. Check power, cabling and the adapter before resuming.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h3 id="recording-and-diagnostics" tabindex="-1"><span class="docs-number">5.4</span> Recording and diagnostics</h3>
+
+      <p><span class="docs-number">5.4.1</span> <strong>Inspect the current and target poses</strong></p>
+
+      <p><strong>Plot → Hand</strong> shows the current pose in grey and the target in light green. Connect the palm camera in the top bar for a live stereo image. Connect the desktop S3 bridge for tactile overlays. <strong>Plot → Curves</strong> shows the selected joint's measured and target angles.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-plot-hand.png" width="900" alt="Plot Hand page." height="523" loading="lazy" decoding="async"><figcaption>Figure 8. Plot → Hand: current pose in grey, target in light green, optional palm stereo feed.</figcaption></figure>
+
+      <p>1 colour legend · 2 Reset view · 3 Show target · 4 feedback and tactile status · 5 current pose (grey) · 6 palm stereo feed.</p>
+
+      <p><span class="docs-number">5.4.2</span> <strong>Select and record CSV tables</strong></p>
+
+      <p>Recording starts with the core console. To change which tables it saves, click <strong>Stop Recording → Save Data</strong>, select the CSV tables, then click <strong>Start Recording</strong>. <strong>Expected:</strong> the button changes to <code>Stop Recording</code>. Stop recording to finalize the files.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-save-data-scope.png" width="900" alt="Save Data Scope dialog." height="523" loading="lazy" decoding="async"><figcaption>Figure 9. Save Data Scope: choose CSV tables, then Start Recording.</figcaption></figure>
+
+      <p>1 Save Data button · 2 dialog title and explanation · 3 CSV table list · 4 optional 05_tactile_full · 5 Cancel · 6 Start Recording.</p>
+
+      <p>Recording files are written to <code>logs/recordings_YYYYMMDD_HHMMSS_ffffff/</code>:</p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">File</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_core_state.csv</code></td>
+<td>Mode, state machine, faults, calibration state, multi-turn</td>
+</tr>
+<tr>
+<td><code>02_joint_feedback.csv</code></td>
+<td>21 joints: current, slow, target, encoder raw, valid, active</td>
+</tr>
+<tr>
+<td><code>03_motor_feedback.csv</code></td>
+<td>27 motors: target ABS, actual, load, speed, current, voltage, temperature</td>
+</tr>
+<tr>
+<td><code>04_tactile_summary.csv</code></td>
+<td>Tactile summary per finger module</td>
+</tr>
+<tr>
+<td><code>05_tactile_full.csv</code></td>
+<td>Per-point tactile table (optional)</td>
+</tr>
+<tr>
+<td><code>06_operation_events.csv</code></td>
+<td>Operation and state events</td>
+</tr>
+<tr>
+<td><code>07_teleop_input.csv</code></td>
+<td>ROS 2 input frames and rejection reasons</td>
+</tr>
+<tr>
+<td><code>08_raw_frames.csv</code></td>
+<td>Raw protocol frames, for debugging</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p><span class="docs-number">5.4.3</span> <strong>Inspect diagnostics</strong></p>
+
+      <p>Open <strong>Settings → Diagnostics</strong> or click a status badge to inspect joint and motor counts, individual issues and operation history. <strong>Errors</strong> and the System Log provide the reason for rejected actions.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-diagnostics.png" width="900" alt="Diagnostics page." height="523" loading="lazy" decoding="async"><figcaption>Figure 10. Diagnostics: issue list, Operation History, and raw runtime sections.</figcaption></figure>
+
+      <p>1 motor, encoder, owner, and status-age counts · 2 issue list · 3 Selected Issue details · 4 Operation History · 5 Task Runtime, Routes, Fingerprint, Raw Snapshot · 6 System Log.</p>
+
+      <p><strong>Replay</strong> plays a recorded CSV on selected joints and can move the hand. Use <strong>■ STOP</strong> to end playback. <strong>Direct Control</strong> drives a motor by its logical ABS count. Initializing motor coordinates can clear saved motor calibration. Use these maintenance controls with the hand supported and its travel clear.</p>
+
+      <h3 id="versions-and-files" tabindex="-1"><span class="docs-number">5.5</span> Versions and files</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Version covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core console and P4/S3 firmware</td>
+<td><code>2086495</code>, protocol v11, parameter schema v8, calibration bundle v7</td>
+</tr>
+<tr>
+<td>Hand tracking</td>
+<td>November 19, 2026 runnable package and source revision <code>ac96173</code></td>
+</tr>
+<tr>
+<td>AgileX arm console</td>
+<td>November 19, 2026 delivery with Power Port Facing</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Data</th>
+<th scope="col">Default location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active calibration and backups</td>
+<td><code>desktop/resources/config/calibration_bundle.mmcal.json</code> and <code>backups/</code> under the same directory. Override the data directory with <code>MMHAND_DATA_DIR</code>.</td>
+</tr>
+<tr>
+<td>Core sessions and recordings</td>
+<td><code>logs/session_*.log</code> and <code>logs/recordings_*/</code> under the core repository. Use <code>MMHAND_LOG_DIR</code> to change the log root.</td>
+</tr>
+<tr>
+<td>Arm settings and log</td>
+<td><code>settings.json</code> and <code>logs/control.log</code> under the arm project.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>Each console prints its local browser URL. The default port is 8080 and a busy port can change the URL. The arm also uses 9100 for PICO input and 9101 for its single-client IPC connection.</p>
+
+      <p>The tracking figures show a working session. Core figures were captured offline and arm figures in simulation. Full-system hardware acceptance for this edition is pending.</p>
+
+      <footer class="docs-article-footer"><a href="../doc.html">← All docs</a></footer>
+    </article>
+  </main>
+</body>
+</html>
