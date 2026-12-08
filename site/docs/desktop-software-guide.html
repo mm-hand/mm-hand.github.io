@@ -7,9 +7,11 @@
   <meta name="description" content="Connect, calibrate, and operate MM-Hand with the desktop console.">
   <title>Desktop Software Guide | MM-Hand</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=standalone">
-  <link rel="stylesheet" href="../assets/css/docs.css?v=toc">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=lang">
   <script src="../assets/js/main-v3.js?v=20261118-next" defer></script>
   <script src="../assets/js/docs.js" defer></script>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/desktop-software-guide.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/desktop-software-guide.html">
 </head>
 <body class="docs-page">
   <a class="docs-skip-link" href="#guide">Skip to document</a>
@@ -25,6 +27,7 @@
         <a href="../#contact">Contact</a>
         <a href="../order.html">Order</a>
         <a href="../team.html">Team</a>
+        <a class="nav-lang" href="../zh/docs/desktop-software-guide.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch data-lang-base="../zh/docs/desktop-software-guide.html">中文</a>
       </div>
     </nav>
   </header>
@@ -417,53 +420,41 @@ python run.py --no-ros2
 
       <h3 id="tactile-sensor-ids-and-mapping" tabindex="-1"><span class="docs-number">2.2</span> Tactile sensor IDs and mapping</h3>
 
-      <p>The console maps 15 tactile modules to the left hand. In revision <code>2086495</code>, use <strong>Plot → Hand</strong> to identify modules and verify their positions. The desktop console has no tactile ID editor.</p>
+      <p>The console maps 15 tactile modules to the left hand: five fingers with three modules each. In revision <code>2086495</code>, use <strong>Plot → Hand</strong> to identify modules and verify their positions. The desktop console has no tactile ID editor.</p>
+
+      <p><strong>The numbering is the same on every finger: tip 0, distal pad 1, proximal pad 2.</strong></p>
 
       <div class="docs-table-wrap"><table class="docs-table">
 <thead>
 <tr>
-<th scope="col">Finger</th>
-<th scope="col">Tip (T)</th>
-<th scope="col">Distal pad (D)</th>
-<th scope="col">Proximal pad (P)</th>
+<th scope="col">Position</th>
+<th scope="col">Number</th>
+<th scope="col">Abbreviation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Pinky</td>
+<td>Tip</td>
 <td>0</td>
+<td>T</td>
+</tr>
+<tr>
+<td>Distal pad</td>
 <td>1</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Proximal pad</td>
 <td>2</td>
-</tr>
-<tr>
-<td>Ring</td>
-<td>3</td>
-<td>4</td>
-<td>5</td>
-</tr>
-<tr>
-<td>Middle</td>
-<td>6</td>
-<td>7</td>
-<td>8</td>
-</tr>
-<tr>
-<td>Index</td>
-<td>9</td>
-<td>10</td>
-<td>11</td>
-</tr>
-<tr>
-<td>Thumb</td>
-<td>12</td>
-<td>13</td>
-<td>14</td>
+<td>P</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-      <p>These are <strong>logical slot numbers</strong>. In the full tactile CSV, the same module is identified by <code>finger_name</code> and <code>sensor_index</code> (0 = tip, 1 = distal pad, 2 = proximal pad). The configured models are <strong>DP-S2015-Elite PXSR-STDDP03G</strong> for the tip (52 sensing points) and <strong>IP-S1610-Elite PXSR-STDIP03B</strong> for the pads (25 sensing points each).</p>
+      <aside class="docs-note"><p><strong>The numbers are local to each finger.</strong> They do not run on from finger to finger: the thumb tip is 0, not 12.</p></aside>
+
+      <p>In the full tactile CSV, the same module is identified by <code>finger_name</code> and <code>sensor_index</code>. <code>sensor_index</code> is the number above: 0 = tip, 1 = distal pad, 2 = proximal pad. The configured models are <strong>DP-S2015-Elite PXSR-STDDP03G</strong> for the tip (52 sensing points) and <strong>IP-S1610-Elite PXSR-STDIP03B</strong> for the pads (25 sensing points each).</p>
 
       <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-tactile-map.png" width="900" alt="Logical tactile module slots on the palm side of a left hand." height="590" loading="lazy" decoding="async"><figcaption>Figure 18. Logical tactile slots, palm-side schematic. Use the touch test to verify the corresponding locations on your hand.</figcaption></figure>
 
@@ -471,7 +462,7 @@ python run.py --no-ros2
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.2.'">
 <li>Keep motion disabled and open <strong>Plot → Hand</strong>. If using the desktop S3 USB connection, click <strong>Connect</strong> for S3 and confirm its <code>Rx age</code> updates.</li>
-<li>Lightly touch one module at a time. Start with the pinky tip (slot 0), then its two pads (1 and 2). Continue with Ring, Middle, Index and Thumb. <strong>Expected:</strong> the responding force arrow appears on the matching finger and segment. With valid <code>FULL</code> data, the display also shows per-point colours and a heatmap.</li>
+<li>Lightly touch one module at a time. Start with the thumb or pinky tip (0), then its distal pad (1) and proximal pad (2), then move to the next finger. <strong>Expected:</strong> the responding force arrow appears on the matching finger and segment. With valid <code>FULL</code> data, the display also shows per-point colours and a heatmap.</li>
 <li>To capture evidence, enable <strong>05_tactile_full</strong> in <strong>Save Data</strong> and repeat one touch at a time while <code>FULL</code> data is available. Check the corresponding <code>finger_name</code> and <code>sensor_index</code> rows for a change in force. The summary CSV provides per-finger readings.</li>
 </ol>
 
@@ -497,7 +488,7 @@ python run.py --no-ros2
 </tr>
 <tr>
 <td>Response appears on the wrong finger or segment</td>
-<td>Record the touched location and the responding slot. Verify the harness and module positions against the board and wiring diagram.</td>
+<td>Record the touched location and the responding number. Verify the harness and module positions against the board and wiring diagram.</td>
 </tr>
 <tr>
 <td>Response cuts in and out</td>

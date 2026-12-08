@@ -238,3 +238,30 @@
   .docs-directory th:first-child { width: 45%; }
   .docs-table th, .docs-table td { padding: 10px; }
 }
+/* Language switch and callouts shared by the English and Chinese docs. */
+.nav-lang {
+  margin-inline-start: 4px;
+  padding: 10px 14px !important;
+  border-inline-start: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted-light) !important;
+  font-size: 13px !important;
+  font-weight: 620 !important;
+}
+.nav-lang:is(:hover, :focus-visible) { color: #fff !important; background: rgba(255,255,255,.07) !important; transform: none; }
+.docs-note {
+  max-width: 76ch;
+  margin: 1.15em 0;
+  padding: .8em 1.05em;
+  border-inline-start: 3px solid var(--cyan-soft);
+  border-radius: 0 10px 10px 0;
+  background: rgba(0, 231, 240, .07);
+  color: var(--muted-light);
+}
+.docs-note p { margin: .2em 0; }
+.docs-note p + p { margin-block-start: .5em; }
+.docs-video-label { margin: 1.05em 0 .15em; color: var(--cyan-soft); font-size: .875rem; font-weight: 640; }
+.docs-video-label + .docs-video { margin-block-start: .5em; }
+html[lang="zh-CN"] .docs-article { line-height: 1.78; }
+html[lang="zh-CN"] .docs-article :is(h2, h3, h4) { letter-spacing: 0; }
+html[lang="zh-CN"] .docs-toc a { font-size: .86rem; }

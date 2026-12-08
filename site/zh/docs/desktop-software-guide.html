@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="安装控制台、连接与校准、相机与手套遥操作、AgileX 机械臂。">
+  <title>桌面软件指南 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/desktop-software-guide.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/desktop-software-guide.html">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=standalone">
+  <link rel="stylesheet" href="../../assets/css/docs.css?v=lang">
+  <script src="../../assets/js/main-v3.js?v=20261118-next" defer></script>
+  <script src="../../assets/js/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="docs-skip-link" href="#guide">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab 主页">
+        <img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a class="active" href="../doc.html">文档</a>
+        <a href="../../#contact">联系</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-lang" href="../../docs/desktop-software-guide.html" hreflang="en" lang="en" data-lang-switch data-lang-base="../../docs/desktop-software-guide.html">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-shell docs-layout">
+    <details class="docs-toc">
+      <summary>本页目录</summary>
+      <nav aria-label="本页目录">
+          <ol role="list">
+            <li><a href="#connect-and-test-the-hand"><span class="docs-number">1</span> <span>连接并测试</span></a>
+              <ol role="list">
+                <li><a href="#install-once"><span class="docs-number">1.1</span> <span>装一次就行</span></a></li>
+                <li><a href="#open-the-console-and-connect-p4"><span class="docs-number">1.2</span> <span>打开控制台并连接 P4</span></a></li>
+                <li><a href="#move-one-joint-and-stop"><span class="docs-number">1.3</span> <span>让一个关节动一下，再停下</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#calibrate-the-hand"><span class="docs-number">2</span> <span>校准</span></a>
+              <ol role="list">
+                <li><a href="#motor-ids-and-renumbering"><span class="docs-number">2.1</span> <span>电机 ID 与重编号</span></a></li>
+                <li><a href="#tactile-sensor-ids-and-mapping"><span class="docs-number">2.2</span> <span>触觉传感器 ID 与映射</span></a></li>
+                <li><a href="#capture-the-joint-endpoints"><span class="docs-number">2.3</span> <span>采集关节端点</span></a></li>
+                <li><a href="#refine-fingertip-contact-optional"><span class="docs-number">2.4</span> <span>精修指尖接触（可选）</span></a></li>
+                <li><a href="#run-the-motor-sweep"><span class="docs-number">2.5</span> <span>跑电机扫掠</span></a></li>
+                <li><a href="#restore-a-saved-calibration"><span class="docs-number">2.6</span> <span>恢复已有校准</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#camera-and-glove-teleoperation"><span class="docs-number">3</span> <span>相机与手套遥操作</span></a>
+              <ol role="list">
+                <li><a href="#install-tracking"><span class="docs-number">3.1</span> <span>装跟踪软件</span></a></li>
+                <li><a href="#preview-the-left-hand"><span class="docs-number">3.2</span> <span>先预览左手</span></a>
+                  <ol role="list">
+                    <li><a href="#sec-3-2-1"><span class="docs-number">3.2.1</span> <span>接上跟踪输入</span></a></li>
+                    <li><a href="#sec-3-2-2"><span class="docs-number">3.2.2</span> <span>确认左手跟踪正常</span></a></li>
+                  </ol>
+                </li>
+                <li><a href="#drive-the-tested-hand"><span class="docs-number">3.3</span> <span>用手带实体手</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#agilex-arm-with-pico"><span class="docs-number">4</span> <span>AgileX 机械臂 + PICO</span></a>
+              <ol role="list">
+                <li><a href="#prepare-the-arm-console"><span class="docs-number">4.1</span> <span>准备机械臂控制台</span></a></li>
+                <li><a href="#match-the-simulated-and-physical-base"><span class="docs-number">4.2</span> <span>让仿真基座和实物对得上</span></a></li>
+                <li><a href="#connect-follow-and-stop"><span class="docs-number">4.3</span> <span>连接、跟随、停止</span></a></li>
+              </ol>
+            </li>
+            <li><a href="#desktop-software-reference"><span class="docs-number">5</span> <span>参考</span></a>
+              <ol role="list">
+                <li><a href="#connection-and-motion"><span class="docs-number">5.1</span> <span>连接与运动</span></a></li>
+                <li><a href="#ros-2"><span class="docs-number">5.2</span> <span>ROS 2</span></a></li>
+                <li><a href="#arm-and-headset"><span class="docs-number">5.3</span> <span>机械臂与头显</span></a></li>
+                <li><a href="#recording-and-diagnostics"><span class="docs-number">5.4</span> <span>记录与诊断</span></a>
+                  <ol role="list">
+                    <li><a href="#sec-5-4-1"><span class="docs-number">5.4.1</span> <span>看当前姿态和目标姿态</span></a></li>
+                    <li><a href="#sec-5-4-2"><span class="docs-number">5.4.2</span> <span>选要记录的 CSV 表</span></a></li>
+                    <li><a href="#sec-5-4-3"><span class="docs-number">5.4.3</span> <span>看诊断</span></a></li>
+                  </ol>
+                </li>
+                <li><a href="#versions-and-files"><span class="docs-number">5.5</span> <span>版本与文件</span></a></li>
+              </ol>
+            </li>
+          </ol>
+      </nav>
+    </details>
+
+    <article class="docs-article" aria-labelledby="guide">
+      <header>
+        <a class="docs-back" href="../doc.html">← 全部文档</a>
+        <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">桌面软件指南</span></h1>
+      </header>
+
+      <p>手部控制台跑在一台 Linux 电脑的浏览器里，用 USB 连着左手。按你要做的事挑一节看就行。</p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>章节</th>
+<th>什么时候看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#connect-and-test-the-hand">1. 连接并测试</a></td>
+<td>装控制台、连 P4、让一个关节动起来。</td>
+</tr>
+<tr>
+<td><a href="#calibrate-the-hand">2. 校准</a></td>
+<td>核对电机 ID 和触觉模块位置，做校准，或者恢复已有校准。</td>
+</tr>
+<tr>
+<td><a href="#camera-and-glove-teleoperation">3. 相机与手套遥操作</a></td>
+<td>用相机或 MANUS 手套带着已经测过的手动。</td>
+</tr>
+<tr>
+<td><a href="#agilex-arm-with-pico">4. AgileX 机械臂 + PICO</a></td>
+<td>用 PICO 操作 AgileX Nero 机械臂。</td>
+</tr>
+<tr>
+<td><a href="#desktop-software-reference">5. 参考</a></td>
+<td>查连接问题、看记录文件、核对版本。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <hr>
+
+
+      <h2 id="connect-and-test-the-hand" tabindex="-1"><span class="docs-number">1</span> 连接并测试</h2>
+
+      <p><strong>这一节做完，你会得到一只可以用软件控制单关节的手。</strong></p>
+
+
+      <p><strong>开始前</strong></p>
+
+
+      <ul>
+<li>装配完成的左手，以及它的电源。</li>
+<li>一根 USB 数据线。</li>
+<li>一台装好 Ubuntu 24.04 的电脑。</li>
+</ul>
+
+
+      <p><strong>版本要求：</strong> 手的 P4 和 S3 固件要对得上核心版本 <code>2086495</code>。Feetech 舵机固件要 <code>3.10</code> 或更新。</p>
+
+
+      <h3 id="install-once" tabindex="-1"><span class="docs-number">1.1</span> 装一次就行</h3>
+
+      <p>打开终端，依次执行。下面的命令会把核心软件放在你的主目录下。</p>
+
+
+      <pre><code class="language-bash">sudo apt update
+sudo apt install -y git usbutils python3.12-venv libegl1 libopengl0
+cd ~
+git clone https://github.com/mm-hand/mmhand-core-software.git
+cd ~/mmhand-core-software
+git checkout 2086495
+git rev-parse --short HEAD
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r desktop/requirements.txt pillow scipy
+python -c "import serial, numpy, cv2, nicegui, PIL, scipy; print('Python deps OK')"
+sudo usermod -aG dialout "$USER"
+</code></pre>
+
+
+      <p><strong>应该看到：</strong></p>
+
+
+      <ul>
+<li>版本号以 <code>2086495</code> 开头。</li>
+<li>打印出 <code>Python deps OK</code>。</li>
+</ul>
+
+
+      <p>然后注销 Ubuntu 再登录。开新终端跑 <code>id -nG</code>，确认输出里有 <code>dialout</code>。</p>
+
+
+      <h3 id="open-the-console-and-connect-p4" tabindex="-1"><span class="docs-number">1.2</span> 打开控制台并连接 P4</h3>
+
+      <pre><code class="language-bash">cd ~/mmhand-core-software
+source .venv/bin/activate
+python run.py --no-ros2
+</code></pre>
+
+
+      <p>终端会打印一个地址，用浏览器打开。<strong>终端别关。</strong></p>
+
+
+      <p><strong>应该看到：</strong> 页面标题是 <code>MM-Hand Console</code>。没连设备时，状态徽章显示 <code>UNKNOWN</code>（图 3）。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-overview.png" width="1000" height="139" alt="控制台顶栏：设备选择、Errors、Save Data、STOP。状态徽章和页面标签在顶栏下方。截图时未连手，状态显示 UNKNOWN。" loading="lazy" decoding="async"><figcaption>图 3. 控制台顶栏：设备选择、Errors、Save Data、STOP。状态徽章和页面标签在顶栏下方。截图时未连手，状态显示 UNKNOWN。</figcaption></figure>
+
+      <p>顶栏从左到右：① P4 设备与 <code>Connect</code> ② S3 设备与 <code>Connect</code> ③ 掌心相机与 <code>Connect</code> ④ <code>Errors</code> ⑤ <code>Save Data</code> ⑥ <code>STOP</code>。</p>
+
+
+      <p><strong>操作步骤：</strong></p>
+
+
+      <ol>
+<li>先扶住手，手指范围内别放东西，找到 <code>■ STOP</code>。给手上电，电脑接到 P4 的 <strong>原生 USB</strong> 口。</li>
+<li>顶栏选中 P4 串口设备，点它的 <code>Connect</code>。
+   <strong>应该看到：</strong> 按钮变成 <code>Disconnect</code>，<code>Online · Rx age</code> 开始刷新。
+   如果一直是空的或者不更新，看<a href="#connection-and-motion">5.1 连接与运动</a>。</li>
+<li>检查校准状态。新手、换过腱绳或电机、没有校准、警告没消，都先去做<a href="#calibrate-the-hand">2. 校准</a>再启用控制。已经有可信校准的手，确认被测关节显示 <code>READY</code>，反馈是活的。</li>
+</ol>
+
+
+      <h3 id="move-one-joint-and-stop" tabindex="-1"><span class="docs-number">1.3</span> 让一个关节动一下，再停下</h3>
+
+      <p><strong>这一步只动一个关节。</strong> 别一次启用整只手。</p>
+
+
+      <p>（图 7）是反馈控制页的一个关节行，其他关节长得一样。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-feedback-control.png" width="900" height="376" alt="反馈控制页：顶部按钮和一个完整关节行（CMC J20）。其他关节布局相同。" loading="lazy" decoding="async"><figcaption>图 7. 反馈控制页：顶部按钮和一个完整关节行（CMC J20）。其他关节布局相同。</figcaption></figure>
+
+      <p>界面上这些编号先认一下：① <code>ENABLE Selected</code> ② <code>ENABLE All</code> ③ <code>Send Selected</code> ④ <code>ROS2 INPUT</code> ⑤ 关节复选框 ⑥ 每关节读数（<code>Enc</code>、<code>Current</code>、<code>ROS2 Target</code>、<code>Raw</code>、<code>Control ABS</code>）⑦ 目标角度输入框和滑块（松开滑块就发送）⑧ <code>Send</code> ⑨ <code>Min</code>/<code>Max</code> 范围。</p>
+
+
+      <ol>
+<li>打开 <code>Control → Feedback Control</code>。勾<strong>一个</strong>关节（⑤），点 <code>ENABLE Selected</code>（①）。
+   <strong>应该看到：</strong> 这一行显示 <code>ENABLED</code>，模式是 <code>FEEDBACK</code>，手保持当前姿态。</li>
+<li>读 <code>Current</code>（⑥），这是实测角度，单位是度。在行的 <code>Min</code>/<code>Max</code>（⑨）范围内填一个接近的角度到 <code>Target (°)</code>（⑦），点这一行的 <code>Send</code>（⑧）。滑块松开也会发送。
+   <strong>应该看到：</strong> 关节平稳移动，<code>Current</code> 靠近目标。</li>
+<li>动作不对、反馈不更新、出现故障，立刻点 <code>■ STOP</code>，再看 <code>Errors</code>。</li>
+<li>测试结束点 <code>■ STOP</code>。
+   <strong>应该看到：</strong> 运动停止，停止状态锁住。</li>
+</ol>
+
+
+      <p>做完在终端按 <code>Ctrl+C</code>，然后给手断电。<strong>只关浏览器不会停掉控制台。</strong></p>
+
+
+      <p>下一步想用相机或手套带手，看<a href="#camera-and-glove-teleoperation">3. 相机与手套遥操作</a>。</p>
+
+
+      <hr>
+
+
+      <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-number">2</span> 校准</h2>
+
+      <p><strong>什么时候要校准：</strong> 新手、换过电机、动过腱绳、校准丢了。</p>
+
+
+      <p><strong>开始前：</strong> P4 已连接、手已扶稳、控制台空闲。</p>
+
+
+      <p>如果这只手有匹配的、已验证的校准包，直接看<a href="#restore-a-saved-calibration">2.6 恢复已有校准</a>。</p>
+
+
+      <p>新装或修过的手，先按需核对<a href="#motor-ids-and-renumbering">2.1 电机 ID</a>和<a href="#tactile-sensor-ids-and-mapping">2.2 触觉模块位置</a>，再采关节端点。两项都验过，就直接去<a href="#capture-the-joint-endpoints">2.3 采集关节端点</a>。</p>
+
+
+      <h3 id="motor-ids-and-renumbering" tabindex="-1"><span class="docs-number">2.1</span> 电机 ID 与重编号</h3>
+
+      <p>重编号改的是 Feetech 舵机地址。<strong>动手前先认出是哪个电机</strong>，靠下面固定的关节与腱绳对应关系。</p>
+
+
+      <p><strong>什么时候要查 ID：</strong></p>
+
+
+      <ul>
+<li>换过或重接过舵机。</li>
+<li>扫描不到 27 个舵机。</li>
+<li>有电机不见。</li>
+<li>上次重编号中途断了。</li>
+</ul>
+
+
+      <p>先认这几个词：</p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>词</th>
+<th>含义</th>
+<th>在哪看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关节 <code>J00</code>–<code>J20</code></td>
+<td>一个受控自由度。整只手 21 个。</td>
+<td>校准和控制页的行、Plot</td>
+</tr>
+<tr>
+<td>电机 <code>M00</code>–<code>M26</code></td>
+<td>产品电机通道和腱绳方向。整只手 27 个。外展/内收和拇指 CMC 各用两个电机。关节绑定是固定的。</td>
+<td>Motor Calibration、Direct Control、Diagnostics、CSV</td>
+</tr>
+<tr>
+<td>Servo ID</td>
+<td>舵机总线上的 Feetech 地址，0–252。<code>M00</code>–<code>M26</code> 的目标是 ID 0–26。</td>
+<td>Renumber Motor 里的 <code>Current ID</code>、<code>New ID</code></td>
+</tr>
+<tr>
+<td>BUS0–BUS3</td>
+<td>四条 1 Mbaud 舵机 UART 总线。P4 启动时自己发现每个舵机在哪条总线上。总线不属于产品电机映射。</td>
+<td>扫描后的 <code>BUS</code> 列、Diagnostics routes、电机固件警告</td>
+</tr>
+<tr>
+<td>装配目标 ID</td>
+<td>软件里关节电机图上的数字。产品绑定时等于电机号 M。</td>
+<td>图 17</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-joint-motor-ids.png" width="900" height="506" alt="关节与电机编号图。数字是装配目标 ID，腱绳标签把它对到关节。图上不显示 BUS 号。" loading="lazy" decoding="async"><figcaption>图 17. 关节与电机编号图。数字是装配目标 ID，腱绳标签把它对到关节。图上不显示 BUS 号。</figcaption></figure>
+
+      <p><strong>关键规则：</strong> 电机只有在目标 ID 0–26 上应答时才会被控制。维护对话框允许填到 252，但 26 以上不在产品的控制映射里。一只有效的手，是 27 个舵机分别挂在 27 个目标 ID 上。</p>
+
+
+      <p>（图 16）是 <code>Settings → Renumber Motor</code> 的界面。（图 17）是关节电机编号图，图里的数字就是装配目标 ID，腱绳标签把它们对到关节。这张图不显示 BUS 号。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-renumber-controls.png" width="900" height="523" alt="设置 → Renumber Motor：扫描按钮、警告、ID 表头和 Buzz 说明。截图为离线状态。" loading="lazy" decoding="async"><figcaption>图 16. 设置 → Renumber Motor：扫描按钮、警告、ID 表头和 Buzz 说明。截图为离线状态。</figcaption></figure>
+
+      <p><strong>关节与电机对应表：</strong></p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>关节</th>
+<th>电机</th>
+<th>手指</th>
+<th>腱绳 / 功能</th>
+<th>目标舵机 ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J00</code></td>
+<td><code>M00</code>, <code>M01</code></td>
+<td>小指</td>
+<td>AA 桡侧、AA 尺侧</td>
+<td>0, 1</td>
+</tr>
+<tr>
+<td><code>J01</code></td>
+<td><code>M02</code></td>
+<td>小指</td>
+<td>MCP-FE</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>J02</code></td>
+<td><code>M03</code></td>
+<td>小指</td>
+<td>PIP</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>J03</code></td>
+<td><code>M04</code></td>
+<td>小指</td>
+<td>DIP</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>J04</code></td>
+<td><code>M05</code>, <code>M06</code></td>
+<td>无名指</td>
+<td>AA 桡侧、AA 尺侧</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td><code>J05</code></td>
+<td><code>M07</code></td>
+<td>无名指</td>
+<td>MCP-FE</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>J06</code></td>
+<td><code>M08</code></td>
+<td>无名指</td>
+<td>PIP</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>J07</code></td>
+<td><code>M09</code></td>
+<td>无名指</td>
+<td>DIP</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>J08</code></td>
+<td><code>M10</code>, <code>M11</code></td>
+<td>中指</td>
+<td>AA 桡侧、AA 尺侧</td>
+<td>10, 11</td>
+</tr>
+<tr>
+<td><code>J09</code></td>
+<td><code>M12</code></td>
+<td>中指</td>
+<td>MCP-FE</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>J10</code></td>
+<td><code>M13</code></td>
+<td>中指</td>
+<td>PIP</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>J11</code></td>
+<td><code>M14</code></td>
+<td>中指</td>
+<td>DIP</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>J12</code></td>
+<td><code>M15</code>, <code>M16</code></td>
+<td>食指</td>
+<td>AA 桡侧、AA 尺侧</td>
+<td>15, 16</td>
+</tr>
+<tr>
+<td><code>J13</code></td>
+<td><code>M17</code></td>
+<td>食指</td>
+<td>MCP-FE</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>J14</code></td>
+<td><code>M18</code></td>
+<td>食指</td>
+<td>PIP</td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>J15</code></td>
+<td><code>M19</code></td>
+<td>食指</td>
+<td>DIP</td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>J16</code></td>
+<td><code>M20</code>, <code>M21</code></td>
+<td>拇指</td>
+<td>AA 腱绳对</td>
+<td>20, 21</td>
+</tr>
+<tr>
+<td><code>J17</code></td>
+<td><code>M22</code></td>
+<td>拇指</td>
+<td>MCP-FE</td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>J18</code></td>
+<td><code>M23</code></td>
+<td>拇指</td>
+<td>PIP</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>J19</code></td>
+<td><code>M24</code></td>
+<td>拇指</td>
+<td>DIP</td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>J20</code></td>
+<td><code>M25</code>, <code>M26</code></td>
+<td>拇指</td>
+<td>CMC 腱绳对</td>
+<td>25, 26</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p><strong>BUS 不固定。</strong> 软件里没有写死总线分配。P4 启动时扫四条总线自己学，所以 BUS 号取决于你这只手的线束。</p>
+
+
+      <p>三个地方能读到 BUS 号：扫描后的 <code>BUS</code> 列、<code>Diagnostics → Routes</code>、电机固件警告（比如 <code>M02 / BUS0 / ID2</code>）。<strong>把你手里这 27 个 BUS 值记下来</strong>，图 17 里没有它。</p>
+
+
+      <p><strong>识别并分配 ID</strong></p>
+
+
+      <ol>
+<li><strong>准备手。</strong> 扶稳手，清空行程。上电，连 P4，等 <code>Online · Rx age</code> 开始变。打开 <code>Settings → Renumber Motor</code>。
+   <strong>应该看到：</strong> 两个 <code>Scan</code> 按钮可点，状态行不再提示连接 P4。</li>
+<li><strong>快扫。</strong> 点 <code>Scan (0–30)</code>。
+   <strong>应该看到：</strong> 进度走到 <code>124/124</code>，然后 <code>Found 27 servos.</code>；出现 27 行，含 <code>BUS</code>、<code>Current ID</code>、<code>New ID</code>、<code>Buzz</code>。</li>
+<li><strong>需要时全扫。</strong> 少电机、怀疑 ID 大于 30、或者扫到 <code>253</code>，就点 <code>Scan (0–253)</code>。
+   <strong>应该看到：</strong> 进度走到 <code>1016/1016</code>。每个有应答的 BUS/ID 出一行。多个电机共用同一地址时可能并成一行。</li>
+<li><strong>一次认一个电机。</strong> 长按某一行的 <code>Buzz</code>，看着手。
+   <strong>应该看到：</strong> 这个舵机朝松腱绳方向转约 <code>11.25°</code> 再回来，其他舵机不动。对照图 17 和上面的表，写清它是哪个关节、哪根腱绳。</li>
+<li><strong>拆开重复 ID。</strong> 一条 <code>Buzz</code> 让不止一个舵机同时动，就把这个 BUS/ID 当疑似重复。<strong>改接线之前先断电。</strong> 分开认出每个舵机，分别扫描、分别分配正确 ID。全部装回去之前再断一次电，然后重扫。</li>
+<li><strong>填目标 ID。</strong> 每一行的 <code>New ID</code> 填这个物理电机对应的 M 号。
+   <strong>应该看到：</strong> 目标是 0–26，每个号只用一次，27 行都有值。</li>
+<li><strong>执行重编号。</strong> 点 <code>Renumber All</code>。
+   <strong>应该看到：</strong> 状态显示 <code>Renumbering step i/n: BUSb IDold → IDnew</code>，最后是 <code>Motor IDs verified</code>。</li>
+<li><strong>重扫确认。</strong> 再点 <code>Scan (0–30)</code>。
+   <strong>应该看到：</strong> <code>Found 27 servos.</code>；目标 ID 0–26 每个一行；没有重复 BUS/ID；没有缺失或多余的舵机。</li>
+<li><strong>再校准。</strong> 见下面的警告。</li>
+</ol>
+
+
+      <p><strong>几条硬规则：</strong></p>
+
+
+      <ul>
+<li>新 ID 必须是 0–252 的整数，四条总线内唯一。别的总线上已经用过的目标会被拒绝。</li>
+<li><code>253</code> 是交换 ID 时用的临时地址，<strong>不要分配给电机</strong>。</li>
+<li>P4 固件要支持 ID 维护协议，而且不能被别的占用方控制或停在别的状态。握手失败通常是控制台和 P4 固件版本不一致。</li>
+<li><code>Buzz</code> 会让舵机真的动。手和线缆让开；松手后当前脉冲会走完。BUS 和 ID 都相同的舵机会一起动。</li>
+<li>重编号失败，或者过程中控制台丢了 P4：断电、重连、先跑 <code>Scan (0–253)</code>，再动别的。</li>
+</ul>
+
+
+      <aside class="docs-note"><p><strong>改过 ID 要重新校准。</strong> 改 ID 会让这个电机原来的校准和坐标基准失效。做电机扫掠之前，先确认保存的手动关节端点仍然有效，再对受影响的关节跑一次<a href="#run-the-motor-sweep">2.5 电机扫掠</a>，重测单关节。</p>
+</aside>
+
+      <h3 id="tactile-sensor-ids-and-mapping" tabindex="-1"><span class="docs-number">2.2</span> 触觉传感器 ID 与映射</h3>
+
+      <p>控制台把 15 个触觉模块映射到左手：5 根手指，每根 3 个模块。<code>2086495</code> 这版里，用 <code>Plot → Hand</code> 认模块、核对位置。<strong>桌面控制台没有改触觉 ID 的界面。</strong></p>
+
+
+      <p><strong>编号规则：所有手指都一样，指尖 0，远节指腹 1，近节指腹 2。</strong></p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>位置</th>
+<th style="text-align: right;">编号</th>
+<th>常用缩写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指尖</td>
+<td style="text-align: right;">0</td>
+<td>T</td>
+</tr>
+<tr>
+<td>远节指腹</td>
+<td style="text-align: right;">1</td>
+<td>D</td>
+</tr>
+<tr>
+<td>近节指腹</td>
+<td style="text-align: right;">2</td>
+<td>P</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>小指、无名指、中指、食指、拇指，五根手指都用这套 0/1/2。</p>
+
+
+      <aside class="docs-note"><p><strong>别当成整只手连号。</strong> 编号是每根手指内部从 0 开始，不是小指 0–2、无名指 3–5 这样往下排。拇指指尖还是 0，不是 12。</p>
+</aside>
+
+      <p>完整的触觉 CSV 里，同一个模块用 <code>finger_name</code> 和 <code>sensor_index</code> 标识。<code>sensor_index</code> 就是上面的编号：0 = 指尖、1 = 远节指腹、2 = 近节指腹。</p>
+
+
+      <p>用到的模型：指尖 <code>DP-S2015-Elite PXSR-STDDP03G</code>（52 个测点），指腹 <code>IP-S1610-Elite PXSR-STDIP03B</code>（每个 25 个测点）。</p>
+
+
+      <p><strong>测一遍反馈，确认模块没装错位置：</strong></p>
+
+
+      <ol>
+<li>先别开运动，打开 <code>Plot → Hand</code>。用桌面 S3 USB 连接的话，点 <code>S3</code> 的 <code>Connect</code>，确认 <code>Rx age</code> 会更新。</li>
+<li>一次只碰一个模块。从拇指或小指的指尖（编号 0）开始，再碰它的远节指腹（1）和近节指腹（2），然后换下一根手指。
+   <strong>应该看到：</strong> 力箭头出现在对应的手指和指节上。有合法 FULL 数据时，还会显示逐点颜色和热力图。</li>
+<li>要留证据，在 <code>Save Data</code> 里勾上 <code>05_tactile_full</code>，在 FULL 数据可用时一个一个重碰。到 CSV 里看对应的 <code>finger_name</code> 和 <code>sensor_index</code> 行的力值有没有变化。summary CSV 给的是每根手指的读数。</li>
+</ol>
+
+
+      <p>（图 18）是掌侧示意图，用它对照位置。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-tactile-map.png" width="900" height="590" alt="掌侧逻辑编号示意图。用触摸测试核对对应位置。" loading="lazy" decoding="async"><figcaption>图 18. 掌侧逻辑编号示意图。用触摸测试核对对应位置。</figcaption></figure>
+
+      <p><strong>对不上时：</strong></p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>看到什么</th>
+<th>查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部显示 <code>NONE</code>，或者哪根手指都不响应</td>
+<td>查 S3 供电和传感器连接；用桌面 S3 就查 USB 链路，走 P4 中继就查 S3 到 P4 的链路。</td>
+</tr>
+<tr>
+<td>只有 <code>SUMMARY</code>，没有热力图</td>
+<td>summary 只能力显示箭头。逐点颜色和热力图需要合法的 FULL 数据。桌面 S3 和 P4 中继都能传 FULL。</td>
+</tr>
+<tr>
+<td>单个模块不响应</td>
+<td>和相邻模块对比，再查这个模块和它的接线。</td>
+</tr>
+<tr>
+<td>响应出现在错误的手指或指节</td>
+<td>记下碰的位置和响应出的编号，对照板子和接线图核线束和模块位置。</td>
+</tr>
+<tr>
+<td>响应时有时无</td>
+<td>查供电和线缆。summary CSV 里有整帧丢失、CRC 和序号不匹配的计数。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h3 id="capture-the-joint-endpoints" tabindex="-1"><span class="docs-number">2.3</span> 采集关节端点</h3>
+
+      <p>（图 4）是关节校准页，图中展开的是拇指组，其他手指布局一样。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-joint-calibration.png" width="820" height="356" alt="关节校准页。图中展开的是拇指组，其他手指布局相同。" loading="lazy" decoding="async"><figcaption>图 4. 关节校准页。图中展开的是拇指组，其他手指布局相同。</figcaption></figure>
+
+      <p>界面编号：① 工具条（<code>Load</code> / <code>Clear Manual</code> / <code>Release tendons</code>）② <code>Manual</code> 计数 ③ 手指组复选框 ④ 关节行（复选框、关节名、<code>UNKNOWN</code>、<code>Raw</code>）⑤ <code>Manual Min</code> 与 <code>Set Min</code> ⑥ <code>Manual Max</code> 与 <code>Set Max</code> ⑦ 手动行程、URDF 行程和 JSON 状态。</p>
+
+
+      <ol>
+<li>打开 <code>Calibration → Joint Calibration</code>。<strong>一次只做一个关节。</strong> 用手轻轻带动它，确认 <code>Raw</code> 会变。读数不动就先查编码器或接线，别急着采。</li>
+<li>把关节摆到 URDF 最小角对应的实际姿态，点那一行的 <code>Set Min</code>。再摆到最大角对应的姿态，点 <code>Set Max</code>。<strong>到机械限位就停。</strong>
+   拿不准端点方向时（尤其是拇指旋转和左右摆），先确认这只手的关节朝向再保存。</li>
+<li>控制台会检查端点顺序，两个端点相等或反了会被拒绝。采失败就重新摆这两个姿态再做这个关节。
+   已经有端点对时，把 <code>Manual Span</code> 和 <code>URDF Span</code> 比一下。行里出现 <code>OFFSET</code>，先把这个差解决掉再跑电机扫掠。</li>
+<li><strong>应该看到：</strong> 每行采完显示已保存端点。一直做到 <code>Manual: 21/21</code>。</li>
+</ol>
+
+
+      <p><code>Release Tendons</code> 留给维护用。它会带动机构，并复位电机校准和多圈基准。</p>
+
+
+      <h3 id="refine-fingertip-contact-optional" tabindex="-1"><span class="docs-number">2.4</span> 精修指尖接触（可选）</h3>
+
+      <p>标准端点校准做完，可以直接去<a href="#run-the-motor-sweep">2.5</a>。要做双触觉精修，先把 S3 传感器桥接到桌面，确认 <code>Rx age</code> 在更新。</p>
+
+
+      <p>（图 5）是接触校准页。界面编号：① 触觉置零 ② 开始/停止/删除记录 ③ 求解/保存/清除 ④ 修正选项 ⑤ 前置条件 ⑥ 已记录样本 ⑦ 三维姿态预览。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-contact-calibration.png" width="900" height="523" alt="接触校准：触觉置零、记录滑动、求解、保存。" loading="lazy" decoding="async"><figcaption>图 5. 接触校准：触觉置零、记录滑动、求解、保存。</figcaption></figure>
+
+      <ol>
+<li>打开 <code>Calibration → Contact Calibration</code>。指尖不受力时点 <code>Tactile sensor force zeroing</code>，再点 <code>Start recording</code>，保持不动约两秒。
+   <strong>应该看到：</strong> 双触觉数据出现。</li>
+<li>让两个指尖传感器面互相贴住滑约 <code>1 cm</code>，然后抬起。
+   <strong>应该看到：</strong> <code>Trajectory N captured</code>。点 <code>Stop recording</code>。</li>
+<li>选 <code>Encoder correction (k/b)</code>，点 <code>Solve</code>。出现 <code>Fit complete</code> 后点 <code>Save Contact Calibration</code>。跑一次电机扫掠把修正应用上去。</li>
+</ol>
+
+
+      <h3 id="run-the-motor-sweep" tabindex="-1"><span class="docs-number">2.5</span> 跑电机扫掠</h3>
+
+      <p>（图 6）是电机校准页。界面编号：① <code>Load Joint &amp; Motor Calibration</code> ② <code>Calibrate Selected</code> / <code>Calibrate All</code> ③ 已选数量 ④ 手指组和关节复选框 ⑤ <code>Motor</code> / <code>ABS</code> / <code>Load</code> 表 ⑥ 自动 Min/Max/Span 加 ABS 限位、<code>Return offset</code>、<code>Travel shortfall</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-motor-calibration.png" width="900" height="523" alt="电机校准：自动扫掠，含每关节端点、ABS 限位、回位偏移和行程不足。" loading="lazy" decoding="async"><figcaption>图 6. 电机校准：自动扫掠，含每关节端点、ABS 限位、回位偏移和行程不足。</figcaption></figure>
+
+      <ol>
+<li>确认 P4 在线且空闲，<code>Manual: 21/21</code> 已完成，控制参数显示 <code>APPLIED</code>。</li>
+<li>手周围清空，<code>■ STOP</code> 放在手边。打开 <code>Calibration → Motor Calibration</code>，选要校的关节，点 <code>Calibrate Selected</code>。整只手可以用 <code>Calibrate All</code>。</li>
+<li><strong>应该看到：</strong> 被校关节变成 <code>READY</code>。整只手要 <code>READY 21/21</code>、<code>Motor multi-turn position: KNOWN</code>，没有 <code>FAILED</code> 行。有失败关节，打开 <code>Errors</code> 处理完再继续。</li>
+<li>把 <code>calibration_bundle.mmcal.json</code> 备份到仓库外面。它的默认目录是 <code>desktop/resources/config</code>。然后回到<a href="#move-one-joint-and-stop">1.3</a> 复测。</li>
+</ol>
+
+
+      <h3 id="restore-a-saved-calibration" tabindex="-1"><span class="docs-number">2.6</span> 恢复已有校准</h3>
+
+      <ol>
+<li>P4 空闲时点 <code>Load Joint &amp; Motor Calibration</code>，选这只手的 <code>.mmcal.json</code>。</li>
+<li>看清校验和适用范围，点 <code>Load to P4</code>。</li>
+<li>回到运动测试之前，先核对恢复后的关节状态。</li>
+</ol>
+
+
+      <p>原来的校准包会被复制到数据目录下的 <code>backups/</code>。</p>
+
+
+      <hr>
+
+
+      <h2 id="camera-and-glove-teleoperation" tabindex="-1"><span class="docs-number">3</span> 相机与手套遥操作</h2>
+
+      <p><strong>先决条件：</strong> 左手已经通过单关节测试。</p>
+
+
+      <p>跟踪可以先在浏览器里预览，觉得没问题再让它控制实体手。</p>
+
+
+      <h3 id="install-tracking" tabindex="-1"><span class="docs-number">3.1</span> 装跟踪软件</h3>
+
+      <ol>
+<li>装 <a href="https://github.com/conda-forge/miniforge#install">Miniforge for Linux</a>，初始化 Bash，重开终端。确认 <code>mamba --version</code> 能跑。</li>
+<li>拉代码并建环境：</li>
+</ol>
+
+
+      <pre><code class="language-bash">sudo apt update
+sudo apt install -y git git-lfs g++ make wget
+git lfs install
+cd ~
+git clone https://github.com/mm-hand/mmhand-teleop.git
+cd ~/mmhand-teleop
+git checkout ac96173
+git lfs pull
+mamba env create -f environment.yml
+conda activate mmhand
+</code></pre>
+
+
+      <p>如果你拿到的是 11 月 19 日的可运行包，解压到 <code>~/mmhand-teleop</code>，在那个目录里跑最后两条命令即可。图 1 和图 2 来自那个包。后来的版本把掌心相机放进了核心控制台。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/teleop-console-overview.png" width="900" height="506" alt="遥操作控制台：顶部连接栏、状态栏、手势相机和三维面板。截图来自 2026-11-19 的版本，更新的版本不再显示掌心相机那一行。" loading="lazy" decoding="async"><figcaption>图 1. 遥操作控制台：顶部连接栏、状态栏、手势相机和三维面板。截图来自 2026-11-19 的版本，更新的版本不再显示掌心相机那一行。</figcaption></figure>
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="520" height="390" alt="MediaPipe 成功识别左手。" loading="lazy" decoding="async"><figcaption>图 2. MediaPipe 成功识别左手。</figcaption></figure>
+
+      <p><strong>按你的输入设备多装一步：</strong></p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>输入</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RGB 相机（MediaPipe，CPU）</td>
+<td>跑下面的 MediaPipe 命令。用 D435 就选 RGB 采集节点。</td>
+</tr>
+<tr>
+<td>NVIDIA GPU（WiLoR）</td>
+<td><code>python -m pip install -r input/wilor/requirements.txt</code>，确认 <code>python -c "import onnxruntime as o; print(o.get_available_providers())"</code> 里出现 <code>CUDAExecutionProvider</code>。</td>
+</tr>
+<tr>
+<td>MANUS 手套</td>
+<td>先有授权的 MANUS Core SDK，跑 <code>make -C input/manus/assets</code>，再跑 <code>python -m input.manus.calibration --side left</code>，按提示完成手套校准。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>MediaPipe 的命令：</p>
+
+
+      <pre><code class="language-bash">cd ~/mmhand-teleop
+mkdir -p input/mediapipe/assets
+test -s input/mediapipe/assets/hand_landmarker.task || wget -O input/mediapipe/assets/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+python -m pip install --no-deps -r input/mediapipe/requirements.txt
+python -c "import mediapipe; print('MediaPipe OK')"
+</code></pre>
+
+
+      <h3 id="preview-the-left-hand" tabindex="-1"><span class="docs-number">3.2</span> 先预览左手</h3>
+
+      <pre><code class="language-bash">cd ~/mmhand-teleop
+conda activate mmhand
+python track.py --no-ros
+</code></pre>
+
+
+      <h4 id="sec-3-2-1" tabindex="-1"><span class="docs-number">3.2.1</span> 接上跟踪输入</h4>
+
+      <p>打开终端打印的地址。在 <code>Input</code> 里选 <code>mediapipe</code>、<code>wilor</code> 或 <code>manus</code>。用相机跟踪就在 <code>Camera</code> 里选 RGB 相机。点 <code>Connect</code>，把左手掌对着相机，或者动一动已经校准的左手套。</p>
+
+
+      <p>（图 1）是跟踪控制台。界面编号：① <code>Input</code> ② <code>Camera</code> ③ <code>Connect</code>/<code>Disconnect</code> ④ 掌心相机 ⑤ <code>Palm Connect</code> ⑥ ROS 输出 ⑦ 状态栏 ⑧ 手势相机 ⑨ MMHand 掌心立体 ⑩ 输入手 ⑪ 重定向后的 MMHand。</p>
+
+
+      <h4 id="sec-3-2-2" tabindex="-1"><span class="docs-number">3.2.2</span> 确认左手跟踪正常</h4>
+
+      <p><strong>应该看到：</strong> 输入手和重定向模型跟着你的左手动。用 MediaPipe 时，相机画面里有 21 点骨架（图 2）。</p>
+
+
+      <p>跟踪正常后，在跟踪终端按 <code>Ctrl+C</code>。</p>
+
+
+      <h3 id="drive-the-tested-hand" tabindex="-1"><span class="docs-number">3.3</span> 用手带实体手</h3>
+
+      <p><strong>准备两个终端，用两套 Python 环境，别混。</strong> 之前手动测试的控制台还开着的话，先按 <code>■ STOP</code> 并退出它的进程。</p>
+
+
+      <p><strong>终端 1：核心控制台。</strong> 先装好 ROS 2 Jazzy 并配好 apt 源，然后一次性建一个带 ROS 的核心环境：</p>
+
+
+      <pre><code class="language-bash">sudo apt install ros-jazzy-ros-base ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-std-msgs
+cd ~/mmhand-core-software
+source /opt/ros/jazzy/setup.bash
+python3.12 -m venv --system-site-packages .venv-ros
+source .venv-ros/bin/activate
+python -m pip install -r desktop/requirements.txt pillow scipy
+</code></pre>
+
+
+      <p>以后每次开会前跑：</p>
+
+
+      <pre><code class="language-bash">cd ~/mmhand-core-software
+source /opt/ros/jazzy/setup.bash
+source .venv-ros/bin/activate
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+python -c "import rclpy, std_msgs"
+python run.py
+</code></pre>
+
+
+      <p><strong>终端 2：跟踪。</strong></p>
+
+
+      <pre><code class="language-bash">cd ~/mmhand-teleop
+conda activate mmhand
+python track.py
+</code></pre>
+
+
+      <p><strong>然后按顺序做：</strong></p>
+
+
+      <ol>
+<li>打开两个终端各自打印的地址。在核心控制台里连 P4；在跟踪控制台里重连输入，确认跟踪和 ROS 输出都正常。
+   <strong>两个终端必须在同一个 ROS 域和同一个 RMW 实现下。</strong></li>
+<li>扶好手，清空运动范围，确认输入姿态和手的姿态差不多。在 <code>Control → Feedback Control</code> 里选一个已校准关节，点 <code>ENABLE Selected</code>，然后小幅移动输入。
+   <strong>应该看到：</strong> 输入一动 <code>ROS2 Target</code> 就变，<code>Current</code> 跟上去。</li>
+<li>这两项有一项不对，立刻按 <code>■ STOP</code>，然后看<a href="#ros-2">5.2 ROS 2</a>。</li>
+<li>结束：核心控制台按 <code>■ STOP</code>，两个终端都按 <code>Ctrl+C</code>，断电。</li>
+</ol>
+
+
+      <p><strong>停过之后想继续：</strong> 确认工作空间，重新选关节、启用，再慢慢动。</p>
+
+
+      <hr>
+
+
+      <h2 id="agilex-arm-with-pico" tabindex="-1"><span class="docs-number">4</span> AgileX 机械臂 + PICO</h2>
+
+      <p><strong>这一节用于：</strong> AgileX Nero 机械臂 + PICO 4 Ultra，每条臂一个 USB-CAN 通道。</p>
+
+
+      <p>机械臂控制台独立于手工作。截图是 11 月 19 日交付版本在仿真里的样子。</p>
+
+
+      <h3 id="prepare-the-arm-console" tabindex="-1"><span class="docs-number">4.1</span> 准备机械臂控制台</h3>
+
+      <p>在 Ubuntu 24.04 上，进入解压后的机械臂软件目录（里面要有 <code>setup.py</code>、<code>requirements.txt</code> 和 <code>third_party/pyAgxArm</code>）。用带 <code>Power Port Facing</code> 设置、并且头显 APK 对得上的那个版本。</p>
+
+
+      <pre><code class="language-bash">sudo apt update
+sudo apt install -y git build-essential python3.12-dev python3.12-venv adb usbutils can-utils libusb-1.0-0
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e ./third_party/pyAgxArm
+python setup.py build_ext --inplace
+</code></pre>
+
+
+      <p><strong>应该看到：</strong> <code>IK OK</code>。</p>
+
+
+      <p>打开头显的 USB 调试，插上，在头显里接受授权提示，然后：</p>
+
+
+      <pre><code class="language-bash">adb devices
+adb install -r apk/generated_apk/pico_head_relative_pose.apk
+ip -details link show type can
+</code></pre>
+
+
+      <p><strong>应该看到：</strong> ADB 把头显列成 <code>device</code>，APK 安装显示 <code>Success</code>，每个接上的适配器都有 CAN 接口。</p>
+
+
+      <p><code>can0</code> 存在但没起来、机械臂已停的情况下，开控制台前先配：</p>
+
+
+      <pre><code class="language-bash">sudo ip link set can0 down
+sudo ip link set can0 type can bitrate 1000000
+sudo ip link set can0 up
+ip -details link show can0
+</code></pre>
+
+
+      <p>确认状态是 <code>UP</code>，<code>bitrate 1000000</code>。接口名按实际接的那一侧换。</p>
+
+
+      <p>然后在项目目录里、环境激活的状态下跑 <code>python run.py</code>，打开终端打印的地址。</p>
+
+
+      <h3 id="match-the-simulated-and-physical-base" tabindex="-1"><span class="docs-number">4.2</span> 让仿真基座和实物对得上</h3>
+
+      <p>（图 11）是机械臂控制台：① <code>Connect Arms</code> ② ROS 2 输出 ③ <code>STOP</code> ④ 标签页 ⑤ 状态栏 ⑥ 图例 ⑦ <code>System Log</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-main-ui.png" width="860" height="645" alt="机械臂控制台：① Connect Arms ② ROS 2 输出 ③ STOP ④ 标签页 ⑤ 状态栏 ⑥ 图例 ⑦ System Log。" loading="lazy" decoding="async"><figcaption>图 11. 机械臂控制台：① Connect Arms ② ROS 2 输出 ③ STOP ④ 标签页 ⑤ 状态栏 ⑥ 图例 ⑦ System Log。</figcaption></figure>
+
+      <ol>
+<li>点 <code>STOP</code>。
+   <strong>应该看到：</strong> <code>System: STOPPED</code>，出现 <code>Start</code> 按钮。</li>
+<li>进 <code>Settings</code>，核对所连那一侧的 <code>Startup Pose</code>。把 <code>Power Port Facing</code> 设成和实物基座一致：按（图 13）选 <code>Front</code> 或 <code>Down</code>。其他安装方式请用已验证的基座坐标。</li>
+<li>点 <code>Apply</code>。
+   <strong>应该看到：</strong> <code>Settings applied</code>。在 <code>Arm Simulation</code> 里确认品红标记和实物电源口位置一致，再去连接。</li>
+</ol>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-orientation.png" width="820" height="445" alt="Front 和 Down 两种电源口朝向。仅示意：连接前核对实物电源口和品红标记。" loading="lazy" decoding="async"><figcaption>图 13. Front 和 Down 两种电源口朝向。仅示意：连接前核对实物电源口和品红标记。</figcaption></figure>
+
+      <p>（图 12）是设置页：① <code>Startup Pose</code> ② <code>Base Frames</code> ③ <code>Power Port Facing</code> ④ <code>Apply</code> ⑤ <code>Restore Defaults</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-settings.png" width="860" height="645" alt="设置页：① 启动姿态 ② 基座坐标 ③ 电源口朝向 ④ 应用 ⑤ 恢复默认。" loading="lazy" decoding="async"><figcaption>图 12. 设置页：① 启动姿态 ② 基座坐标 ③ 电源口朝向 ④ 应用 ⑤ 恢复默认。</figcaption></figure>
+
+      <h3 id="connect-follow-and-stop" tabindex="-1"><span class="docs-number">4.3</span> 连接、跟随、停止</h3>
+
+      <p>（图 14）是连接页：① 机械臂列表行 ② 通道 ③ <code>Connect</code>/<code>Disconnect</code> ④ <code>Close</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-connect-dialog.png" width="820" height="615" alt="连接机械臂：① 机械臂列表 ② 通道 ③ 连接/断开 ④ 关闭。" loading="lazy" decoding="async"><figcaption>图 14. 连接机械臂：① 机械臂列表 ② 通道 ③ 连接/断开 ④ 关闭。</figcaption></figure>
+
+      <ol>
+<li>扶好机械臂，清空它启动时的整条路径，硬件急停放在手边。<strong><code>Connect Arms</code> 会直接启用实体机械臂。</strong> 选有线的那一侧和它的 CAN 通道，然后连接。</li>
+<li>点 <code>Start</code>，确认实物和仿真的基座一致，在对话框里确认。机械臂会走到启动姿态。
+   <strong>应该看到：</strong> <code>STARTUP → ALIGNING → TELEOP</code>。</li>
+<li>慢慢动控制器，看实体臂和仿真臂是不是同方向动。反馈一卡就停。</li>
+</ol>
+
+
+      <p>（图 15）是启动对话框：① 提示文字 ② <code>Cancel</code> ③ <code>Start</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-start-dialog.png" width="820" height="615" alt="启动对话框：① 提示 ② 取消 ③ 启动。" loading="lazy" decoding="async"><figcaption>图 15. 启动对话框：① 提示 ② 取消 ③ 启动。</figcaption></figure>
+
+      <aside class="docs-note"><p><strong>停止不等于断电。</strong> 按 <code>STOP</code> 只是停止跟随，机械臂仍然带力保持。退出进程（<code>Ctrl+C</code>）之前先扶住机械臂，再按设备断电流程走。只点 <code>Disconnect</code> 不能保证扭矩已经卸掉。</p>
+</aside>
+
+      <p>CAN 通道或头显连不上，看<a href="#arm-and-headset">5.3 机械臂与头显</a>。</p>
+
+
+      <hr>
+
+
+      <h2 id="desktop-software-reference" tabindex="-1"><span class="docs-number">5</span> 参考</h2>
+
+      <h3 id="connection-and-motion" tabindex="-1"><span class="docs-number">5.1</span> 连接与运动</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>看到什么</th>
+<th>查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到 P4 设备</td>
+<td>跑 <code>lsusb</code> 和 <code>ls /dev/ttyACM*</code>。原生 USB 口报 <code>303a:1001</code>；<code>1a86:55d3</code> 是 CH343 烧录口。查数据线和 <code>dialout</code> 组。</td>
+</tr>
+<tr>
+<td>端口能开但一直是旧数据</td>
+<td>确认 P4 供电、选对设备、线没问题。等 <code>Rx age</code> 开始变化再用。要是握手被拒，控制台和板子固件要同一版本。</td>
+</tr>
+<tr>
+<td>某个关节 <code>Raw</code> 不动</td>
+<td>先确认 P4 反馈是新的，再查对应的编码器、S3 传感器板和 S3–P4 CAN 链路。光有桌面 USB 链路不代表编码器正常。</td>
+</tr>
+<tr>
+<td>校准或启用被拒</td>
+<td>打开 <code>Errors</code> 和 <code>Diagnostics</code>。查在线/空闲状态、选中的关节、编码器实时反馈、参数是否已应用。跑扫掠前确认 <code>Manual: 21/21</code>。</td>
+</tr>
+<tr>
+<td>出现 <code>OFFSET</code>、<code>WEAK RETURN</code>、<code>HIGH FRICTION</code>、<code>FAILED</code></td>
+<td>查这个关节采到的姿态、装配、弹簧回位、腱绳走线和预紧。改完再重测这个关节。</td>
+</tr>
+<tr>
+<td>点 <code>Send</code> 没反应</td>
+<td>确认选中的行是 <code>ENABLED</code> 且在 <code>FEEDBACK</code> 模式。把 <code>Current</code> 和目标角度、限位对一下。碰撞、过载、反馈不新、工作空间告警，任何一种出现就停。</td>
+</tr>
+<tr>
+<td>连接断了</td>
+<td>重连，确认反馈是活的，重新选关节。确认手上的状态之后才能再启用。</td>
+</tr>
+<tr>
+<td>相机找不到或被占用</td>
+<td>选一个彩色 UVC 节点，从别的进程里释放它，刷新。掌心相机单独连接。</td>
+</tr>
+<tr>
+<td>三维模型空白，或 STL 没有顶点</td>
+<td>在跟踪仓库里跑 <code>git lfs pull</code>。确认 STL 里是网格数据，不是 LFS 指针。</td>
+</tr>
+<tr>
+<td>CPU 机器上 <code>ERROR · wilor</code></td>
+<td>改用 <code>mediapipe</code>，接 RGB 相机。显示 <code>WAITING</code> 就看预览画面、光照和左手掌是否在视野内。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h3 id="ros-2" tabindex="-1"><span class="docs-number">5.2</span> ROS 2</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>检查</th>
+<th>期望结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发布端有数据</td>
+<td>跟踪环境里跑 <code>ros2 topic echo /mmhand/joint_angle_deg --once</code>，打印 21 个有限角度值，单位度，顺序 <code>J00</code>–<code>J20</code>。</td>
+</tr>
+<tr>
+<td>订阅端收到了</td>
+<td>核心控制台里，输入一动，已启用关节的 <code>ROS2 Target</code> 就更新，<code>Current</code> 显示实测响应。</td>
+</tr>
+<tr>
+<td>核心侧没目标</td>
+<td>查 <code>ROS2 INPUT</code>、关节启用状态、两个终端的 <code>ROS_DOMAIN_ID</code> 和 <code>RMW_IMPLEMENTATION</code>。确认每套 Python 环境里 <code>import rclpy, std_msgs</code> 都能过。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>核心订阅 <code>/mmhand/joint_angle_deg</code>（<code>std_msgs/msg/Float32MultiArray</code>）。跟踪还会发 <code>/mmhand/keypoints</code>，用 WiLoR 或 MANUS 时另发 <code>/mmhand/finger_pad_directions</code>。</p>
+
+
+      <p>示例正弦发送器发的是<strong>以 0° 为中心的绝对角度</strong>，21 个通道全发。幅度设得小，也可能让手从当前姿态走出很大一步。第一次运动还是用手动流程。</p>
+
+
+      <h3 id="arm-and-headset" tabindex="-1"><span class="docs-number">5.3</span> 机械臂与头显</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>看到什么</th>
+<th>查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adb devices</code> 空的或 <code>unauthorized</code></td>
+<td>查 USB 线和调试开关，在头显里接受提示。Linux 报权限错误就查 Android udev 规则和 <code>plugdev</code> 组。</td>
+</tr>
+<tr>
+<td><code>PICO Input: WAITING</code></td>
+<td>查 APK 对不对、头显是否唤醒、<code>System Log</code>。开控制台时要选真实 PICO 输入。演示模式也能通过 <code>Connect Arms</code> 启用实体臂。</td>
+</tr>
+<tr>
+<td>CAN 通道缺失、没起来或 <code>BUS-OFF</code></td>
+<td>停下机械臂和进程，查 USB-CAN 适配器、驱动、供电、接线、终端电阻和波特率。每条臂用单独通道。</td>
+</tr>
+<tr>
+<td>没有 <code>Start</code> 按钮，或者安装设置被拒</td>
+<td>按 <code>STOP</code>，等 <code>STOPPED</code>。应用并确认设置后再开始。</td>
+</tr>
+<tr>
+<td>跟随时反馈变旧</td>
+<td>立刻按 <code>STOP</code>。查供电、线缆、适配器，再恢复。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h3 id="recording-and-diagnostics" tabindex="-1"><span class="docs-number">5.4</span> 记录与诊断</h3>
+
+      <h4 id="sec-5-4-1" tabindex="-1"><span class="docs-number">5.4.1</span> 看当前姿态和目标姿态</h4>
+
+      <p><code>Plot → Hand</code> 里灰色是当前姿态，浅绿是目标姿态。在顶栏连掌心相机能看到实时立体画面，连桌面 S3 桥能看到触觉叠图。<code>Plot → Curves</code> 显示选中关节的实测角和目标角。</p>
+
+
+      <p>（图 8）界面编号：① 颜色图例 ② <code>Reset view</code> ③ <code>Show target</code> ④ 反馈与触觉状态 ⑤ 当前姿态（灰）⑥ 掌心立体画面。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-plot-hand.png" width="900" height="523" alt="Plot → Hand：灰色是当前姿态，浅绿是目标姿态，可叠加掌心立体画面。" loading="lazy" decoding="async"><figcaption>图 8. Plot → Hand：灰色是当前姿态，浅绿是目标姿态，可叠加掌心立体画面。</figcaption></figure>
+
+      <h4 id="sec-5-4-2" tabindex="-1"><span class="docs-number">5.4.2</span> 选要记录的 CSV 表</h4>
+
+      <p>记录由核心控制台启动。要改记录哪些表：点 <code>Stop Recording → Save Data</code>，勾选 CSV 表，再点 <code>Start Recording</code>。</p>
+
+
+      <p><strong>应该看到：</strong> 按钮变成 <code>Stop Recording</code>。停止记录才会把文件写完。</p>
+
+
+      <p>（图 9）界面编号：① <code>Save Data</code> ② 对话框标题和说明 ③ CSV 表列表 ④ 可选的 <code>05_tactile_full</code> ⑤ <code>Cancel</code> ⑥ <code>Start Recording</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-save-data-scope.png" width="900" height="523" alt="Save Data Scope：选要记录的 CSV 表，再开始记录。" loading="lazy" decoding="async"><figcaption>图 9. Save Data Scope：选要记录的 CSV 表，再开始记录。</figcaption></figure>
+
+      <p>文件写到 <code>logs/recordings_YYYYMMDD_HHMMSS_ffffff/</code>：</p>
+
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_core_state.csv</code></td>
+<td>模式、状态机、故障、校准状态、多圈</td>
+</tr>
+<tr>
+<td><code>02_joint_feedback.csv</code></td>
+<td>21 个关节：当前、慢速、目标、编码器原始、有效位、启用位</td>
+</tr>
+<tr>
+<td><code>03_motor_feedback.csv</code></td>
+<td>27 个电机：目标 ABS、实际、负载、速度、电流、电压、温度</td>
+</tr>
+<tr>
+<td><code>04_tactile_summary.csv</code></td>
+<td>每个手指模块的触觉摘要</td>
+</tr>
+<tr>
+<td><code>05_tactile_full.csv</code></td>
+<td>逐点触觉表（可选）</td>
+</tr>
+<tr>
+<td><code>06_operation_events.csv</code></td>
+<td>操作和状态事件</td>
+</tr>
+<tr>
+<td><code>07_teleop_input.csv</code></td>
+<td>ROS 2 输入帧和被拒原因</td>
+</tr>
+<tr>
+<td><code>08_raw_frames.csv</code></td>
+<td>原始协议帧，调试用</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <h4 id="sec-5-4-3" tabindex="-1"><span class="docs-number">5.4.3</span> 看诊断</h4>
+
+      <p>打开 <code>Settings → Diagnostics</code>，或者点状态徽章，能看到关节和电机计数、单条问题、操作历史。动作被拒绝的原因在 <code>Errors</code> 和 <code>System Log</code> 里。</p>
+
+
+      <p>（图 10）界面编号：① 电机、编码器、占用方、状态时间计数 ② 问题列表 ③ 选中问题详情 ④ 操作历史 ⑤ 任务运行时、路由、指纹、原始快照 ⑥ <code>System Log</code>。</p>
+
+
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-diagnostics.png" width="900" height="523" alt="诊断页：问题列表、操作历史、原始运行时信息。" loading="lazy" decoding="async"><figcaption>图 10. 诊断页：问题列表、操作历史、原始运行时信息。</figcaption></figure>
+
+      <aside class="docs-note"><p><strong>两个会动手的维护按钮。</strong> <code>Replay</code> 会把录好的 CSV 在选中的关节上播一遍，能带动实体手，用 <code>■ STOP</code> 停。<code>Direct Control</code> 按逻辑 ABS 计数直接驱动电机。<code>Initializing motor coordinates</code> 可能清掉已保存的电机校准。用这两组控制时，手要扶稳，行程内清空。</p>
+</aside>
+
+      <h3 id="versions-and-files" tabindex="-1"><span class="docs-number">5.5</span> 版本与文件</h3>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>组件</th>
+<th>覆盖版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心控制台与 P4/S3 固件</td>
+<td><code>2086495</code>，协议 v11，参数 schema v8，校准包 v7</td>
+</tr>
+<tr>
+<td>手部跟踪</td>
+<td>2026 年 11 月 19 日可运行包，源码版本 <code>ac96173</code></td>
+</tr>
+<tr>
+<td>AgileX 机械臂控制台</td>
+<td>2026 年 11 月 19 日交付版，含 <code>Power Port Facing</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>数据</th>
+<th>默认位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前校准与备份</td>
+<td><code>desktop/resources/config/calibration_bundle.mmcal.json</code>，备份在同目录的 <code>backups/</code>。可用 <code>MMHAND_DATA_DIR</code> 改数据目录。</td>
+</tr>
+<tr>
+<td>核心会话与记录</td>
+<td>核心仓库下的 <code>logs/session_*.log</code> 和 <code>logs/recordings_*/</code>。可用 <code>MMHAND_LOG_DIR</code> 改日志根目录。</td>
+</tr>
+<tr>
+<td>机械臂设置与日志</td>
+<td>机械臂项目下的 <code>settings.json</code> 和 <code>logs/control.log</code>。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <p>每个控制台都会打印自己的本地浏览器地址。默认端口 <code>8080</code>，端口被占时会换。机械臂另外用 <code>9100</code> 收 PICO 输入，<code>9101</code> 走单客户端 IPC。</p>
+
+
+      <p><strong>关于截图：</strong> 跟踪的图是真实会话，核心的图是离线截的，机械臂的图是仿真。这一版的整机硬件验收还没做完。</p>
+
+      <footer class="docs-article-footer"><a href="../doc.html">← 全部文档</a></footer>
+    </article>
+  </main>
+</body>
+</html>

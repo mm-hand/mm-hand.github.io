@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="一只手买什么、多少钱、在哪买。表中价格为中国采购价。">
+  <title>物料清单 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/bill-of-materials.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/bill-of-materials.html">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=standalone">
+  <link rel="stylesheet" href="../../assets/css/docs.css?v=lang">
+  <script src="../../assets/js/main-v3.js?v=20261118-next" defer></script>
+  <script src="../../assets/js/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="docs-skip-link" href="#guide">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab 主页">
+        <img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a class="active" href="../doc.html">文档</a>
+        <a href="../../#contact">联系</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-lang" href="../../docs/bill-of-materials.html" hreflang="en" lang="en" data-lang-switch data-lang-base="../../docs/bill-of-materials.html">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-shell docs-layout">
+    <details class="docs-toc">
+      <summary>本页目录</summary>
+      <nav aria-label="本页目录">
+          <ol role="list">
+            <li><a href="#cost-breakdown"><span class="docs-number">1</span> <span>成本构成</span></a></li>
+            <li><a href="#fasteners-and-pins"><span class="docs-number">2</span> <span>紧固件与销钉</span></a></li>
+            <li><a href="#bearings-and-tendon-hardware"><span class="docs-number">3</span> <span>轴承与腱绳五金</span></a></li>
+            <li><a href="#actuation-and-tactile-sensors"><span class="docs-number">4</span> <span>驱动与触觉传感器</span></a></li>
+            <li><a href="#return-springs"><span class="docs-number">5</span> <span>回位弹簧</span></a></li>
+            <li><a href="#electronics-and-cables"><span class="docs-number">6</span> <span>电子与线缆</span></a></li>
+            <li><a href="#structure-print-and-skinning"><span class="docs-number">7</span> <span>结构、打印与蒙皮</span></a></li>
+            <li><a href="#sec-8"><span class="docs-number">8</span> <span>采购说明</span></a></li>
+          </ol>
+      </nav>
+    </details>
+
+    <article class="docs-article" aria-labelledby="guide">
+      <header>
+        <a class="docs-back" href="../doc.html">← 全部文档</a>
+        <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">物料清单</span></h1>
+      </header>
+
+      <p><strong>一只手的基础成本估算：¥9,257.93 / $1,387.86。</strong></p>
+
+
+      <aside class="docs-note"><p><strong>表里的价格都是中国采购价。</strong> 单价和小计以人民币计，来源是国内的渠道：天猫、淘宝、嘉立创、立创商城。美元列只是按上面的汇率折算出来做预算参考，不是境外报价。</p>
+</aside>
+
+      <p>价格来自记录下来的商品页和报价单，汇率按 <code>1 CNY = 0.14991 USD</code>（2026-12-04）。整包和批量价格已经摊到单只手上。</p>
+
+
+      <p><strong>所以：</strong> 人在国内、按表下单，总价就是这个数；在境外采购，还要另算运费、关税和当地渠道差价。</p>
+
+
+      <aside class="docs-note"><p><strong>价格怎么算的：</strong> 每行小计用未四舍五入的单价乘数量，再取到分。分类小计和总计是把表里显示的小计加起来。</p>
+</aside>
+
+      <p><strong>怎么用这张表：</strong> 每一类先看数量，再看规格。规格里的型号对不上就别替换，尤其是轴承、磁铁和舵机。</p>
+
+
+      <hr>
+
+
+      <h2 id="cost-breakdown" tabindex="-1"><span class="docs-number">1</span> 成本构成</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>类别</th>
+<th style="text-align: right;">人民币</th>
+<th style="text-align: right;">美元</th>
+<th style="text-align: right;">占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>触觉传感器</td>
+<td style="text-align: right;">¥3,435.00</td>
+<td style="text-align: right;">$514.94</td>
+<td style="text-align: right;">37.1%</td>
+</tr>
+<tr>
+<td>驱动</td>
+<td style="text-align: right;">¥3,202.20</td>
+<td style="text-align: right;">$480.04</td>
+<td style="text-align: right;">34.6%</td>
+</tr>
+<tr>
+<td>电子与线缆</td>
+<td style="text-align: right;">¥2,197.80</td>
+<td style="text-align: right;">$329.46</td>
+<td style="text-align: right;">23.7%</td>
+</tr>
+<tr>
+<td>回位弹簧</td>
+<td style="text-align: right;">¥245.60</td>
+<td style="text-align: right;">$36.81</td>
+<td style="text-align: right;">2.7%</td>
+</tr>
+<tr>
+<td>轴承与腱绳五金</td>
+<td style="text-align: right;">¥90.28</td>
+<td style="text-align: right;">$13.54</td>
+<td style="text-align: right;">1.0%</td>
+</tr>
+<tr>
+<td>结构、打印与蒙皮</td>
+<td style="text-align: right;">¥80.67</td>
+<td style="text-align: right;">$12.10</td>
+<td style="text-align: right;">0.9%</td>
+</tr>
+<tr>
+<td>紧固件与销钉</td>
+<td style="text-align: right;">¥6.38</td>
+<td style="text-align: right;">$0.97</td>
+<td style="text-align: right;">0.1%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>¥9,257.93</strong></td>
+<td style="text-align: right;"><strong>$1,387.86</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <figure class="docs-figure"><img src="../../assets/docs/bom/images/cost-breakdown.png?v=085376cb" width="720" height="450" alt="一只手的基础成本构成饼图。" loading="lazy" decoding="async"><figcaption>图 1. 一只手的基础成本构成，按人民币占比。</figcaption></figure>
+
+      <p>下面每类表的单价和小计只列人民币，方便国内下单。美元单价见英文原表。</p>
+
+
+      <hr>
+
+
+      <h2 id="fasteners-and-pins" tabindex="-1"><span class="docs-number">2</span> 紧固件与销钉</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>零件</th>
+<th>规格</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">单价</th>
+<th style="text-align: right;">小计</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>热熔嵌件</td>
+<td>M2 × 3 × 3 mm</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">¥0.07</td>
+<td style="text-align: right;">¥1.05</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>热熔嵌件</td>
+<td>M1.6 × 3 × 2.5 mm</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">¥0.055</td>
+<td style="text-align: right;">¥1.38</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>六角螺母</td>
+<td>M2</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">¥0.06</td>
+<td style="text-align: right;">¥1.50</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>螺丝</td>
+<td>M2 × 10 mm</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">¥0.04</td>
+<td style="text-align: right;">¥0.92</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>螺丝</td>
+<td>M2 × 12 mm</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">¥0.044</td>
+<td style="text-align: right;">¥0.44</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>销钉</td>
+<td>Ø1 × 8 mm</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">¥0.0315</td>
+<td style="text-align: right;">¥0.47</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>销钉</td>
+<td>Ø1 × 10 mm</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">¥0.032</td>
+<td style="text-align: right;">¥0.32</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>销钉</td>
+<td>Ø1 × 14 mm</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">¥0.035</td>
+<td style="text-align: right;">¥0.18</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>销钉</td>
+<td>Ø2 × 4 mm</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">¥0.0242</td>
+<td style="text-align: right;">¥0.12</td>
+<td>天猫</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <hr>
+
+
+      <h2 id="bearings-and-tendon-hardware" tabindex="-1"><span class="docs-number">3</span> 轴承与腱绳五金</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>零件</th>
+<th>规格</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">单价</th>
+<th style="text-align: right;">小计</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手指轴承</td>
+<td>B676ZZ，6 × 10 × 3 mm（内径 × 外径 × 厚）</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">¥0.80</td>
+<td style="text-align: right;">¥32.00</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>法兰轴承</td>
+<td>F6703，17 × 23 × 4 mm</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">¥3.60</td>
+<td style="text-align: right;">¥7.20</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>磁铁</td>
+<td>N52，径向充磁，4 × 1 mm</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">¥0.60</td>
+<td style="text-align: right;">¥12.60</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>Dyneema 腱绳</td>
+<td>Ø1 mm，蓝、黄、红、白；27 段，每段 150 cm</td>
+<td style="text-align: right;">40.5 m</td>
+<td style="text-align: right;">¥0.95 / m</td>
+<td style="text-align: right;">¥38.48</td>
+<td>淘宝</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <hr>
+
+
+      <h2 id="actuation-and-tactile-sensors" tabindex="-1"><span class="docs-number">4</span> 驱动与触觉传感器</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>零件</th>
+<th>规格</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">单价</th>
+<th style="text-align: right;">小计</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FEETECH 舵机</td>
+<td>STS3215-12V（ST-3215-C018，1:345 减速比）</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">¥110.00</td>
+<td style="text-align: right;">¥2,970.00</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>舵机绞盘</td>
+<td>1/10 RC 25T 绞盘轮</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">¥7.50</td>
+<td style="text-align: right;">¥202.50</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>舵机臂</td>
+<td>25T 金属圆盘臂（银色）</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">¥1.10</td>
+<td style="text-align: right;">¥29.70</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>PaXini 指腹触觉传感器</td>
+<td>S1610（PX6AX-GEN4-IP-S1610-Elite）</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">¥199.00</td>
+<td style="text-align: right;">¥1,990.00</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>PaXini 指尖触觉传感器</td>
+<td>S2015（PX6AX-GEN4-DP-S2015-Elite）</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">¥199.00</td>
+<td style="text-align: right;">¥995.00</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>传感器线束</td>
+<td>DF53，180 mm</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">¥18.00</td>
+<td style="text-align: right;">¥270.00</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>传感器线束</td>
+<td>DF53，90 mm</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">¥18.00</td>
+<td style="text-align: right;">¥180.00</td>
+<td>PaXini 商城</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <hr>
+
+
+      <h2 id="return-springs" tabindex="-1"><span class="docs-number">5</span> 回位弹簧</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>零件</th>
+<th>规格</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">单价</th>
+<th style="text-align: right;">小计</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定制拉簧</td>
+<td>弹簧钢，0.6 × 6 × 28 mm（线径 × 外径 × 钩长）</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">¥6.66</td>
+<td style="text-align: right;">¥33.30</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>定制拉簧</td>
+<td>弹簧钢，0.7 × 5 × 48 mm（线径 × 外径 × 钩长）</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">¥6.66</td>
+<td style="text-align: right;">¥33.30</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>不锈钢弹簧导套</td>
+<td>0.6 mm 线 × 3.5 mm 外径 × 1.2 m</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">¥6.62963</td>
+<td style="text-align: right;">¥179.00</td>
+<td>天猫</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <hr>
+
+
+      <h2 id="electronics-and-cables" tabindex="-1"><span class="docs-number">6</span> 电子与线缆</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>零件</th>
+<th>规格</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">单价</th>
+<th style="text-align: right;">小计</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定制编码器板</td>
+<td>encoder_1_2_3 板：5 个 encoder1、5 个 encoder2、6 个 encoder3，0.8 mm 二层板，PCB 加双面 SMT（嘉立创供料），订单 Y44</td>
+<td style="text-align: right;">1 板</td>
+<td style="text-align: right;">¥723.712</td>
+<td style="text-align: right;">¥723.71</td>
+<td>嘉立创</td>
+</tr>
+<tr>
+<td>定制手掌主板</td>
+<td>四层 1.60 mm，PCB 加双面 SMT（嘉立创供料），含公开库存 DF53 连接器，报价 Y48</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥232.86</td>
+<td style="text-align: right;">¥232.86</td>
+<td>嘉立创</td>
+</tr>
+<tr>
+<td>定制电机控制板</td>
+<td>四层 1.60 mm，PCB 加顶面 SMT（嘉立创供料），订单 Y49</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥238.226</td>
+<td style="text-align: right;">¥238.23</td>
+<td>嘉立创</td>
+</tr>
+<tr>
+<td>定制 12 V 电源板</td>
+<td>四层 1.60 mm，PCB 加顶面 SMT（嘉立创供料），订单 Y47</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥168.332</td>
+<td style="text-align: right;">¥168.33</td>
+<td>嘉立创</td>
+</tr>
+<tr>
+<td>定制 FPC，编码器 1 到 2</td>
+<td>二层软板，52 × 16 mm，0.12 mm 基材加 0.20 mm PI 补强（触点处 0.32 mm），裸板，订单 Y50</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">¥10.205</td>
+<td style="text-align: right;">¥61.23</td>
+<td>嘉立创</td>
+</tr>
+<tr>
+<td>定制 FPC，编码器 2 到 3</td>
+<td>二层软板，52.4 × 16 mm，0.12 mm 基材加 0.20 mm PI 补强（触点处 0.32 mm），裸板，订单 Y51</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">¥10.21133</td>
+<td style="text-align: right;">¥61.27</td>
+<td>嘉立创</td>
+</tr>
+<tr>
+<td>FPC 线</td>
+<td>0.5 mm 间距，6 针，反向，100 mm（JS05B-06P-100-3-4，C5151974）</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥0.338</td>
+<td style="text-align: right;">¥0.34</td>
+<td>立创商城</td>
+</tr>
+<tr>
+<td>FPC 线</td>
+<td>0.5 mm 间距，6 针，反向，50 mm（JS05B-06P-050-3-4，C5151973）</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">¥0.33</td>
+<td style="text-align: right;">¥1.65</td>
+<td>立创商城</td>
+</tr>
+<tr>
+<td>FPC 线（可选替代）</td>
+<td>0.5 mm 间距，6 针，反向，100 mm。不计入基础总价</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">¥0.338</td>
+<td style="text-align: right;">¥3.38</td>
+<td>立创商城</td>
+</tr>
+<tr>
+<td>XT30（2+2）线</td>
+<td>母对母，直头，100 mm</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥9.00</td>
+<td style="text-align: right;">¥9.00</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>电源</td>
+<td>明纬 GST60A12-P1J，12 V 5 A（60 W）</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥65.00</td>
+<td style="text-align: right;">¥65.00</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>电源转接线</td>
+<td>XT60 母转 5.5 × 2.1 mm 母，≤100 W</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥8.80</td>
+<td style="text-align: right;">¥8.80</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>微雪立体 USB 相机</td>
+<td>AR0144</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥373.00</td>
+<td style="text-align: right;">¥373.00</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>USB-C 相机线</td>
+<td>USB-C 转 USB-C，2 m（绿联，PD100W 5A）</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥35.90</td>
+<td style="text-align: right;">¥35.90</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>微雪开发板</td>
+<td>ESP32-S3-Nano-M</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥55.08</td>
+<td style="text-align: right;">¥55.08</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>微雪开发板</td>
+<td>ESP32-P4-Pico-M</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">¥77.00</td>
+<td style="text-align: right;">¥77.00</td>
+<td>淘宝</td>
+</tr>
+<tr>
+<td>定制 FEETECH 舵机线</td>
+<td>SCS/STS 系列，3 针 5264 端子，400 mm，黑/白/红</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">¥3.20</td>
+<td style="text-align: right;">¥86.40</td>
+<td>淘宝</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <aside class="docs-note"><p>定制 PCB 和 FPC 的报价截图（「Full-size quote」）在英文版同一节里，点开可以看整张报价单。</p>
+</aside>
+
+      <hr>
+
+
+      <h2 id="structure-print-and-skinning" tabindex="-1"><span class="docs-number">7</span> 结构、打印与蒙皮</h2>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th>零件</th>
+<th>规格</th>
+<th style="text-align: right;">数量</th>
+<th style="text-align: right;">单价</th>
+<th style="text-align: right;">小计</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 打印耗材</td>
+<td>Bambu PLA Basic</td>
+<td style="text-align: right;">1 kg</td>
+<td style="text-align: right;">¥41.66667</td>
+<td style="text-align: right;">¥41.67</td>
+<td>天猫</td>
+</tr>
+<tr>
+<td>硅胶蒙皮</td>
+<td>食品级，0° Shore A，1 kg</td>
+<td style="text-align: right;">1 kg</td>
+<td style="text-align: right;">¥39.00</td>
+<td style="text-align: right;">¥39.00</td>
+<td>淘宝</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+      <hr>
+
+
+      <h2 id="sec-8" tabindex="-1"><span class="docs-number">8</span> 采购说明</h2>
+
+      <p>下单前把这几条看完，能省掉不少返工。</p>
+
+
+      <ul>
+<li><strong>舵机价格是参考价。</strong> ST-3215-C018 的 ¥110 来自 RoboWiki 频道（2026-11-11），不是核对过的淘宝成交价。</li>
+<li><strong>相机已下架。</strong> AR0144 现在搜不到，保留的是最后一次标价，只用于做预算。</li>
+<li><strong>腱绳按一种价算。</strong> Dyneema 按 ¥0.95/m 估，四种颜色同价。实际价格看颜色搭配。</li>
+<li><strong>拉簧和导套是定制报价</strong>，不是现货价。</li>
+<li><strong>嘉立创的价是估算。</strong> 2026-12-08 的报价，未下单，已摊到单只手。硬板含制板和报价里的 SMT；手掌板另外加了公开库存 DF53 连接器，每个 ¥2.03。通孔连接器不算在内。两块定制 FPC 是裸板价。</li>
+<li><strong>那 10 根 100 mm 现货线只是参考</strong>，不计入基础总价；表里那一根单独的 100 mm 是一体线，算在里面。替换之前先核对长度和线序。</li>
+</ul>
+
+      <footer class="docs-article-footer"><a href="../doc.html">← 全部文档</a></footer>
+    </article>
+  </main>
+</body>
+</html>

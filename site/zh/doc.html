@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="MM-Hand 装配、软件与采购文档目录。">
+  <title>文档 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/doc.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/doc.html">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=standalone">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=lang">
+  <script src="../assets/js/main-v3.js?v=20261118-next" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab 主页">
+        <img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a class="active" href="doc.html" aria-current="page">文档</a>
+        <a href="../#contact">联系</a>
+        <a href="../order.html">订购</a>
+        <a href="../team.html">团队</a>
+        <a class="nav-lang" href="../doc.html" hreflang="en" lang="en" data-lang-switch data-lang-base="../doc.html">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-shell docs-index">
+    <header class="docs-intro">
+      <p class="docs-kicker">MM-Hand</p>
+      <h1 class="docs-title"><span class="heading-gradient">文档</span></h1>
+      <p class="docs-lead">这里有装配、软件和采购资料。不知道从哪开始，先看下面的表。</p>
+    </header>
+
+    <section class="docs-index-section" aria-labelledby="tutorials">
+      <h2 id="tutorials">教程</h2>
+      <div class="docs-table-wrap">
+        <table class="docs-table docs-directory" aria-labelledby="tutorials">
+          <thead><tr><th scope="col">文档</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="docs/assembly-guide.html">装配指南 <span aria-hidden="true">→</span></a></th>
+              <td>从打印件装到能动的整只手，最后做验收测试。</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="docs/desktop-software-guide.html">桌面软件指南 <span aria-hidden="true">→</span></a></th>
+              <td>装软件、连手、校准、用相机或手套遥操作、接 AgileX 机械臂。</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="docs/bill-of-materials.html">物料清单 <span aria-hidden="true">→</span></a></th>
+              <td>一只手要买什么、多少钱、在哪买。价格为中国采购价。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="docs-index-section" aria-labelledby="repositories">
+      <h2 id="repositories">代码仓库</h2>
+      <div class="docs-table-wrap">
+        <table class="docs-table docs-directory docs-repositories" aria-labelledby="repositories">
+          <thead><tr><th scope="col">仓库</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://github.com/mm-hand/mmhand-teleop">mmhand-teleop <span aria-hidden="true">↗</span></a></th>
+              <td>动捕与遥操作。支持低成本相机，也支持 MANUS 手套。</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/mm-hand/mmhand-core-software">mmhand-core-software <span aria-hidden="true">↗</span></a></th>
+              <td>核心软件。含固件和桌面控制台。</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/mm-hand/mmhand-structure">mmhand-structure <span aria-hidden="true">↗</span></a></th>
+              <td>MM-Hand 1.x 的机械结构。含 CAD 和打印文件。</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/mm-hand/mmhand-electronics">mmhand-electronics <span aria-hidden="true">↗</span></a></th>
+              <td>电子硬件。含原理图、引脚定义和接线图。</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/mm-hand/mmhand-agilex-control">mmhand-agilex-control <span aria-hidden="true">↗</span></a></th>
+              <td>AgileX 机械臂控制。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="docs-index-section" aria-labelledby="before-you-start">
+      <h2 id="before-you-start">先准备什么</h2>
+      <p>动手装配之前，先把这三件事做完，后面会顺很多：</p>
+      <ol>
+        <li><strong>打印件到手并清干净。</strong>见<a href="docs/assembly-guide.html">装配指南</a>第 2 章。</li>
+        <li><strong>物料齐了。</strong>按<a href="docs/bill-of-materials.html">物料清单</a>核对一遍数量。</li>
+        <li><strong>工具齐了。</strong>至少要有 PH000、PH00、PH0、PH1 十字批头，尖头镊子，尖嘴钳，斜口钳，热熔嵌件用的烙铁。</li>
+      </ol>
+      <p>软件侧只有一台 Ubuntu 24.04 电脑、一根 USB 数据线，就能先做单关节测试，不需要 ROS。</p>
+    </section>
+  </main>
+</body>
+</html>
