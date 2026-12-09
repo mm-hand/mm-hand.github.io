@@ -291,18 +291,14 @@ img { max-width: 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 }
-.modular-images .image-placeholder { aspect-ratio: 16 / 9; }
 .modular-image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 7 / 5;
   object-fit: contain;
 }
-.image-placeholder {
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: clamp(6px, 1vw, 14px);
-  background: #f5f7f9;
-}
+.modular-image-exploded { aspect-ratio: 5 / 4; }
 
 .promotional-player {
   position: relative;
