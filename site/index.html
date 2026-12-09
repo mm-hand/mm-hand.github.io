@@ -7,6 +7,11 @@
   <meta name="description" content="MM-Hand — an open-source platform for dexterous robotic manipulation.">
   <title>MM-Hand 1.5</title>
   <!-- 本地 model-viewer 组件：避免 CDN 受限时 3D 模型无法显示。 -->
+  <!-- Draco 解码器同样放在本地，国内网络无需访问 gstatic.com 也能加载压缩后的模型。 -->
+  <script>
+    self.ModelViewerElement = self.ModelViewerElement || {};
+    self.ModelViewerElement.dracoDecoderLocation = 'assets/js/draco/';
+  </script>
   <script type="module" src="assets/js/model-viewer-local-v2.min.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css?v=co-branding">
 </head>
@@ -63,7 +68,7 @@
               <span>Drag to explore</span>
             </div>
             <p class="model-status" data-model-status>Loading 3D model&hellip;</p>
-            <!-- 以后替换模型时，只需覆盖 assets/models/mmhand2.glb。 -->
+            <!-- 替换模型时：用 gltf-transform 做 Draco 压缩后覆盖 assets/models/mmhand2.glb，解码器在 assets/js/draco/。 -->
             <model-viewer class="hand-model" src="assets/models/mmhand2.glb" alt="Interactive 3D model of the MM-Hand dexterous robotic hand" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="7deg" interaction-prompt="none" loading="eager" reveal="auto" camera-orbit="0deg 75deg auto" field-of-view="29deg" shadow-intensity="1.2" shadow-softness="1" exposure="1.05"></model-viewer>
           </div>
         </div>
