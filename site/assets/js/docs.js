@@ -55,11 +55,3 @@ if (docsToc) {
   window.addEventListener('resize', scheduleUpdate);
   setLayout();
 }
-// Keep the reader in the same section when switching languages.
-const langSwitch = document.querySelector('[data-lang-switch]');
-if (langSwitch) {
-  langSwitch.addEventListener('click', () => {
-    const base = langSwitch.dataset.langBase;
-    if (base) langSwitch.href = base + window.location.hash;
-  });
-}

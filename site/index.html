@@ -13,7 +13,10 @@
     self.ModelViewerElement.dracoDecoderLocation = 'assets/js/draco/';
   </script>
   <script type="module" src="assets/js/model-viewer-local-v2.min.js"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=co-branding-modular-exploded">
+  <link rel="stylesheet" href="assets/css/styles.css?v=site-i18n-modular-exploded">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/">
+  <script type="module" src="assets/js/videos.js?v=1"></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -33,11 +36,12 @@
         <span></span><span></span>
       </button>
       <div class="nav-links" data-nav-links>
-        <a class="active" href="./">MM-Hand</a>
+        <a class="active" href="./" aria-current="page">MM-Hand</a>
         <a href="doc.html">Docs</a>
         <a href="#contact">Contact</a>
         <a href="order.html">Order</a>
         <a href="team.html">Team</a>
+        <a class="nav-language" href="zh/" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
       </div>
     </nav>
   </header>
@@ -78,12 +82,8 @@
 
     <section id="promotional-video" class="section media-section" aria-label="MM-Hand promotional film">
       <div class="site-shell">
-        <div id="assembly-video" class="promotional-media reveal">
-          <div class="promotional-player">
-            <iframe src="https://www.youtube.com/embed/zun2_R2jYhw?playsinline=1"
-                    title="MM-Hand promotional film" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                    allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          </div>
+        <div id="assembly-video" class="promotional-media" data-video="promotional-film" data-video-title="MM-Hand promotional film">
+          <div class="video-frame promotional-player"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
         </div>
       </div>
     </section>
@@ -93,19 +93,19 @@
         <div class="section-heading section-heading-single reveal">
           <h2 id="teleoperation-heading" class="paper-section-title"><span class="heading-gradient">Teleoperation</span></h2>
         </div>
-        <div class="teleoperation-videos reveal" data-delay="1">
-          <iframe class="teleoperation-player" src="https://www.youtube.com/embed/5gD8neGELpE?playsinline=1"
-                  title="MM-Hand teleoperation video 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          <iframe class="teleoperation-player" src="https://www.youtube.com/embed/T_N73eXVC64?playsinline=1"
-                  title="MM-Hand teleoperation video 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          <iframe class="teleoperation-player" src="https://www.youtube.com/embed/KXA_4oH7z9o?playsinline=1"
-                  title="MM-Hand teleoperation video 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          <iframe class="teleoperation-player" src="https://www.youtube.com/embed/ocsFoof8kQs?playsinline=1"
-                  title="MM-Hand teleoperation video 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="teleoperation-videos">
+          <div data-video="teleoperation-1" data-video-title="MM-Hand teleoperation video 1">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
+          </div>
+          <div data-video="teleoperation-2" data-video-title="MM-Hand teleoperation video 2">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
+          </div>
+          <div data-video="teleoperation-3" data-video-title="MM-Hand teleoperation video 3">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
+          </div>
+          <div data-video="teleoperation-4" data-video-title="MM-Hand teleoperation video 4">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
+          </div>
         </div>
       </div>
     </section>
@@ -226,6 +226,6 @@
       <span>© <span data-current-year></span> HKU MMLAB</span>
     </div>
   </footer>
-  <script src="assets/js/main-v3.js?v=wechat-contact"></script>
+  <script src="assets/js/main-v3.js?v=site-i18n"></script>
 </body>
 </html>

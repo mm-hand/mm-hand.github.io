@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="MM-Hand：面向灵巧机器人操作的开源平台。">
+  <title>MM-Hand 1.5</title>
+  <!-- 本地 model-viewer 组件：避免 CDN 受限时 3D 模型无法显示。 -->
+  <!-- Draco 解码器同样放在本地，国内网络无需访问 gstatic.com 也能加载压缩后的模型。 -->
+  <script>
+    self.ModelViewerElement = self.ModelViewerElement || {};
+    self.ModelViewerElement.dracoDecoderLocation = '../assets/js/draco/';
+  </script>
+  <script type="module" src="../assets/js/model-viewer-local-v2.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=site-i18n-modular-exploded">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/">
+  <script type="module" src="../assets/js/videos.js?v=1"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab 主页">
+          <img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
+        </a>
+        <a class="site-logo" href="https://www.slai.edu.cn/" aria-label="深圳河套学院官网">
+          <img class="site-logo-image" src="../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院">
+        </a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" data-nav-links>
+        <a class="active" href="./" aria-current="page">MM-Hand</a>
+        <a href="doc.html">文档</a>
+        <a href="#contact">联系</a>
+        <a href="order.html">订购</a>
+        <a href="team.html">团队</a>
+        <a class="nav-language" href="../" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid site-shell">
+        <div class="hero-copy-block reveal">
+          <h1><em>MM-Hand 1.5</em></h1>
+          <p class="hero-copy">一款多模态、模块化、21 自由度的低成本灵巧手研究平台。完全开源，可自行制作。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+              GitHub
+            </a>
+            <a class="button button-quiet" href="https://arxiv.org/abs/2604.17245" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="1">
+          <div class="model-orbit" aria-hidden="true"></div>
+          <div class="model-glow" aria-hidden="true"></div>
+          <div class="model-stage">
+            <div class="model-topline">
+              <span><i></i> 交互式模型</span>
+              <span>拖动以查看模型</span>
+            </div>
+            <p class="model-status" data-model-status>正在加载 3D 模型&hellip;</p>
+            <!-- 替换模型时：用 gltf-transform 做 Draco 压缩后覆盖 assets/models/mmhand2.glb，解码器在 assets/js/draco/。 -->
+            <model-viewer class="hand-model" src="../assets/models/mmhand2.glb" alt="MM-Hand 灵巧机械手的交互式 3D 模型" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="7deg" interaction-prompt="none" loading="eager" reveal="auto" camera-orbit="0deg 75deg auto" field-of-view="29deg" shadow-intensity="1.2" shadow-softness="1" exposure="1.05"></model-viewer>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#promotional-video" aria-label="滚动至宣传片"><span></span>向下滚动</a>
+    </section>
+
+    <section id="promotional-video" class="section media-section" aria-label="MM-Hand 宣传片">
+      <div class="site-shell">
+        <div id="assembly-video" class="promotional-media" data-video="promotional-film" data-video-title="MM-Hand 宣传片">
+          <div class="video-frame promotional-player"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="teleoperation-demo" class="section" aria-labelledby="teleoperation-heading">
+      <div class="site-shell">
+        <div class="section-heading section-heading-single reveal">
+          <h2 id="teleoperation-heading" class="paper-section-title"><span class="heading-gradient">遥操作</span></h2>
+        </div>
+        <div class="teleoperation-videos">
+          <div data-video="teleoperation-1" data-video-title="MM-Hand 遥操作演示 1">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
+          </div>
+          <div data-video="teleoperation-2" data-video-title="MM-Hand 遥操作演示 2">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
+          </div>
+          <div data-video="teleoperation-3" data-video-title="MM-Hand 遥操作演示 3">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
+          </div>
+          <div data-video="teleoperation-4" data-video-title="MM-Hand 遥操作演示 4">
+            <div class="video-frame teleoperation-player"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gesture-gallery" class="section gestures-section" data-carousel aria-labelledby="gesture-gallery-heading" aria-roledescription="carousel">
+      <div class="site-shell">
+        <div class="section-heading reveal">
+          <div><h2 id="gesture-gallery-heading" class="paper-section-title"><span class="heading-gradient">一个平台，<br>多种可能。</span></h2></div>
+          <div class="carousel-actions">
+            <button class="carousel-button" type="button" data-carousel-play aria-label="暂停轮播"><span aria-hidden="true">Ⅱ</span></button>
+            <button class="carousel-button" type="button" data-carousel-prev aria-label="上一张">←</button>
+            <button class="carousel-button" type="button" data-carousel-next aria-label="下一张">→</button>
+          </div>
+        </div>
+        <div class="carousel-viewport reveal" data-delay="1"><div class="carousel-track" data-carousel-track>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-01.jpg" alt="MM-Hand 手势演示 1" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-02.jpg" alt="MM-Hand 手势演示 2" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-03.jpg" alt="MM-Hand 手势演示 3" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-04.jpg" alt="MM-Hand 手势演示 4" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-05.jpg" alt="MM-Hand 手势演示 5" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-06.jpg" alt="MM-Hand 手势演示 6" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-07.jpg" alt="MM-Hand 手势演示 7" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-08.jpg" alt="MM-Hand 手势演示 8" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img src="../assets/images/gesture-09.jpg" alt="MM-Hand 手势演示 9" loading="lazy" decoding="async"></figure>
+        </div></div>
+        <div class="carousel-footer"><div class="carousel-dots" data-carousel-dots></div><span>拖动查看更多</span></div>
+      </div>
+    </section>
+
+    <section id="build-dexterity" class="section assembly-section" aria-labelledby="build-dexterity-heading">
+      <div class="site-shell assembly-grid">
+        <div class="assembly-copy reveal">
+          <h2 id="build-dexterity-heading" class="paper-section-title"><span class="heading-gradient">自己动手制作<br>灵巧手</span></h2>
+          <p>模块化部件、易于上手的制造方式以及开放的架构，让 MM-Hand 更容易维修、改装和迭代。</p>
+        </div>
+        <div class="assembly-images reveal" data-delay="1">
+          <img class="assembly-image assembly-image-large" src="../assets/images/assembly-finger.png" width="1674" height="1630" alt="MM-Hand 手指的 3D 打印排版" loading="lazy">
+          <img class="assembly-image" src="../assets/images/assembly-palm.png" width="1608" height="1678" alt="MM-Hand 手掌的 3D 打印排版" loading="lazy">
+          <img class="assembly-image" src="../assets/images/assembly-motor-hub.png" width="2030" height="1686" alt="MM-Hand 电机轮毂的 3D 打印排版" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="modular" class="section" aria-labelledby="modular-heading">
+      <div class="site-shell">
+        <div class="section-heading section-heading-single reveal">
+          <h2 id="modular-heading" class="paper-section-title"><span class="heading-gradient">模块化设计</span></h2>
+        </div>
+        <div class="modular-images reveal" data-delay="1">
+          <img class="modular-image" src="../assets/images/modular-01.png" alt="带导管及驱动组件的 MM-Hand 手指模块" loading="lazy">
+          <img class="modular-image modular-image-exploded" src="../assets/images/modular-hand.png?v=exploded-view" width="1087" height="1446" alt="MM-Hand 爆炸视图：四个手指模块、拇指与手掌壳体" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section id="technical-features" class="section feature-section">
+      <div class="site-shell">
+        <div class="section-heading section-heading-single reveal">
+          <h2 class="paper-section-title"><span class="heading-gradient">面向研究<br>而设计</span></h2>
+        </div>
+        <div class="feature-panel reveal" data-delay="1">
+          <div class="features">
+            <article class="feature feature-large"><span class="feature-index">01</span><strong>21<span>DOF</span></strong><p>全驱动自由度，支持灵活、接近人手的动作。</p></article>
+            <article class="feature feature-large"><span class="feature-index">02</span><strong>~350<span>g</span></strong><p>电机外置的轻量化手部结构。</p></article>
+            <article class="feature feature-large"><span class="feature-index">03</span><strong>10<span>分钟</span></strong><p>更换拇指模块及其电机，无需重新穿腱绳。</p></article>
+            <article class="feature feature-large"><span class="feature-index">04</span><strong>2<span>分钟</span></strong><p>更换非拇指模块及其电机，无需重新穿腱绳。</p></article>
+            <article class="feature"><span class="feature-index">05</span><strong>15</strong><p>触觉传感器，空间分辨率 1 mm，力分辨率 0.01 N。</p></article>
+            <article class="feature"><span class="feature-index">06</span><strong>2</strong><p>掌心相机</p></article>
+            <article class="feature"><span class="feature-index">07</span><strong>21</strong><p>手指关节角度传感器。</p></article>
+            <article class="feature"><span class="feature-index">08</span><strong>21</strong><p>张力检测与自张紧装置。</p></article>
+            <article class="feature feature-wide"><span class="feature-index">09</span><strong>27<span>N</span></strong><p>手指力</p></article>
+            <article class="feature feature-wide"><span class="feature-index">10</span><strong>~$1,400</strong><p>估算物料成本。</p></article>
+            <article class="feature feature-wide"><span class="feature-index">11</span><strong>Arduino</strong><p>便于修改软件。</p></article>
+            <article class="feature feature-wide"><span class="feature-index">12</span><strong>运动学校准</strong><p>保持一致性，并筛查装配异常。</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="grasp-gallery" class="section gallery-section">
+      <div class="site-shell gallery-layout reveal">
+        <div class="section-heading section-heading-single">
+          <h2>MM-Hand 1.6<br><em>即将推出</em></h2>
+        </div>
+        <div class="grasp-gallery-frame"><img src="../assets/images/mm-hand-1-6.png" alt="MM-Hand 1.6 机械手" width="1086" height="1448" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-heading" tabindex="-1">
+      <div class="site-shell">
+        <h2 id="contact-heading" class="paper-section-title"><span class="heading-gradient">联系我们</span></h2>
+        <div class="feature-panel contact-grid">
+          <div class="contact-channel">
+            <h3>Discord</h3>
+            <p>交流制作问题，认识其他 MM-Hand 制作者。</p>
+            <a class="contact-link" href="https://discord.gg/yynf3xDUj9">加入 Discord</a>
+          </div>
+          <div class="contact-channel">
+            <h3>微信</h3>
+            <p>用微信扫码，或点击二维码放大。</p>
+            <a class="contact-qr" href="wechat.html" aria-label="查看放大的 MM-Hand 微信二维码">
+              <img src="../assets/images/mm-hand-wechat-qr.png?v=80a672cf" width="517" height="520" alt="MM-Hand 微信二维码" loading="lazy" decoding="async">
+            </a>
+          </div>
+          <div class="contact-channel">
+            <h3>电子邮件</h3>
+            <p>合作及其他咨询。</p>
+            <a class="contact-link" href="mailto:mmlab@cs.hku.hk">mmlab@cs.hku.hk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-shell footer-grid">
+      <p>开源灵巧操作。</p>
+      <span>© <span data-current-year></span> HKU MMLAB</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main-v3.js?v=site-i18n"></script>
+</body>
+</html>

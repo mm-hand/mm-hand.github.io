@@ -8,10 +8,10 @@
   <title>桌面软件指南 | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/desktop-software-guide.html">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/desktop-software-guide.html">
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=co-branding">
-  <link rel="stylesheet" href="../../assets/css/docs.css?v=docs-layout">
-  <script src="../../assets/js/main-v3.js?v=20261118-next" defer></script>
-  <script src="../../assets/js/docs.js" defer></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=site-i18n-modular-exploded">
+  <link rel="stylesheet" href="../../assets/css/docs.css?v=site-i18n">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/docs.js?v=site-i18n" defer></script>
 </head>
 <body class="docs-page">
   <a class="docs-skip-link" href="#guide">跳到正文</a>
@@ -21,17 +21,18 @@
         <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab 主页">
           <img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
         </a>
-        <a class="site-logo" href="https://www.slai.edu.cn/en" hreflang="en" aria-label="深圳河套学院英文官网">
-          <img class="site-logo-image" src="../../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute">
+        <a class="site-logo" href="https://www.slai.edu.cn/" aria-label="深圳河套学院官网">
+          <img class="site-logo-image" src="../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院">
         </a>
       </div>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
       <div class="nav-links" data-nav-links>
-        <a href="../../">MM-Hand</a>
+        <a href="../">MM-Hand</a>
         <a class="active" href="../doc.html">文档</a>
-        <a href="../../#contact">联系</a>
-        <a href="../../order.html">订购</a>
-        <a href="../../team.html">团队</a>
+        <a href="../#contact">联系</a>
+        <a href="../order.html">订购</a>
+        <a href="../team.html">团队</a>
+        <a class="nav-language" href="../../docs/desktop-software-guide.html" hreflang="en" lang="en" data-lang-switch>English</a>
       </div>
     </nav>
   </header>
@@ -98,10 +99,7 @@
 
     <article class="docs-article" aria-labelledby="guide">
       <header>
-        <div class="docs-heading-bar">
-          <a class="docs-back" href="../doc.html">← 全部文档</a>
-          <a class="docs-lang" href="../../docs/desktop-software-guide.html" hreflang="en" lang="en" data-lang-switch data-lang-base="../../docs/desktop-software-guide.html">English</a>
-        </div>
+      <a class="docs-back" href="../doc.html">← 全部文档</a>
         <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">桌面软件指南</span></h1>
       </header>
 
@@ -143,7 +141,7 @@
       <hr>
 
 
-      <h2 id="connect-and-test-the-hand" tabindex="-1"><span class="docs-number">1</span> 连接并测试</h2>
+      <h2 id="connect-and-test-the-hand" tabindex="-1"><span class="docs-anchor-alias" id="1-connect-and-test-the-hand" aria-hidden="true"></span><span class="docs-number">1</span> 连接并测试</h2>
 
       <p><strong>这一节做完，你会得到一只可以用软件控制单关节的手。</strong></p>
 
@@ -257,7 +255,7 @@ python run.py --no-ros2
       <hr>
 
 
-      <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-number">2</span> 校准</h2>
+      <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-anchor-alias" id="2-calibrate-the-hand" aria-hidden="true"></span><span class="docs-number">2</span> 校准</h2>
 
       <p><strong>什么时候要校准：</strong> 新手、换过电机、动过腱绳、校准丢了。</p>
 
@@ -718,7 +716,7 @@ python run.py --no-ros2
       <hr>
 
 
-      <h2 id="camera-and-glove-teleoperation" tabindex="-1"><span class="docs-number">3</span> 相机与手套遥操作</h2>
+      <h2 id="camera-and-glove-teleoperation" tabindex="-1"><span class="docs-anchor-alias" id="3-camera-and-glove-teleoperation" aria-hidden="true"></span><span class="docs-number">3</span> 相机与手套遥操作</h2>
 
       <p><strong>先决条件：</strong> 左手已经通过单关节测试。</p>
 
@@ -873,7 +871,7 @@ python track.py
       <hr>
 
 
-      <h2 id="agilex-arm-with-pico" tabindex="-1"><span class="docs-number">4</span> AgileX 机械臂 + PICO</h2>
+      <h2 id="agilex-arm-with-pico" tabindex="-1"><span class="docs-anchor-alias" id="4-agilex-arm-with-pico" aria-hidden="true"></span><span class="docs-number">4</span> AgileX 机械臂 + PICO</h2>
 
       <p><strong>这一节用于：</strong> AgileX Nero 机械臂 + PICO 4 Ultra，每条臂一个 USB-CAN 通道。</p>
 
@@ -979,7 +977,7 @@ ip -details link show can0
       <hr>
 
 
-      <h2 id="desktop-software-reference" tabindex="-1"><span class="docs-number">5</span> 参考</h2>
+      <h2 id="desktop-software-reference" tabindex="-1"><span class="docs-anchor-alias" id="5-desktop-software-reference" aria-hidden="true"></span><span class="docs-number">5</span> 参考</h2>
 
       <h3 id="connection-and-motion" tabindex="-1"><span class="docs-number">5.1</span> 连接与运动</h3>
 

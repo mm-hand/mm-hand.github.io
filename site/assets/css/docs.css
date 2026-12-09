@@ -147,7 +147,7 @@
 .docs-article h2 { border-block-start: 1px solid var(--line-strong); padding-block-start: .7em; margin: 1.7em 0 .5em; font-size: clamp(1.48rem, 3vw, 2rem); }
 .docs-article h3 { margin: 1.6em 0 .55em; font-size: clamp(1.22rem, 2.6vw, 1.5rem); }
 .docs-article h4 { margin: 1.4em 0 .5em; font-size: 1.12rem; }
-.docs-article :is(h1, h2, h3, h4, .docs-anchor-alias) { scroll-margin-top: var(--docs-anchor-offset); }
+.docs-article :is(h1, h2, h3, h4, .docs-anchor-alias, .docs-subsection-anchor) { scroll-margin-top: var(--docs-anchor-offset); }
 .docs-anchor-alias { position: absolute; inset: 0 auto auto 0; }
 .docs-number {
   display: inline-block;
@@ -209,16 +209,11 @@
 .docs-figure-step .docs-number { margin-inline-end: .55em; }
 .docs-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); align-items: start; gap: clamp(12px, 2.2vw, 24px); max-width: 760px; margin-block: 1.2em; }
 .docs-figure-grid .docs-figure { margin: 0; }
+.docs-video-slot { width: min(100%, 760px); margin-block: 1.1em 1.55em; }
 .docs-video {
-  display: block;
-  width: min(100%, 760px);
-  height: auto;
   min-height: 200px;
-  aspect-ratio: 16 / 9;
-  margin-block: 1.1em 1.55em;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: #000;
 }
 .docs-article-footer { margin-block-start: 2.6em; padding-block-start: 1em; border-block-start: 1px solid var(--line); }
 
@@ -247,35 +242,6 @@
   .docs-directory th:first-child { width: 45%; }
   .docs-table th, .docs-table td { padding: 10px; }
 }
-/* Keep the language switch with the document, not the site navigation. */
-.docs-heading-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-block-end: 10px;
-}
-.docs-heading-bar .docs-kicker { margin: 0; }
-.docs-article .docs-heading-bar .docs-back { margin: 0; }
-.docs-heading-bar .docs-lang {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 5px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--muted-light);
-  font-size: .875rem;
-  font-weight: 620;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.docs-heading-bar .docs-lang:is(:hover, :focus-visible) {
-  color: var(--text);
-  background: rgba(255,255,255,.07);
-}
-
 /* Callouts shared by the English and Chinese docs. */
 .docs-note {
   max-width: 76ch;

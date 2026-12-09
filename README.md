@@ -36,12 +36,18 @@ Keep internal links and asset paths relative. This allows the same site files to
 
 The [Docs directory](site/doc.html) links to the [published guides](site/docs/). Edit the static HTML there and keep tutorial images in `site/assets/docs/`; the pages do not fetch content or images from the old Wiki. When adding a section, give its heading a stable ID and add the same number and title to the page's “On this page” navigation. Keep existing IDs when renumbering sections.
 
-For new assembly videos, use a YouTube embed URL and check that the video allows embedding. Keep the written steps and their illustrations separate from the player.
+### Video publishing
 
-### Chinese pages
+**Publish new or replacement videos to both YouTube and Bilibili.** Add or replace the Bilibili upload in the MM-Hand collection (collection ID `9765713`, `member.bilibili.com` → 合集管理). Check both platforms in a signed-out browser with embedding enabled and confirm the upload does not enable “限制游客和外链”; for multi-part Bilibili uploads, verify the exact part (`page` and, if needed, `cid`). Update the single [video map](site/assets/js/videos.js) with both IDs; all current clips are single-part, so `page: 1`. Keep the `data-video` key the same on the English and Chinese pages; remove obsolete entries and collection items when removing a video. Store source media outside this repository.
 
-The Chinese mirror lives in `site/zh/`: `site/zh/doc.html` is the directory and `site/zh/docs/` holds the four guides. Each language page links to its twin through the `EN` / `中文` control in the navigation, and the pair keeps the same heading IDs so a section link survives the switch.
+Current coverage: 17 clips (1 promotional film, 4 teleoperation demos, 12 assembly steps), each with a YouTube ID and a verified Bilibili BV number. The Bilibili figures for these are titles such as `MM-Hand 1.5: 悬挂物体` and `heat-set-inserts`, so match by title and duration rather than upload order.
 
-**English is the source of truth.** Change the English page first, then update its Chinese twin; the drafts and the generator that produced them are not part of the published site. Both language directories declare each other with `hreflang` alternates.
+Video source and page language are independent. When a player is near the viewport and no source has been chosen manually, the browser asks [IP.SB](https://ip.sb/api/) for a country code based on its public exit IP. The service sees that IP; this site does not store it. The result selects Bilibili for `CN` and YouTube for any other known code, and only that choice is cached for 30 minutes in the tab. If the lookup fails or a source is unavailable, visitors can select an available source beside the player. Manual choices are saved in the browser across pages. Verify that only the selected player loads and that the video plays on the site in both languages.
+
+### English and Chinese pages
+
+The [English home](site/index.html) is always the default, regardless of IP or browser language. `/zh/` has [Chinese home](site/zh/index.html), Order, Team, WeChat, Docs and its four guides. The last item in the navigation links to the same page in the other language; preserve matching section IDs and `hreflang` links. Link from Chinese pages to other Chinese pages, and share images, the 3D model and scripts with English.
+
+**English is the source of truth.** Update the Chinese counterpart when changing an English page; the drafts and the generator that produced them are not part of the published site.
 
 Tactile modules are numbered per finger on every hand: tip 0, distal pad 1, proximal pad 2. Do not reintroduce a running 0–14 numbering.

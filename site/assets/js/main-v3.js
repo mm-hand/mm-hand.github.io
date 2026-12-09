@@ -16,6 +16,19 @@ if (menuToggle && navLinks) {
   });
 }
 
+// Keep the current section when following the static link to the other language.
+const languageLink = document.querySelector('[data-lang-switch]');
+if (languageLink) {
+  const peer = languageLink.getAttribute('href');
+  function syncLanguageLink() {
+    languageLink.setAttribute('href', peer + window.location.hash);
+  }
+  window.addEventListener('hashchange', syncLanguageLink);
+  syncLanguageLink();
+}
+
+const isChinese = document.documentElement.lang.startsWith('zh');
+
 // 滚动进入视口时播放轻量入场动画。
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
@@ -65,7 +78,9 @@ if (carousel) {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'carousel-dot';
-    dot.setAttribute('aria-label', `Show gesture ${index + 1} of ${slides.length}`);
+    dot.setAttribute('aria-label', isChinese
+      ? `查看手势 ${index + 1} / ${slides.length}`
+      : `Show gesture ${index + 1} of ${slides.length}`);
     dot.addEventListener('click', () => {
       finishLoop();
       position = first + index;
@@ -115,7 +130,9 @@ if (carousel) {
 
   function setPlaying(value) {
     playing = value;
-    playButton.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    playButton.setAttribute('aria-label', playing
+      ? (isChinese ? '暂停轮播' : 'Pause slideshow')
+      : (isChinese ? '播放轮播' : 'Play slideshow'));
     playButton.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
     scheduleRotation();
   }
@@ -180,12 +197,12 @@ const modelStatus = document.querySelector('[data-model-status]');
 if (handModel && modelStatus) {
   handModel.addEventListener('load', () => modelStatus.classList.add('loaded'));
   handModel.addEventListener('error', () => {
-    modelStatus.textContent = 'The 3D model could not be loaded. Please refresh the page.';
+    modelStatus.textContent = isChinese ? '3D 模型加载失败，请刷新页面重试。' : 'The 3D model could not be loaded. Please refresh the page.';
     modelStatus.classList.add('error');
   });
   window.setTimeout(() => {
     if (!customElements.get('model-viewer')) {
-      modelStatus.textContent = 'Open this site through a local server or GitHub Pages to view the 3D model.';
+      modelStatus.textContent = isChinese ? '请通过本地 HTTP 服务或 GitHub Pages 打开页面来查看 3D 模型。' : 'Open this site through a local server or GitHub Pages to view the 3D model.';
       modelStatus.classList.add('error');
     }
   }, 8000);

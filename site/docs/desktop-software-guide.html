@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#050509">
   <meta name="description" content="Connect, calibrate, and operate MM-Hand with the desktop console.">
   <title>Desktop Software Guide | MM-Hand</title>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=co-branding">
-  <link rel="stylesheet" href="../assets/css/docs.css?v=docs-layout">
-  <script src="../assets/js/main-v3.js?v=20261118-next" defer></script>
-  <script src="../assets/js/docs.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=site-i18n-modular-exploded">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=site-i18n">
+  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../assets/js/docs.js?v=site-i18n" defer></script>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/desktop-software-guide.html">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/desktop-software-guide.html">
 </head>
@@ -32,6 +32,7 @@
         <a href="../#contact">Contact</a>
         <a href="../order.html">Order</a>
         <a href="../team.html">Team</a>
+        <a class="nav-language" href="../zh/docs/desktop-software-guide.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
       </div>
     </nav>
   </header>
@@ -87,10 +88,7 @@
 
     <article class="docs-article" aria-labelledby="guide">
       <header>
-        <div class="docs-heading-bar">
-          <a class="docs-back" href="../doc.html">← All docs</a>
-          <a class="docs-lang" href="../zh/docs/desktop-software-guide.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch data-lang-base="../zh/docs/desktop-software-guide.html">中文</a>
-        </div>
+      <a class="docs-back" href="../doc.html">← All docs</a>
         <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Desktop Software Guide</span></h1>
       </header>
 
@@ -611,7 +609,7 @@ conda activate mmhand
 python track.py --no-ros
 </code></pre>
 
-      <p><span class="docs-number">3.2.1</span> <strong>Connect your tracking input</strong></p>
+      <p class="docs-subsection-anchor" id="sec-3-2-1"><span class="docs-number">3.2.1</span> <strong>Connect your tracking input</strong></p>
 
       <p>Open the printed URL. Select <code>mediapipe</code>, <code>wilor</code> or <code>manus</code> under <strong>Input</strong>. For camera tracking, choose the RGB camera under <strong>Camera</strong>. Click <strong>Connect</strong> and show your left palm or move your calibrated left glove.</p>
 
@@ -619,7 +617,7 @@ python track.py --no-ros
 
       <p>1 Input · 2 Camera · 3 Connect/Disconnect · 4 Palm camera · 5 Palm Connect · 6 ROS output · 7 status bar · 8 gesture camera · 9 MMHand palm stereo · 10 input hand · 11 retargeted MMHand.</p>
 
-      <p><span class="docs-number">3.2.2</span> <strong>Verify left-hand tracking</strong></p>
+      <p class="docs-subsection-anchor" id="sec-3-2-2"><span class="docs-number">3.2.2</span> <strong>Verify left-hand tracking</strong></p>
 
       <p><strong>Expected:</strong> the input hand and retargeted model follow your left hand. With MediaPipe, the camera image shows a 21-point skeleton. Once tracking works, press <code>Ctrl+C</code> in the tracking terminal.</p>
 
@@ -848,7 +846,7 @@ ip -details link show can0
 
       <h3 id="recording-and-diagnostics" tabindex="-1"><span class="docs-number">5.4</span> Recording and diagnostics</h3>
 
-      <p><span class="docs-number">5.4.1</span> <strong>Inspect the current and target poses</strong></p>
+      <p class="docs-subsection-anchor" id="sec-5-4-1"><span class="docs-number">5.4.1</span> <strong>Inspect the current and target poses</strong></p>
 
       <p><strong>Plot → Hand</strong> shows the current pose in grey and the target in light green. Connect the palm camera in the top bar for a live stereo image. Connect the desktop S3 bridge for tactile overlays. <strong>Plot → Curves</strong> shows the selected joint's measured and target angles.</p>
 
@@ -856,7 +854,7 @@ ip -details link show can0
 
       <p>1 colour legend · 2 Reset view · 3 Show target · 4 feedback and tactile status · 5 current pose (grey) · 6 palm stereo feed.</p>
 
-      <p><span class="docs-number">5.4.2</span> <strong>Select and record CSV tables</strong></p>
+      <p class="docs-subsection-anchor" id="sec-5-4-2"><span class="docs-number">5.4.2</span> <strong>Select and record CSV tables</strong></p>
 
       <p>Recording starts with the core console. To change which tables it saves, click <strong>Stop Recording → Save Data</strong>, select the CSV tables, then click <strong>Start Recording</strong>. <strong>Expected:</strong> the button changes to <code>Stop Recording</code>. Stop recording to finalize the files.</p>
 
@@ -910,7 +908,7 @@ ip -details link show can0
 </table>
 </div>
 
-      <p><span class="docs-number">5.4.3</span> <strong>Inspect diagnostics</strong></p>
+      <p class="docs-subsection-anchor" id="sec-5-4-3"><span class="docs-number">5.4.3</span> <strong>Inspect diagnostics</strong></p>
 
       <p>Open <strong>Settings → Diagnostics</strong> or click a status badge to inspect joint and motor counts, individual issues and operation history. <strong>Errors</strong> and the System Log provide the reason for rejected actions.</p>
 
