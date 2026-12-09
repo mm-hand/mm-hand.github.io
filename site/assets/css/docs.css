@@ -186,11 +186,19 @@
 }
 .docs-article pre code { padding: 0; background: transparent; font-size: inherit; }
 .docs-article .docs-table-wrap { margin-block: 1.1em; }
-.docs-table-wide { min-width: 58rem; }
-.docs-table-wide :is(th, td):nth-child(2) { min-width: 11em; }
-.docs-table-wide :is(th, td):nth-child(3) { min-width: 94px; }
-.docs-table-wide td:nth-child(n + 4) { white-space: nowrap; }
-.docs-table td.bom-purchase-link { min-inline-size: 13em; white-space: normal; }
+.bom-table { min-width: 44rem; }
+.bom-table:lang(en) { min-width: 68rem; }
+.bom-table :is(th, td) { padding-inline: 12px; overflow-wrap: break-word; }
+.bom-table :is(th, td):first-child { min-width: 8.5rem; }
+.bom-table :is(th, td):nth-child(2) { min-width: 10rem; }
+.bom-table :is(th, td):last-child:lang(zh-CN),
+.bom-table:lang(en) :is(th, td):nth-child(8) { min-width: 12rem; }
+.bom-table:lang(en) :is(th, td):nth-child(3) { min-width: 6rem; }
+.bom-table:lang(en) :is(th, td):nth-child(7) { min-width: 6.5rem; }
+.bom-table:lang(en) :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(n + 9)) { min-width: 5.25rem; }
+.bom-table:lang(en) td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(n + 9)),
+.bom-table:lang(zh-CN) td:nth-child(n + 3):nth-child(-n + 5) { white-space: nowrap; }
+.bom-scroll-hint { color: var(--muted); font-size: .875rem; }
 .docs-article img { height: auto; border-radius: 6px; }
 .docs-table img { display: inline-block; }
 .docs-table td a { white-space: normal; }
@@ -239,17 +247,36 @@
   .docs-directory th:first-child { width: 45%; }
   .docs-table th, .docs-table td { padding: 10px; }
 }
-/* Language switch and callouts shared by the English and Chinese docs. */
-.nav-lang {
-  margin-inline-start: 4px;
-  padding: 10px 14px !important;
-  border-inline-start: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--muted-light) !important;
-  font-size: 13px !important;
-  font-weight: 620 !important;
+/* Keep the language switch with the document, not the site navigation. */
+.docs-heading-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 10px;
 }
-.nav-lang:is(:hover, :focus-visible) { color: #fff !important; background: rgba(255,255,255,.07) !important; transform: none; }
+.docs-heading-bar .docs-kicker { margin: 0; }
+.docs-article .docs-heading-bar .docs-back { margin: 0; }
+.docs-heading-bar .docs-lang {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted-light);
+  font-size: .875rem;
+  font-weight: 620;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.docs-heading-bar .docs-lang:is(:hover, :focus-visible) {
+  color: var(--text);
+  background: rgba(255,255,255,.07);
+}
+
+/* Callouts shared by the English and Chinese docs. */
 .docs-note {
   max-width: 76ch;
   margin: 1.15em 0;
