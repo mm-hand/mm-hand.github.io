@@ -244,10 +244,9 @@ img { max-width: 100%; }
 .feature-large, .feature-wide { grid-column: span 2; }
 .feature-large { min-height: 300px; }
 .feature-index { align-self: flex-start; margin-bottom: auto; padding-bottom: 12px; color: #626874; font-size: 10px; font-weight: 650; letter-spacing: .12em; }
-.feature strong { position: relative; display: block; color: #f6f8fb; font-size: clamp(28px, 3vw, 48px); font-weight: 620; letter-spacing: -.055em; line-height: .95; }
+.feature strong { position: relative; display: block; color: #f6f8fb; font-size: clamp(58px, 7vw, 94px); font-weight: 620; letter-spacing: -.055em; line-height: .95; overflow-wrap: anywhere; }
 .feature strong span { margin-left: 5px; color: var(--cyan); font-size: .38em; letter-spacing: 0; }
 .feature p { position: relative; max-width: 320px; margin: 16px 0 0; color: #9ca2ae; font-size: 16px; line-height: 1.5; letter-spacing: -.01em; }
-.feature-large strong { font-size: clamp(58px, 7vw, 94px); }
 
 .media-section { overflow: hidden; }
 .media-section::before { content: ""; position: absolute; top: 20%; right: -20%; width: 60vw; aspect-ratio: 1; border-radius: 50%; background: rgba(52,120,246,.1); filter: blur(120px); pointer-events: none; }
@@ -416,8 +415,7 @@ img { max-width: 100%; }
   }
   .feature-large, .feature-wide { grid-column: auto; }
   .feature-index { display: none; }
-  .feature strong { font-size: clamp(21px, 4.2vw, 32px); line-height: 1.08; }
-  .feature-large strong { font-size: clamp(29px, 5.6vw, 44px); }
+  .feature strong { font-size: clamp(29px, 5.6vw, 44px); line-height: 1.08; }
   .feature p { margin-top: 7px; font-size: clamp(13px, 2.5vw, 15px); line-height: 1.4; }
   .gesture-slot { flex-basis: calc(50% - 9px); }
   .assembly-grid { grid-template-columns: 1fr; gap: 54px; }
@@ -449,6 +447,10 @@ img { max-width: 100%; }
   .grasp-gallery-frame { padding: 6px; border-radius: 22px; }
   .grasp-gallery-frame img { border-radius: 17px; }
   .contact { padding: 22px 0 34px; }
+}
+
+@media (max-width: 360px) {
+  .feature-text { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
