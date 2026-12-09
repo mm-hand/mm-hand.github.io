@@ -8,7 +8,7 @@
   <title>MM-Hand 1.5</title>
   <!-- 本地 model-viewer 组件：避免 CDN 受限时 3D 模型无法显示。 -->
   <script type="module" src="assets/js/model-viewer-local-v2.min.js"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=standalone">
+  <link rel="stylesheet" href="assets/css/styles.css?v=co-branding">
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -16,9 +16,14 @@
 
   <header class="site-header">
     <nav class="site-nav site-shell" aria-label="Main navigation">
-      <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab homepage">
-        <img class="site-logo-image" src="assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
-      </a>
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab homepage">
+          <img class="site-logo-image" src="assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
+        </a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en" hreflang="en" aria-label="Shenzhen Loop Area Institute English homepage">
+          <img class="site-logo-image" src="assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute">
+        </a>
+      </div>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation">
         <span></span><span></span>
       </button>

@@ -79,14 +79,15 @@ img { max-width: 100%; }
   -webkit-backdrop-filter: blur(28px) saturate(150%);
   backdrop-filter: blur(28px) saturate(150%);
 }
-.site-nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-.site-logo { display: inline-flex; flex: none; align-items: center; }
-.site-logo-image { display: block; width: auto; height: 42px; }
-.nav-links { display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(255,255,255,.035); }
+.site-nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-brands { display: flex; min-width: 0; align-items: center; gap: clamp(10px, 2vw, 22px); }
+.site-logo { display: inline-flex; min-width: 0; min-height: 44px; align-items: center; }
+.site-logo-image { display: block; width: auto; height: 42px; object-fit: contain; }
+.nav-links { display: flex; flex: none; align-items: center; gap: 8px; padding: 6px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(255,255,255,.035); }
 .nav-links a { position: relative; padding: 10px 17px; border-radius: 999px; color: #aeb2bd; font-size: 14px; font-weight: 560; transition: color .25s ease, background .25s ease, transform .25s ease; }
 .nav-links a:hover { color: #fff; transform: translateY(-1px); }
 .nav-links a.active { color: #061012; background: linear-gradient(135deg, #fff 0%, var(--cyan-soft) 100%); box-shadow: 0 5px 18px rgba(0,231,240,.16); }
-.menu-toggle { display: none; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.04); }
+.menu-toggle { display: none; flex: none; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.04); }
 .menu-toggle span { display: block; width: 18px; height: 1px; margin: 5px auto; background: #fff; transition: transform .25s ease; }
 .blank-main { min-height: calc(100vh - var(--site-header-height)); }
 .order-page h1 { margin: 0 0 12px; }
