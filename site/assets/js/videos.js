@@ -23,11 +23,11 @@ const videos = {
 const labels = document.documentElement.lang.startsWith('zh') ? {
   source: '视频线路', auto: '自动', bilibili: 'B 站', youtube: 'YouTube', missing: '未提供',
   ready: '滚动到此处后加载播放器。', checking: '正在选择视频线路…',
-  choose: '未能判断地区，请在下方选择视频线路。', unavailable: '此线路暂无可播放的视频，请选择其他可用线路。',
+  unavailable: '此线路暂无可播放的视频，请选择其他可用线路。',
 } : {
   source: 'Video source', auto: 'Auto', bilibili: 'Bilibili', youtube: 'YouTube', missing: 'unavailable',
   ready: 'The player loads as you scroll here.', checking: 'Selecting a video source…',
-  choose: 'Could not detect your region. Choose a video source below.', unavailable: 'This source is unavailable for this video. Select another available source below.',
+  unavailable: 'This source is unavailable for this video. Select another available source below.',
 };
 
 const preferenceKey = 'mm-hand:video-source';
@@ -39,15 +39,16 @@ try {
   if (isSource(saved)) preference = saved;
 } catch { /* Playback still works if browser storage is blocked. */ }
 
-// undefined = not resolved, null = unknown. No iframe is created while unresolved.
+// undefined = not resolved. Bilibili is the fallback when the region cannot be detected.
 let automatic;
+let detected = false;
 let lookup;
 const active = new Set();
 
 async function detectSource() {
   try {
     const cached = JSON.parse(sessionStorage.getItem(regionKey));
-    if (isSource(cached?.source) && cached.expires > Date.now()) return cached.source;
+    if (isSource(cached?.source) && cached.expires > Date.now()) return { source: cached.source, detected: cached.detected !== false };
   } catch { /* Ignore blocked storage and invalid entries. */ }
 
   const controller = new AbortController();
@@ -56,16 +57,19 @@ async function detectSource() {
     const response = await fetch('https://api.ip.sb/geoip', {
       credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) return { source: 'bilibili', detected: false };
     const { country_code: code } = await response.json();
-    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code) || code === 'XX' || code === 'ZZ') return null;
+    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code) || code === 'XX' || code === 'ZZ') {
+      return { source: 'bilibili', detected: false };
+    }
     const source = code === 'CN' ? 'bilibili' : 'youtube';
     try {
-      sessionStorage.setItem(regionKey, JSON.stringify({ source, expires: Date.now() + 30 * 60 * 1000 }));
+      sessionStorage.setItem(regionKey, JSON.stringify({ source, detected: true, expires: Date.now() + 30 * 60 * 1000 }));
     } catch { /* Do not cache if session storage is blocked. */ }
-    return source;
+    return { source, detected: true };
   } catch {
-    return null;
+    // Offline, blocked by a content blocker, or timed out: play Bilibili rather than nothing.
+    return { source: 'bilibili', detected: false };
   } finally {
     clearTimeout(timeout);
   }
@@ -80,18 +84,29 @@ function embedUrl(video, source) {
   return `https://player.bilibili.com/player.html?${params}`;
 }
 
+// A clip can be missing from one platform. Fall back to the other one rather than
+// showing an empty frame, even when the visitor's region is unknown.
+function sourceFor(video, source) {
+  if (video[source]) return source;
+  const other = source === 'bilibili' ? 'youtube' : 'bilibili';
+  return video[other] ? other : source;
+}
+
 function refresh() {
   if (active.size && preference === 'auto' && automatic === undefined && !lookup) {
-    lookup = detectSource().then(source => {
-      automatic = source;
+    lookup = detectSource().then(result => {
+      automatic = result.source;
+      detected = result.detected;
       lookup = null;
       refresh();
     });
   }
-  const source = preference === 'auto' ? automatic : preference;
+  const chosen = preference === 'auto' ? automatic : preference;
   for (const player of players.values()) {
     player.select.value = preference;
-    player.select.options[0].textContent = automatic ? `${labels.auto} · ${labels[automatic]}` : labels.auto;
+    player.select.options[0].textContent = detected ? `${labels.auto} · ${labels[automatic]}` : labels.auto;
+    const source = chosen === undefined ? undefined : sourceFor(player.video, chosen);
+    const picking = automatic === undefined && preference === 'auto';
     const url = embedUrl(player.video, source);
     if (!active.has(player)) {
       const mounted = player.frame.querySelector('iframe');
@@ -112,7 +127,7 @@ function refresh() {
       iframe.src = url;
       player.frame.replaceChildren(iframe);
     } else {
-      player.status.textContent = source === undefined ? labels.checking : source === null ? labels.choose : labels.unavailable;
+      player.status.textContent = picking ? labels.checking : labels.unavailable;
       if (!player.status.isConnected) player.frame.replaceChildren(player.status);
     }
   }
