@@ -195,6 +195,9 @@
 .bom-table:lang(en) :is(th, td):nth-child(8) { min-width: 12rem; }
 .bom-table:lang(en) :is(th, td):nth-child(3) { min-width: 6rem; }
 .bom-table:lang(en) :is(th, td):nth-child(7) { min-width: 6.5rem; }
+/* Chinese BOM keeps the China purchase link column: a store name like 嘉立创 must not break per character. */
+.bom-table:lang(zh-CN) :is(th, td):nth-child(6) { min-width: 7.5rem; }
+.bom-table:lang(zh-CN) :is(th, td):nth-child(6) a { white-space: nowrap; }
 .bom-table:lang(en) :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(n + 9)) { min-width: 5.25rem; }
 .bom-table:lang(en) td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(n + 9)),
 .bom-table:lang(zh-CN) td:nth-child(n + 3):nth-child(-n + 5) { white-space: nowrap; }

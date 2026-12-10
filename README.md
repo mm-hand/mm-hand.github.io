@@ -48,6 +48,6 @@ Video source and page language are independent. When a player is near the viewpo
 
 The [English home](site/index.html) is always the default, regardless of IP or browser language. `/zh/` has [Chinese home](site/zh/index.html), Order, Team, WeChat, Docs and its four guides. The last item in the navigation links to the same page in the other language; preserve matching section IDs and `hreflang` links. Link from Chinese pages to other Chinese pages, and share images, the 3D model and scripts with English.
 
-**English is the source of truth.** Update the Chinese counterpart when changing an English page; the drafts and the generator that produced them are not part of the published site.
+**English is the source of truth.** Update the Chinese counterpart when changing an English page. Both editions are hand-maintained HTML.
 
 Tactile modules are numbered per finger on every hand: tip 0, distal pad 1, proximal pad 2. Do not reintroduce a running 0–14 numbering.
