@@ -214,7 +214,7 @@
       <p><strong>Print checks</strong></p>
 
       <ul>
-<li>Check that the two marked through-holes are open.</li>
+<li>Make sure all through-holes for tendon routing are open. If a hole is blocked, clear it with a small drill bit or fine-tipped tweezers.</li>
 <li>Support material in the heat-set insert holes may remain where appropriate. Trim the edges of other supports with needle-nose pliers.</li>
 <li>Check how the DIP, PIP, and MCP tendons pass through the MCP abduction/adduction link in the views below.</li>
 </ul>
@@ -259,7 +259,7 @@
       <h4 id="phillips-screwdriver-bits" tabindex="-1"><span class="docs-number">3.1.2</span> Phillips screwdriver bits</h4>
 
       <ul>
-<li>PH000 (M1.2–M1.6): Mainly used for encoder mounting screws.</li>
+<li>PH000 (M1.2–M1.6): Mainly used for encoder (M1.6 × 5 mm) and tactile sensor (M1.4) mounting screws.</li>
 <li>PH00 (M1.5–M1.7): Screws with a nominal size smaller than M2.</li>
 <li>PH0 (M1.7–M2.5): Standard M2 screws.</li>
 <li>PH1 (M2.5–M3.0): Larger M3 screws.</li>
@@ -384,7 +384,7 @@
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>Dyneema tendons (blue, yellow, red, white, white)</td>
+<td>Dyneema tendons (blue, yellow, red, white, white; ≥160 cm each)</td>
 <td style="text-align: right;">5</td>
 </tr>
 </tbody>
@@ -393,6 +393,7 @@
 
       <ul>
 <li>Use <strong>diametrically magnetized</strong> Ø4 × 1 mm magnets. Standard axially magnetized magnets will not produce valid magnetic encoder readings.</li>
+<li>Ideally, each magnet presses in flat and sits flush. If a magnet is tight to insert, check for leftover print debris or print tolerance first. If needed, use a small drop of 502 cyanoacrylate adhesive (applied before or after seating), making sure the magnet sits level and does not interfere with bearing installation.</li>
 <li>Route the MCP, DIP, and PIP tendons in that order to reduce tangling.</li>
 <li>The Ø2 × 4 mm and Ø1 × 8 mm MCP pins can work loose. Use a small amount of adhesive or an interference fit as appropriate.</li>
 <li>With the PCB slot on the back of the hand, route the tendons through the three holes in the upper finger base and the two holes in the lower finger base.</li>
@@ -401,7 +402,7 @@
       <h4 id="prepare-the-tendons" tabindex="-1"><span class="docs-number">3.3.1</span> Prepare the tendons</h4>
 
       <ol class="docs-steps" data-depth="3" style="--step-prefix: '3.3.1.'">
-<li>Cut five Dyneema tendons. The recommended minimum length is 150 cm per tendon.
+<li>Cut five Dyneema tendons. Leave a minimum length of <strong>160 cm</strong> per tendon so there is enough length for the 1.2 m spring guide tubes and extra slack for future repairs.
    Use blue for DIP, yellow for PIP, red for MCP flexion/extension, and two white tendons for abduction/adduction.</li>
 <li>Prepare both ends before assembly. Lightly coat the last 1–2 cm of each end with 502 cyanoacrylate adhesive and gently shape the ends with pliers.</li>
 <li>If an end is too thick, trim it with scissors. Use a clean cut and leave the end thin, stiff, and free of loose strands.</li>
@@ -515,7 +516,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Dyneema tendon (white, 150 cm, for CMC radial and ulnar)</td>
+<td>Dyneema tendon (white, 160 cm, for CMC radial and ulnar)</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
@@ -554,7 +555,9 @@
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.5.1</span> Figure 62. Return spring attachment points and tightening order.</figcaption><img src="../assets/docs/images/install-the-return-springs-01.png" width="552" alt="Return spring attachment points and tightening order." height="310" loading="lazy" decoding="async"></figure>
+      <p>Install two custom hook springs per finger following the attachment points and tightening order in Figure 62: fit the <strong>0.7 × 5 × 48 mm</strong> spring across positions <code>2–3</code> (distal span) and the <strong>0.6 × 6 × 28 mm</strong> spring across positions <code>3–1</code> (proximal span). Fasten positions <code>2</code> and <code>3</code> with two <strong>M2 × 5 mm (head6)</strong> screws (10 per hand) and position <code>1</code> with one <strong>M2 × 5 mm (head5)</strong> screw (5 per hand). See the <a href="bill-of-materials.html#return-springs">Bill of Materials</a> for hooked-length measurement details.</p>
+
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.5.1</span> Figure 62. Return spring attachment points and tightening order (0.7 × 5 × 48 mm across 2–3; 0.6 × 6 × 28 mm across 3–1).</figcaption><img src="../assets/docs/images/install-the-return-springs-01.png" width="552" alt="Return spring attachment points and tightening order." height="310" loading="lazy" decoding="async"></figure>
 
       <p><span class="docs-number">3.5.2</span> <strong>Check the spring return</strong></p>
 
@@ -574,13 +577,24 @@
 
       <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-05.png" width="552" alt="Printed support features that locate the encoder boards." height="310" loading="lazy" decoding="async"><figcaption>Figure 64. Printed support features that locate the encoder boards.</figcaption></figure>
 
-      <p>Secure each encoder with M1.4 × 5 screws using a PH000 screwdriver bit. Use two mounting holes at each position: DIP–PIP, finger base or thumb base, and PIP–MCP.</p>
+      <p>Secure the encoders on each finger with five <strong>M1.6 × 5 mm</strong> screws (25 per hand) using a PH000 screwdriver bit: two at DIP–PIP, <strong>one at the upper heat-set insert on PIP–MCP</strong> (matching Figure 35), and two at the finger base or thumb base.</p>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> Figure 65. M1.4 × 5 screw locations on the finger and thumb encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-04.png" width="552" alt="M1.4 × 5 screw locations on the finger and thumb encoders." height="310" loading="lazy" decoding="async"></figure>
+      <aside class="docs-note">
+        <p><strong>Figure 65 correction.</strong> Figure 65 still shows old <code>M1.4*5</code> labels and two circles on PIP–MCP. Follow the text above: use <strong>M1.6 × 5 mm</strong> screws, and install only <strong>one</strong> screw at the upper heat-set insert on the proximal phalanx (PIP–MCP), matching Figure 35.</p>
+      </aside>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> Figure 66. Route the 7.5 cm FPCs between the finger encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-01.png" width="552" alt="Route the 7.5 cm FPCs between the finger encoders." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> Figure 65. M1.6 × 5 mm screw positions on the finger and thumb encoders (use one upper screw at PIP–MCP, matching Figure 35).</figcaption><img src="../assets/docs/images/install-the-encoders-04.png" width="552" alt="M1.6 × 5 mm screw locations on the finger and thumb encoders." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> Figure 67. Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder once the CMC support is fitted.</figcaption><img src="../assets/docs/images/install-the-encoders-02.png" width="552" alt="Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder." height="310" loading="lazy" decoding="async"></figure>
+      <p><strong>Encoder FPC wiring options (0.5 mm pitch, 6-pin, reverse).</strong> Choose one of two options — <code>50 mm</code> stock FPCs are not used:</p>
+
+      <ul>
+<li><strong>Option 1 — Custom flex PCBs + stock FPCs (base BOM):</strong> Use custom flex PCBs for the two intra-finger spans on all five fingers (<a href="https://github.com/mm-hand/mmhand-electronics/tree/main/kicad/fpc_encoder1_to_encoder2"><code>fpc_encoder1_to_encoder2</code></a> and <a href="https://github.com/mm-hand/mmhand-electronics/tree/main/kicad/fpc_encoder2_to_encoder3"><code>fpc_encoder2_to_encoder3</code></a>). Use stock reverse FPCs for the remaining connections: <strong>4 × 80 mm</strong> from each standard finger's <code>encoder3</code> to the palm main board, plus <strong>2 × 100 mm</strong> on the thumb (<code>encoder3 → CMC encoder3</code> and <code>CMC encoder3 → palm main board</code>).</li>
+<li><strong>Option 2 — All stock FPCs (no custom flex PCBs):</strong> Use <strong>80 mm</strong> stock reverse FPCs (<code>JS05B-06P-80-3-4</code>) for <code>encoder1 → encoder2 → encoder3</code> on all five fingers and for the four standard fingers' <code>encoder3 → palm main board</code> links (<strong>3 × 80 mm per standard finger</strong> before palm mounting, plus <strong>2 × 80 mm</strong> inside the thumb = <strong>14 × 80 mm</strong> total), plus <strong>2 × 100 mm</strong> on the thumb (<code>encoder3 → CMC encoder3</code> and <code>CMC encoder3 → palm main board</code>).</li>
+</ul>
+
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> Figure 66. Route the intra-finger encoder FPCs using custom flex PCBs (Option 1) or 80 mm stock FPCs (Option 2). The red <code>7.5cm FPC</code> label in Figures 66 and 77 is outdated.</figcaption><img src="../assets/docs/images/install-the-encoders-01.png" width="552" alt="Route the encoder FPCs between the finger encoders." height="310" loading="lazy" decoding="async"></figure>
+
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> Figure 67. Route one 100 mm FPC from the thumb MCP encoder (<code>encoder3</code>) to the CMC encoder once the CMC support is fitted, and a second 100 mm FPC from the CMC encoder to the palm main board.</figcaption><img src="../assets/docs/images/install-the-encoders-02.png" width="552" alt="Route the 100 mm FPCs from the thumb MCP encoder to the CMC encoder and palm main board." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-07.png" width="552" alt="Completed encoder installation on a thumb and a standard finger." height="310" loading="lazy" decoding="async"><figcaption>Figure 68. Completed encoder installation on a thumb and a standard finger.</figcaption></figure>
 
@@ -596,19 +610,19 @@
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.1</span> Figure 70. Install the thumb base in the palm and route the five finger tendons through the outlet.</figcaption><img src="../assets/docs/images/assemble-the-hand-02.png" width="552" alt="Install the thumb base in the palm and route the five finger tendons through the outlet." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.2</span> Figure 71. Route the two CMC tendons and fasten the thumb outlet support.</figcaption><img src="../assets/docs/images/assemble-the-hand-03.png" width="552" alt="Route the two CMC tendons and fasten the thumb outlet support." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.2</span> Figure 71. Route the two CMC tendons and fasten the thumb outlet support (the blue printed part inserted from the side of the palm at top-right).</figcaption><img src="../assets/docs/images/assemble-the-hand-03.png" width="552" alt="Route the two CMC tendons and fasten the thumb outlet support." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.3</span> Figure 72. Install the upper flange bearing and thumb mechanical stop.</figcaption><img src="../assets/docs/images/assemble-the-hand-04.png" width="552" alt="Install the upper flange bearing and thumb mechanical stop." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-05.png" width="552" alt="Align and fasten the thumb mechanical stop at the indicated positions." height="310" loading="lazy" decoding="async"><figcaption>Figure 73. Align and fasten the thumb mechanical stop at the indicated positions.</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.4</span> Figure 74. Fit the third encoder support and route the 10 cm FPC.</figcaption><img src="../assets/docs/images/assemble-the-hand-06.png" width="552" alt="Fit the third encoder support and route the 10 cm FPC." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.4</span> Figure 74. Fit the third encoder support and route the 100 mm FPC.</figcaption><img src="../assets/docs/images/assemble-the-hand-06.png" width="552" alt="Fit the third encoder support and route the 100 mm FPC." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.5</span> Figure 75. Positions of the four standard fingers in the palm.</figcaption><img src="../assets/docs/images/assemble-the-hand-07.png" width="552" alt="Positions of the four standard fingers in the palm." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-08.png" width="552" alt="The eight M2 × 22 mm screw locations for the four standard fingers, viewed from the palm side." height="310" loading="lazy" decoding="async"><figcaption>Figure 76. Fasten the four standard fingers from the palm side with eight M2 × 22 mm screws, two per finger.</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.6</span> Figure 77. After mounting all five fingers, connect the encoder FPCs to the PCB on the back of the hand.</figcaption><img src="../assets/docs/images/install-the-encoders-03.png" width="552" alt="Encoder FPC connections to the PCB on the back of the hand." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.6</span> Figure 77. After mounting all five fingers, connect the encoder FPCs to the palm main board (80 mm for each of the four standard fingers; 100 mm from the thumb CMC encoder; ignore the old <code>7.5cm FPC</code> overlay).</figcaption><img src="../assets/docs/images/install-the-encoders-03.png" width="552" alt="Encoder FPC connections to the PCB on the back of the hand." height="310" loading="lazy" decoding="async"></figure>
 
       <h4 id="route-the-tendons-through-the-palm" tabindex="-1"><span class="docs-number">3.6.3</span> Route the tendons through the palm</h4>
 
@@ -644,15 +658,15 @@
 
       <p><span class="docs-number">3.6.4.1</span> <strong>Route and secure one finger's tendons</strong></p>
 
-      <p>Start with the index finger and work with its five tendons as a set. Guide each tendon from the palm outlet through its spring or plastic tube, then through the tube fitting and the corresponding hole in the motor frame to its winch. Use Figures 81–83 to match joints to motors and Figures 84–86 to check the routing and free length.</p>
+      <p>Start with the index finger and work with its five tendons as a set. Use the 1.2 m stainless spring guide tubes at full length (no trimming required). Guide each tendon from the palm outlet through its spring or plastic tube, then through the tube fitting and the corresponding hole in the motor frame to its winch. Use Figures 81–83 to match joints to motors and Figures 84–86 to check the routing and free length.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-01.png" width="552" alt="Tube fittings and tendon outlet order at the motor hub." height="310" loading="lazy" decoding="async"><figcaption>Figure 84. Tube fittings and tendon outlet order at the motor hub.</figcaption></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-02.png" width="552" alt="Tendon paths through the motor hub." height="310" loading="lazy" decoding="async"><figcaption>Figure 85. Tendon paths through the motor hub.</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-03.png" width="552" alt="Suggested free tendon length at the motor mounts." height="310" loading="lazy" decoding="async"><figcaption>Figure 86. Suggested free tendon length at the motor mounts.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-03.png" width="552" alt="Suggested free tendon length at the motor mounts." height="310" loading="lazy" decoding="async"><figcaption>Figure 86. Suggested free tendon length (5–10 cm) at the motor mounts. Labels 1 and 2 refer to the finger's two white tendons (1 = AA-Ulnar, 2 = AA-Radial; in the current graphic both labels sit on the AA-Ulnar arrow by mistake — read label 2 on the adjacent AA-Radial arrow).</figcaption></figure>
 
-      <p>Fasten each metal winch to its servo using one <strong>M3-head screw supplied with the FEETECH servo</strong>. All 27 screws per hand come with the servos.</p>
+      <p>Fasten each metal winch to its servo using one <strong>supplied FEETECH M3-head Phillips screw</strong> (PH1 bit). All 27 screws per hand come with the servos.</p>
 
       <p>Pass each tendon through the metal winch and then through the tendon retainer. Tie the free end to an M2.5 anchor nut. See the <a href="#winch-end-knot">knot reference in 3.3.1</a>.</p>
 
@@ -668,7 +682,9 @@
 
       <h4 id="install-the-motors" tabindex="-1"><span class="docs-number">3.6.5</span> Check the motor modules</h4>
 
-      <p>Check the output shaft and horn alignment and the four mounting screws on each servo against <a href="#prepare-servo-modules">3.1.6 Preassemble the servos</a>. At each winch, check the supplied mounting screw, the tendon assignment, and the knot at the M2.5 anchor nut. Then proceed to <a href="#acceptance-testing">acceptance testing</a>.</p>
+      <p>Check the output shaft and horn alignment and the four mounting screws on each servo against <a href="#prepare-servo-modules">3.1.6 Preassemble the servos</a>. At each winch, check the supplied mounting screw, the tendon assignment, and the knot at the M2.5 anchor nut.</p>
+
+      <p>Because the motor hub is modular, assign or verify servo IDs (<code>0–26</code>) <strong>after completing mechanical assembly</strong> so you can match each servo directly to its physical finger tendon. See <a href="desktop-software-guide.html#motor-ids-and-renumbering">Motor IDs and renumbering</a>, then proceed to <a href="#acceptance-testing">acceptance testing</a>.</p>
 
       <h4 id="install-the-tactile-sensors" tabindex="-1"><span class="docs-number">3.6.6</span> Install the tactile sensors</h4>
 
@@ -677,14 +693,18 @@
       </div>
 
       <p>Daisy-chain the sensor data cables and number the modules. Use the same numbering on every finger: tip 0, distal pad 1, proximal pad 2, local to each finger. See the <a href="desktop-software-guide.html#tactile-sensor-ids-and-mapping">Desktop Software Guide</a>.
-Prepare five sets with two S1610 finger-pad sensors and one S2015 fingertip sensor per set. Seat them in their slots and fasten them. The cable order is extension side, finger pad, finger pad, then fingertip.</p>
+Prepare five sets using <strong>PaXini GEN4</strong> sensors: two S1610 finger-pad sensors (<code>PX6AX-GEN4-IP-S1610-Elite</code>) and one S2015 fingertip sensor (<code>PX6AX-GEN4-DP-S2015-Elite</code>) per set. Seat them in their slots and fasten them. The cable order is extension side, finger pad, finger pad, then fingertip. (The <code>GEN3</code> labels printed in Figures 95 and 97 are legacy graphics; all current builds use GEN4.)</p>
 
-      <p><strong>Finger-pad sensors (S1610).</strong> Use M1.4 × 10 screws.
-M1.4 × 8 screws may fit, but print or assembly tolerances can cause binding in the cable channel. If a hole does not line up with the sensor thread, use one M1.4 × 12 screw to locate the sensor.</p>
+      <p><strong>Finger-pad sensors (S1610).</strong> Use four M1.4 × 10 mm screws per finger (20 per hand; two per sensor).
+M1.4 × 8 mm screws may fit, but print or assembly tolerances can cause binding in the cable channel. If a hole does not line up with the sensor thread, use one M1.4 × 12 mm screw to locate the sensor.</p>
 
-      <p><strong>Fingertip sensor (S2015).</strong> Use M1.4 × 6 screws.</p>
+      <p><strong>Fingertip sensor (S2015).</strong> Use two M1.4 × 6 mm screws per finger (10 per hand).</p>
 
       <div class="docs-figure-grid"><figure class="docs-figure"><img src="../assets/docs/images/install-the-tactile-sensors-01.png" width="260" alt="S1610 tactile sensor for the finger pad." height="260" loading="lazy" decoding="async"><figcaption>Figure 90. S1610 tactile sensor for the finger pad.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/install-the-tactile-sensors-02.png" width="260" alt="S2015 tactile sensor for the fingertip." height="260" loading="lazy" decoding="async"><figcaption>Figure 91. S2015 tactile sensor for the fingertip.</figcaption></figure></div>
+
+      <aside class="docs-note">
+        <p><strong>Figures 92–94 numbering warning.</strong> Always follow the text rule above: <strong>tip 0, distal pad 1, proximal pad 2</strong>. The red <code>0 / 1 / 2</code> labels and dropdown values shown inside Figures 92–94 are outdated and reversed — do not copy those numbers from the screenshots.</p>
+      </aside>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.1</span> Figure 92. Connect sensors to the PaXini USB adapters for module numbering.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-03.png" width="552" alt="PaXini USB adapters connected to tactile sensors for module numbering." height="310" loading="lazy" decoding="async"></figure>
 

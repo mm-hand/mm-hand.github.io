@@ -263,7 +263,7 @@
 
 
       <ul>
-<li>图上标出的两个通孔要通。堵了就用钻头或镊子通开。</li>
+<li>确保需要穿绳的孔洞是通的，堵了就用钻头或镊子通开。</li>
 <li>热熔嵌件孔里留一点支撑没关系。其他支撑的边用尖嘴钳修掉。</li>
 <li>DIP、PIP 和 MCP 三根腱绳要能顺畅穿过 MCP 外展/内收连杆（图 19）。</li>
 </ul>
@@ -327,7 +327,7 @@
 <tbody>
 <tr>
 <td>PH000</td>
-<td>M1.2–M1.6，主要拧编码器螺丝</td>
+<td>M1.2–M1.6，主要拧编码器（M1.6 × 5 mm）和触觉传感器（M1.4）螺丝</td>
 </tr>
 <tr>
 <td>PH00</td>
@@ -476,18 +476,19 @@
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>Dyneema 腱绳（蓝、黄、红、白、白）</td>
+<td>Dyneema 腱绳（蓝、黄、红、白、白，每根至少 160 cm）</td>
 <td style="text-align: right;">5</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-      <p><strong>开始前先记住四条：</strong></p>
+      <p><strong>开始前先记住五条：</strong></p>
 
 
       <ul>
 <li>磁铁必须使用<strong>沿直径充磁</strong>的 Ø4 × 1 mm 磁铁；普通轴向充磁磁铁无法让磁编码器读出角度。</li>
+<li>最理想的状态是磁铁直接压入且表面平整。如果不太好装，通常是孔内还有残料未清干净或打印误差导致；实在压不牢可用少量 502 胶（先滴或后滴均可），只要确保磁铁尽量水平、不影响后续轴承安装即可。</li>
 <li>按 MCP、DIP、PIP 的顺序穿腱绳，不容易缠。</li>
 <li>Ø2 × 4 mm 和 Ø1 × 8 mm 这两个 MCP 销钉容易松。点一点胶，或者用略紧的配合。</li>
 <li>PCB 槽朝手背，腱绳从上底座三个孔、下底座两个孔穿出去。</li>
@@ -497,7 +498,7 @@
       <h4 id="prepare-the-tendons" tabindex="-1"><span class="docs-number">3.3.1</span> 准备腱绳</h4>
 
       <ol>
-<li>剪五根 Dyneema，每根至少 <code>150 cm</code>。颜色分工：蓝 DIP、黄 PIP、红 MCP 屈伸、白 ×2 外展/内收。</li>
+<li>剪五根 Dyneema，每根至少留 <code>160 cm</code> 以上（适配 1.2 m 弹簧导套并留出维修余量）。颜色分工：蓝 DIP、黄 PIP、红 MCP 屈伸、白 ×2 外展/内收。</li>
 <li>处理两头。末端 1–2 cm 薄涂 502 胶，用钳子轻轻捏成形。</li>
 <li>头太粗就剪一刀。切口要齐，末端要细、要硬、不能散丝。</li>
 </ol>
@@ -623,7 +624,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Dyneema 腱绳（白色，150 cm，CMC 桡侧与尺侧）</td>
+<td>Dyneema 腱绳（白色，至少 160 cm，CMC 桡侧与尺侧）</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
@@ -664,10 +665,10 @@
         <div class="video-frame docs-video"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
       </div>
 
-      <p>按（图 62）的固定点和上紧顺序装。</p>
+      <p>按（图 62）的固定点和上紧顺序为每根手指安装两根定制拉簧：远端 <code>2–3</code> 位置装 <strong>0.7 × 5 × 48 mm</strong> 拉簧，近端 <code>3–1</code> 位置装 <strong>0.6 × 6 × 28 mm</strong> 拉簧；固定点 <code>2</code>、<code>3</code> 用两颗 <strong>M2 × 5 mm（头径 6 mm / head6）</strong> 螺丝（整手 10 颗），固定点 <code>1</code> 用一颗 <strong>M2 × 5 mm（头径 5 mm / head5）</strong> 螺丝（整手 5 颗）。拉簧「带钩长度」的含义见<a href="bill-of-materials.html#return-springs">物料清单第 5 节</a>。</p>
 
 
-      <figure class="docs-figure"><img src="../../assets/docs/images/install-the-return-springs-01.png" width="552" height="310" alt="回位弹簧的固定点和上紧顺序。" loading="lazy" decoding="async"><figcaption>图 62. 回位弹簧的固定点和上紧顺序。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/images/install-the-return-springs-01.png" width="552" height="310" alt="回位弹簧的固定点和上紧顺序。" loading="lazy" decoding="async"><figcaption>图 62. 回位弹簧的固定点和上紧顺序（2–3 装 0.7 × 5 × 48 mm，3–1 装 0.6 × 6 × 28 mm）。</figcaption></figure>
 
       <p>装好回位弹簧后，可以逐根用手拉动腱绳，确认对应关节能走完整行程。松手后，关节应由弹簧带回。</p>
 
@@ -688,13 +689,24 @@
 
       <figure class="docs-figure"><img src="../../assets/docs/images/install-the-encoders-05.png" width="552" height="310" alt="打印件上给编码器板定位的支撑特征。" loading="lazy" decoding="async"><figcaption>图 64. 打印件上给编码器板定位的支撑特征。</figcaption></figure>
 
-      <p>每个编码器用 M1.4 × 5 螺丝固定，批头用 PH000。每个位置用两个孔：DIP–PIP、手指底座或拇指底座、PIP–MCP。</p>
+      <p>每根手指用 5 颗 <strong>M1.6 × 5 mm</strong> 螺丝（整手共 25 颗）固定编码器，批头用 PH000：DIP–PIP 处用 2 颗，<strong>PIP–MCP 近节指骨只需用上方 1 个热熔嵌件固定</strong>（与图 35 一致），手指底座或拇指底座用 2 颗。</p>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> 图 65. 手指和拇指编码器上的 M1.4 × 5 螺丝位置。</figcaption><img src="../../assets/docs/images/install-the-encoders-04.png" width="552" height="310" alt="手指和拇指编码器上的 M1.4 × 5 螺丝位置。" loading="lazy" decoding="async"></figure>
+      <aside class="docs-note">
+        <p><strong>图 65 纠偏提示：</strong> 当前配图 65 里仍标着旧的 <code>M1.4*5</code>，且在 PIP–MCP 近节上多画了下方一个螺丝圈。请以正文为准：统一使用 <strong>M1.6 × 5 mm</strong> 螺丝，PIP–MCP 近节仅在上方嵌件处拧 <strong>1 颗</strong>（与图 35 一致）。</p>
+      </aside>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> 图 66. 在单个手指模块上，用 <code>7.5 cm</code> FPC 连接指内的编码器。</figcaption><img src="../../assets/docs/images/install-the-encoders-01.png" width="552" height="310" alt="手指编码器之间走 7.5 cm FPC。" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> 图 65. 手指和拇指编码器上的 M1.6 × 5 mm 螺丝位置（PIP–MCP 仅装上方 1 颗，见图 35）。</figcaption><img src="../../assets/docs/images/install-the-encoders-04.png" width="552" height="310" alt="手指和拇指编码器上的 M1.6 × 5 mm 螺丝位置。" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> 图 67. 拇指 MCP 编码器与 CMC 编码器之间用 <code>10 cm</code> FPC（装好 CMC 编码器支架后连接）。</figcaption><img src="../../assets/docs/images/install-the-encoders-02.png" width="552" height="310" alt="拇指 MCP 编码器到 CMC 编码器走 10 cm FPC。" loading="lazy" decoding="async"></figure>
+      <p><strong>编码器 FPC 走线提供两种方案（0.5 mm 间距、6 针、反向；无需 <code>50 mm</code> 规格）：</strong></p>
+
+      <ul>
+<li><strong>方案一（定制软板 + 标准 FPC，基础 BOM 默认）：</strong> 五根手指的远端（<code>encoder1 → encoder2</code>）和近端（<code>encoder2 → encoder3</code>）使用定制软板，设计文件见 <a href="https://github.com/mm-hand/mmhand-electronics/tree/main/kicad/fpc_encoder1_to_encoder2"><code>fpc_encoder1_to_encoder2</code></a> 与 <a href="https://github.com/mm-hand/mmhand-electronics/tree/main/kicad/fpc_encoder2_to_encoder3"><code>fpc_encoder2_to_encoder3</code></a>；其余连接用标准非定制反向 FPC：四根普通手指的 <code>encoder3 → 手背主板</code> 用 <strong>4 根 80 mm</strong>，大拇指的 <code>encoder3 → CMC 编码器</code> 和 <code>CMC 编码器 → 手背主板</code> 用 <strong>2 根 100 mm</strong>。</li>
+<li><strong>方案二（全用标准非定制 FPC）：</strong> 普通手指的 <code>encoder1 → encoder2 → encoder3</code> 及上掌全部用 <strong>80 mm</strong>（<code>JS05B-06P-80-3-4</code>），每根普通手指预上掌前共需 <strong>3 根 80 mm</strong>（四指共 12 根）；大拇指前面不变（2 根 80 mm），<code>encoder3 → CMC 编码器</code> 与 <code>CMC 编码器 → 手背主板</code> 各用 <strong>1 根 100 mm</strong>（整手合计 <strong>14 根 80 mm + 2 根 100 mm</strong>）。</li>
+</ul>
+
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> 图 66. 按方案一（定制软板）或方案二（<code>80 mm</code> 标准 FPC）连接指内编码器（图 66 与图 77 中标出的红色 <code>7.5cm FPC</code> 为旧标注，请以正文为准）。</figcaption><img src="../../assets/docs/images/install-the-encoders-01.png" width="552" height="310" alt="手指编码器之间的 FPC 连接路径。" loading="lazy" decoding="async"></figure>
+
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> 图 67. 拇指 MCP 编码器（<code>encoder3</code>）到 CMC 编码器用 <code>100 mm</code> FPC（装好 CMC 编码器支架后连接），CMC 编码器引出到手背主板同样用 <code>100 mm</code> FPC。</figcaption><img src="../../assets/docs/images/install-the-encoders-02.png" width="552" height="310" alt="拇指 MCP 编码器到 CMC 编码器及手背主板走 100 mm FPC。" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/install-the-encoders-07.png" width="552" height="310" alt="装好编码器的拇指和标准手指。" loading="lazy" decoding="async"><figcaption>图 68. 装好编码器的拇指和标准手指。</figcaption></figure>
 
@@ -712,19 +724,19 @@
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.1</span> 图 70. 把拇指底座装进手掌，五根手指腱绳从出口穿出。</figcaption><img src="../../assets/docs/images/assemble-the-hand-02.png" width="552" height="310" alt="把拇指底座装进手掌，五根手指腱绳从出口穿出。" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.2</span> 图 71. 穿两根 CMC 腱绳，并固定拇指出口支架。</figcaption><img src="../../assets/docs/images/assemble-the-hand-03.png" width="552" height="310" alt="穿两根 CMC 腱绳并固定拇指出口支架。" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.2</span> 图 71. 穿两根 CMC 腱绳，并固定拇指出口支架（图右上角从手掌侧面插入的蓝色打印件）。</figcaption><img src="../../assets/docs/images/assemble-the-hand-03.png" width="552" height="310" alt="穿两根 CMC 腱绳并固定拇指出口支架。" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.3</span> 图 72. 装上法兰轴承和拇指机械限位。</figcaption><img src="../../assets/docs/images/assemble-the-hand-04.png" width="552" height="310" alt="装上法兰轴承和拇指机械限位。" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-hand-05.png" width="552" height="310" alt="在标出的位置对齐并固定拇指机械限位。" loading="lazy" decoding="async"><figcaption>图 73. 在标出的位置对齐并固定拇指机械限位。</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.4</span> 图 74. 装第三块编码器支架，走 <code>10 cm</code> FPC。</figcaption><img src="../../assets/docs/images/assemble-the-hand-06.png" width="552" height="310" alt="装第三块编码器支架，走 10 cm FPC。" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.4</span> 图 74. 装第三块编码器支架，走 <code>100 mm</code> FPC。</figcaption><img src="../../assets/docs/images/assemble-the-hand-06.png" width="552" height="310" alt="装第三块编码器支架，走 100 mm FPC。" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.5</span> 图 75. 按图示位置放好四根标准手指。</figcaption><img src="../../assets/docs/images/assemble-the-hand-07.png" width="552" height="310" alt="四根标准手指在手掌上的位置。" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-hand-08.png" width="552" height="310" alt="从掌侧用 8 颗 M2 × 22 mm 螺丝固定四根标准手指。" loading="lazy" decoding="async"><figcaption>图 76. 从掌侧用 8 颗 M2 × 22 mm 螺丝固定四根标准手指（每根手指 2 颗）。</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.6</span> 图 77. 五指上掌后，将编码器 FPC 接到手背 PCB。</figcaption><img src="../../assets/docs/images/install-the-encoders-03.png" width="552" height="310" alt="编码器 FPC 接到手背 PCB 上。" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.6</span> 图 77. 五指上掌后，将编码器 FPC 接到手背 PCB（四根普通手指用 <code>80 mm</code>，拇指 CMC 编码器引出用 <code>100 mm</code>；忽略图中旧的 <code>7.5cm FPC</code> 字样）。</figcaption><img src="../../assets/docs/images/install-the-encoders-03.png" width="552" height="310" alt="编码器 FPC 接到手背 PCB 上。" loading="lazy" decoding="async"></figure>
 
       <h4 id="route-the-tendons-through-the-palm" tabindex="-1"><span class="docs-number">3.6.3</span> 掌心走腱绳</h4>
 
@@ -775,16 +787,16 @@
 
       <p><span class="docs-number">3.6.4.1</span> <strong>逐指穿绳并固定到绞盘</strong></p>
 
-      <p>以食指的五根腱绳为例：从掌心出口引出的每根绳先穿过对应的弹簧管或塑料管，再经管接头、电机架预留孔到达对应绞盘。按图 81–83 核对关节与电机的对应关系，按图 84–86 核对走绳路径和自由段长度。</p>
+      <p>以食指的五根腱绳为例：1.2 m 不锈钢弹簧导套直接使用，无需裁切。从掌心出口引出的每根绳先穿过对应的弹簧管或塑料管，再经管接头、电机架预留孔到达对应绞盘。按图 81–83 核对关节与电机的对应关系，按图 84–86 核对走绳路径和自由段长度。</p>
 
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-01.png" width="552" height="310" alt="电机轮毂上的管接头和腱绳出口顺序。" loading="lazy" decoding="async"><figcaption>图 84. 电机轮毂上的管接头和腱绳出口顺序。</figcaption></figure>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-02.png" width="552" height="310" alt="腱绳穿过电机轮毂的路径。" loading="lazy" decoding="async"><figcaption>图 85. 腱绳穿过电机轮毂的路径。</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-03.png" width="552" height="310" alt="电机座上建议留出的自由腱绳长度。" loading="lazy" decoding="async"><figcaption>图 86. 电机座上建议留出的自由腱绳长度。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-03.png" width="552" height="310" alt="电机座上建议留出的自由腱绳长度。" loading="lazy" decoding="async"><figcaption>图 86. 电机座上建议留出的自由腱绳长度（5–10 cm）。图中 1 和 2 分别指单根手指的两根白绳（1 为 AA-Ulnar，2 为 AA-Radial；当前配图中 1. 和 2. 误标在同一根 AA-Ulnar 箭头上，实为左侧箭头 1、右侧 AA-Radial 箭头 2）。</figcaption></figure>
 
-      <p>用一颗<strong>飞特舵机原配的 M3 头螺丝</strong>将每个金属绞盘固定到舵机上（整手共 27 颗，随舵机附送，无需另购）。然后将腱绳依次穿过金属绞盘和腱绳保持件，并将绳端与 M2.5 锚螺母打结固定（图 87；打结说明见<a href="#winch-end-knot">3.3.1 准备腱绳</a>）。</p>
+      <p>用一颗<strong>飞特舵机原配的 M3 十字头螺丝</strong>（PH1 十字批头）将每个金属绞盘固定到舵机上（整手共 27 颗，随舵机附送，无需另购）。然后将腱绳依次穿过金属绞盘和腱绳保持件，并将绳端与 M2.5 锚螺母打结固定（图 87；打结说明见<a href="#winch-end-knot">3.3.1 准备腱绳</a>）。</p>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-04.png" width="552" height="310" alt="腱绳依次穿过金属绞盘和腱绳保持件，最后用 M2.5 锚螺母固定绳端。" loading="lazy" decoding="async"><figcaption>图 87. 腱绳穿过绞盘和保持件后，与 M2.5 锚螺母打结固定。</figcaption></figure>
 
@@ -798,7 +810,9 @@
 
       <h4 id="install-the-motors" tabindex="-1"><span class="docs-number">3.6.5</span> 核对电机模块</h4>
 
-      <p>按<a href="#prepare-servo-modules">3.1.6 预装舵机</a>核对输出轴和舵机臂是否对齐，以及每个舵机的四颗固定螺丝是否装好。逐个核对绞盘的原配螺丝、对应腱绳和 M2.5 锚螺母处的绳结。通电检查见<a href="#acceptance-testing">第 4 章</a>。</p>
+      <p>按<a href="#prepare-servo-modules">3.1.6 预装舵机</a>核对输出轴和舵机臂是否对齐，以及每个舵机的四颗固定螺丝是否装好。逐个核对绞盘的原配螺丝、对应腱绳和 M2.5 锚螺母处的绳结。</p>
+
+      <p>由于电机轮毂采用模块化设计、装完后拆装方便，建议<strong>完成机械总装后再统一修改或核对电机编号（<code>0–26</code>）</strong>，直接按每根手指对应的实物腱绳逐个编号。改号方法见<a href="desktop-software-guide.html#motor-ids-and-renumbering">桌面软件指南 2.1</a>，完成后进入<a href="#acceptance-testing">第 4 章验收测试</a>。</p>
 
 
       <h4 id="install-the-tactile-sensors" tabindex="-1"><span class="docs-number">3.6.6</span> 装触觉传感器</h4>
@@ -809,13 +823,16 @@
         <div class="video-frame docs-video"><noscript><p class="video-message">请启用 JavaScript 以加载视频播放器。</p></noscript></div>
       </div>
 
-      <p>一共准备五组，每组两个 S1610 指腹传感器加一个 S2015 指尖传感器（图 90、图 91）。先通过 USB 转接器给模块编号，再把传感器数据线按「扩展侧 → 指腹 → 指腹 → 指尖」顺序串成菊花链。</p>
+      <p>一共准备五组 <strong>PaXini GEN4</strong> 触觉传感器，每组两个 S1610 指腹传感器（<code>PX6AX-GEN4-IP-S1610-Elite</code>）加一个 S2015 指尖传感器（<code>PX6AX-GEN4-DP-S2015-Elite</code>，见图 90、图 91；图 95 与图 97 中出现的 <code>GEN3</code> 为旧图标注，当前统一使用 GEN4）。先通过 USB 转接器给模块编号，再把传感器数据线按「扩展侧 → 指腹 → 指腹 → 指尖」顺序串成菊花链。</p>
 
 
       <div class="docs-figure-grid"><figure class="docs-figure"><img src="../../assets/docs/images/install-the-tactile-sensors-01.png" width="260" height="260" alt="指腹用的 S1610 触觉传感器。" loading="lazy" decoding="async"><figcaption>图 90. 指腹用的 S1610 触觉传感器。</figcaption></figure><figure class="docs-figure"><img src="../../assets/docs/images/install-the-tactile-sensors-02.png" width="260" height="260" alt="指尖用的 S2015 触觉传感器。" loading="lazy" decoding="async"><figcaption>图 91. 指尖用的 S2015 触觉传感器。</figcaption></figure></div>
 
       <p><strong>给模块编号，规则和软件指南一致：指尖 0，远节指腹 1，近节指腹 2。</strong> 每根手指都从 0 开始，不是整只手连号。具体编号和核对方法见<a href="desktop-software-guide.html#tactile-sensor-ids-and-mapping">桌面软件指南 2.2</a>。</p>
 
+      <aside class="docs-note">
+        <p><strong>图 92–94 编号纠偏提示：</strong> 务必以上方正文规则为准（<strong>指尖 0，远节指腹 1，近节指腹 2</strong>）。当前截图 92–94 内部标出的红色 <code>0 / 1 / 2</code> 及软件下拉框数值为旧版反向编号，请勿照图填写。</p>
+      </aside>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.1</span> 图 92. 将触觉传感器接入 PaXini USB 转接器进行模块编号。</figcaption><img src="../../assets/docs/images/install-the-tactile-sensors-03.png" width="552" height="310" alt="将触觉传感器接入 PaXini USB 转接器以设置模块编号。" loading="lazy" decoding="async"></figure>
 
@@ -832,18 +849,21 @@
 <th scope="col">传感器</th>
 <th scope="col">位置</th>
 <th scope="col">螺丝</th>
+<th scope="col">数量</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>S1610</td>
 <td>指腹</td>
-<td>M1.4 × 10</td>
+<td>M1.4 × 10 mm</td>
+<td>每指 4 颗 / 整手 20 颗（每个传感器 2 颗）</td>
 </tr>
 <tr>
 <td>S2015</td>
 <td>指尖</td>
-<td>M1.4 × 6</td>
+<td>M1.4 × 6 mm</td>
+<td>每指 2 颗 / 整手 10 颗</td>
 </tr>
 </tbody>
 </table>
