@@ -263,7 +263,7 @@
 
 
       <ul>
-<li>图上标出的两个通孔要通。堵了就用钻头或镊子通开。</li>
+<li>确保需要穿绳的孔洞是通的，堵了就用钻头或镊子通开。</li>
 <li>热熔嵌件孔里留一点支撑没关系。其他支撑的边用尖嘴钳修掉。</li>
 <li>DIP、PIP 和 MCP 三根腱绳要能顺畅穿过 MCP 外展/内收连杆（图 19）。</li>
 </ul>
@@ -327,7 +327,7 @@
 <tbody>
 <tr>
 <td>PH000</td>
-<td>M1.2–M1.6，主要拧编码器螺丝</td>
+<td>M1.2–M1.6，主要拧编码器（M1.6 × 5 mm）和触觉传感器（M1.4）螺丝</td>
 </tr>
 <tr>
 <td>PH00</td>
@@ -476,18 +476,19 @@
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>Dyneema 腱绳（蓝、黄、红、白、白）</td>
+<td>Dyneema 腱绳（蓝、黄、红、白、白，每根至少 160 cm）</td>
 <td style="text-align: right;">5</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-      <p><strong>开始前先记住四条：</strong></p>
+      <p><strong>开始前先记住五条：</strong></p>
 
 
       <ul>
 <li>磁铁必须使用<strong>沿直径充磁</strong>的 Ø4 × 1 mm 磁铁；普通轴向充磁磁铁无法让磁编码器读出角度。</li>
+<li>最理想的状态是磁铁直接压入且表面平整。如果不太好装，通常是孔内还有残料未清干净或打印误差导致；实在压不牢可用少量 502 胶（先滴或后滴均可），只要确保磁铁尽量水平、不影响后续轴承安装即可。</li>
 <li>按 MCP、DIP、PIP 的顺序穿腱绳，不容易缠。</li>
 <li>Ø2 × 4 mm 和 Ø1 × 8 mm 这两个 MCP 销钉容易松。点一点胶，或者用略紧的配合。</li>
 <li>PCB 槽朝手背，腱绳从上底座三个孔、下底座两个孔穿出去。</li>
@@ -497,7 +498,7 @@
       <h4 id="prepare-the-tendons" tabindex="-1"><span class="docs-number">3.3.1</span> 准备腱绳</h4>
 
       <ol>
-<li>剪五根 Dyneema，每根至少 <code>150 cm</code>。颜色分工：蓝 DIP、黄 PIP、红 MCP 屈伸、白 ×2 外展/内收。</li>
+<li>剪五根 Dyneema，每根至少留 <code>160 cm</code> 以上（适配 1.2 m 弹簧导套并留出维修余量）。颜色分工：蓝 DIP、黄 PIP、红 MCP 屈伸、白 ×2 外展/内收。</li>
 <li>处理两头。末端 1–2 cm 薄涂 502 胶，用钳子轻轻捏成形。</li>
 <li>头太粗就剪一刀。切口要齐，末端要细、要硬、不能散丝。</li>
 </ol>
@@ -623,7 +624,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Dyneema 腱绳（白色，150 cm，CMC 桡侧与尺侧）</td>
+<td>Dyneema 腱绳（白色，至少 160 cm，CMC 桡侧与尺侧）</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
@@ -688,9 +689,13 @@
 
       <figure class="docs-figure"><img src="../../assets/docs/images/install-the-encoders-05.png" width="552" height="310" alt="打印件上给编码器板定位的支撑特征。" loading="lazy" decoding="async"><figcaption>图 64. 打印件上给编码器板定位的支撑特征。</figcaption></figure>
 
-      <p>每个编码器用 M1.4 × 5 螺丝固定，批头用 PH000。每个位置用两个孔：DIP–PIP、手指底座或拇指底座、PIP–MCP。</p>
+      <p>每根手指用 5 颗 <strong>M1.6 × 5 mm</strong> 螺丝（整手共 25 颗）固定编码器，批头用 PH000：DIP–PIP 处用 2 颗，<strong>PIP–MCP 近节指骨只需用上方 1 个热熔嵌件固定</strong>（与图 35 一致），手指底座或拇指底座用 2 颗。</p>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> 图 65. 手指和拇指编码器上的 M1.4 × 5 螺丝位置。</figcaption><img src="../../assets/docs/images/install-the-encoders-04.png" width="552" height="310" alt="手指和拇指编码器上的 M1.4 × 5 螺丝位置。" loading="lazy" decoding="async"></figure>
+      <aside class="docs-note">
+        <p><strong>图 65 纠偏提示：</strong> 当前配图 65 里仍标着旧的 <code>M1.4*5</code>，且在 PIP–MCP 近节上多画了下方一个螺丝圈。请以正文为准：统一使用 <strong>M1.6 × 5 mm</strong> 螺丝，PIP–MCP 近节仅在上方嵌件处拧 <strong>1 颗</strong>（与图 35 一致）。</p>
+      </aside>
+
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> 图 65. 手指和拇指编码器上的 M1.6 × 5 mm 螺丝位置（PIP–MCP 仅装上方 1 颗，见图 35）。</figcaption><img src="../../assets/docs/images/install-the-encoders-04.png" width="552" height="310" alt="手指和拇指编码器上的 M1.6 × 5 mm 螺丝位置。" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> 图 66. 在单个手指模块上，用 <code>7.5 cm</code> FPC 连接指内的编码器。</figcaption><img src="../../assets/docs/images/install-the-encoders-01.png" width="552" height="310" alt="手指编码器之间走 7.5 cm FPC。" loading="lazy" decoding="async"></figure>
 
@@ -775,16 +780,16 @@
 
       <p><span class="docs-number">3.6.4.1</span> <strong>逐指穿绳并固定到绞盘</strong></p>
 
-      <p>以食指的五根腱绳为例：从掌心出口引出的每根绳先穿过对应的弹簧管或塑料管，再经管接头、电机架预留孔到达对应绞盘。按图 81–83 核对关节与电机的对应关系，按图 84–86 核对走绳路径和自由段长度。</p>
+      <p>以食指的五根腱绳为例：1.2 m 不锈钢弹簧导套直接使用，无需裁切。从掌心出口引出的每根绳先穿过对应的弹簧管或塑料管，再经管接头、电机架预留孔到达对应绞盘。按图 81–83 核对关节与电机的对应关系，按图 84–86 核对走绳路径和自由段长度。</p>
 
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-01.png" width="552" height="310" alt="电机轮毂上的管接头和腱绳出口顺序。" loading="lazy" decoding="async"><figcaption>图 84. 电机轮毂上的管接头和腱绳出口顺序。</figcaption></figure>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-02.png" width="552" height="310" alt="腱绳穿过电机轮毂的路径。" loading="lazy" decoding="async"><figcaption>图 85. 腱绳穿过电机轮毂的路径。</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-03.png" width="552" height="310" alt="电机座上建议留出的自由腱绳长度。" loading="lazy" decoding="async"><figcaption>图 86. 电机座上建议留出的自由腱绳长度。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-03.png" width="552" height="310" alt="电机座上建议留出的自由腱绳长度。" loading="lazy" decoding="async"><figcaption>图 86. 电机座上建议留出的自由腱绳长度（5–10 cm）。图中 1 和 2 分别指单根手指的两根白绳（1 为 AA-Ulnar，2 为 AA-Radial；当前配图中 1. 和 2. 误标在同一根 AA-Ulnar 箭头上，实为左侧箭头 1、右侧 AA-Radial 箭头 2）。</figcaption></figure>
 
-      <p>用一颗<strong>飞特舵机原配的 M3 头螺丝</strong>将每个金属绞盘固定到舵机上（整手共 27 颗，随舵机附送，无需另购）。然后将腱绳依次穿过金属绞盘和腱绳保持件，并将绳端与 M2.5 锚螺母打结固定（图 87；打结说明见<a href="#winch-end-knot">3.3.1 准备腱绳</a>）。</p>
+      <p>用一颗<strong>飞特舵机原配的 M3 十字头螺丝</strong>（PH1 十字批头）将每个金属绞盘固定到舵机上（整手共 27 颗，随舵机附送，无需另购）。然后将腱绳依次穿过金属绞盘和腱绳保持件，并将绳端与 M2.5 锚螺母打结固定（图 87；打结说明见<a href="#winch-end-knot">3.3.1 准备腱绳</a>）。</p>
 
       <figure class="docs-figure"><img src="../../assets/docs/images/assemble-the-motor-hub-04.png" width="552" height="310" alt="腱绳依次穿过金属绞盘和腱绳保持件，最后用 M2.5 锚螺母固定绳端。" loading="lazy" decoding="async"><figcaption>图 87. 腱绳穿过绞盘和保持件后，与 M2.5 锚螺母打结固定。</figcaption></figure>
 
@@ -798,7 +803,9 @@
 
       <h4 id="install-the-motors" tabindex="-1"><span class="docs-number">3.6.5</span> 核对电机模块</h4>
 
-      <p>按<a href="#prepare-servo-modules">3.1.6 预装舵机</a>核对输出轴和舵机臂是否对齐，以及每个舵机的四颗固定螺丝是否装好。逐个核对绞盘的原配螺丝、对应腱绳和 M2.5 锚螺母处的绳结。通电检查见<a href="#acceptance-testing">第 4 章</a>。</p>
+      <p>按<a href="#prepare-servo-modules">3.1.6 预装舵机</a>核对输出轴和舵机臂是否对齐，以及每个舵机的四颗固定螺丝是否装好。逐个核对绞盘的原配螺丝、对应腱绳和 M2.5 锚螺母处的绳结。</p>
+
+      <p>由于电机轮毂采用模块化设计、装完后拆装方便，建议<strong>完成机械总装后再统一修改或核对电机编号（<code>0–26</code>）</strong>，直接按每根手指对应的实物腱绳逐个编号。改号方法见<a href="desktop-software-guide.html#motor-ids-and-renumbering">桌面软件指南 2.1</a>，完成后进入<a href="#acceptance-testing">第 4 章验收测试</a>。</p>
 
 
       <h4 id="install-the-tactile-sensors" tabindex="-1"><span class="docs-number">3.6.6</span> 装触觉传感器</h4>
@@ -816,6 +823,9 @@
 
       <p><strong>给模块编号，规则和软件指南一致：指尖 0，远节指腹 1，近节指腹 2。</strong> 每根手指都从 0 开始，不是整只手连号。具体编号和核对方法见<a href="desktop-software-guide.html#tactile-sensor-ids-and-mapping">桌面软件指南 2.2</a>。</p>
 
+      <aside class="docs-note">
+        <p><strong>图 92–94 编号纠偏提示：</strong> 务必以上方正文规则为准（<strong>指尖 0，远节指腹 1，近节指腹 2</strong>）。当前截图 92–94 内部标出的红色 <code>0 / 1 / 2</code> 及软件下拉框数值为旧版反向编号，请勿照图填写。</p>
+      </aside>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.1</span> 图 92. 将触觉传感器接入 PaXini USB 转接器进行模块编号。</figcaption><img src="../../assets/docs/images/install-the-tactile-sensors-03.png" width="552" height="310" alt="将触觉传感器接入 PaXini USB 转接器以设置模块编号。" loading="lazy" decoding="async"></figure>
 
@@ -832,18 +842,21 @@
 <th scope="col">传感器</th>
 <th scope="col">位置</th>
 <th scope="col">螺丝</th>
+<th scope="col">数量</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>S1610</td>
 <td>指腹</td>
-<td>M1.4 × 10</td>
+<td>M1.4 × 10 mm</td>
+<td>每指 4 颗 / 整手 20 颗（每个传感器 2 颗）</td>
 </tr>
 <tr>
 <td>S2015</td>
 <td>指尖</td>
-<td>M1.4 × 6</td>
+<td>M1.4 × 6 mm</td>
+<td>每指 2 颗 / 整手 10 颗</td>
 </tr>
 </tbody>
 </table>
