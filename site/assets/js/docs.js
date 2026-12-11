@@ -55,3 +55,81 @@ if (docsToc) {
   window.addEventListener('resize', scheduleUpdate);
   setLayout();
 }
+
+const figureImages = Array.from(document.querySelectorAll('.docs-article .docs-figure img'));
+
+if (figureImages.length && typeof HTMLDialogElement === 'function') {
+  const isZh = document.documentElement.lang.startsWith('zh');
+  const text = isZh ? {
+    zoomHint: '点击放大查看',
+    zoomAction: '放大查看图片',
+    closeLabel: '关闭大图',
+  } : {
+    zoomHint: 'Click to enlarge',
+    zoomAction: 'Enlarge image',
+    closeLabel: 'Close enlarged image',
+  };
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'docs-lightbox';
+  dialog.setAttribute('aria-modal', 'true');
+
+  const frame = document.createElement('div');
+  frame.className = 'docs-lightbox-frame';
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'docs-lightbox-close';
+  closeBtn.setAttribute('aria-label', text.closeLabel);
+  closeBtn.textContent = '×';
+
+  const fullImg = document.createElement('img');
+  fullImg.className = 'docs-lightbox-img';
+  fullImg.decoding = 'async';
+
+  const captionEl = document.createElement('p');
+  captionEl.className = 'docs-lightbox-caption';
+
+  frame.append(closeBtn, fullImg, captionEl);
+  dialog.append(frame);
+  document.body.append(dialog);
+
+  let lastTrigger = null;
+
+  function openLightbox(img) {
+    lastTrigger = img;
+    fullImg.src = img.currentSrc || img.src;
+    fullImg.alt = img.alt || '';
+    const figcaption = img.closest('figure')?.querySelector('figcaption');
+    const captionText = figcaption ? figcaption.textContent.trim() : (img.alt || '');
+    captionEl.textContent = captionText;
+    captionEl.hidden = !captionText;
+    dialog.showModal();
+    closeBtn.focus();
+  }
+
+  closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+    lastTrigger = null;
+  });
+
+  for (const img of figureImages) {
+    img.classList.add('docs-zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.title = text.zoomHint;
+    const desc = img.alt ? `${text.zoomAction}: ${img.alt}` : text.zoomAction;
+    img.setAttribute('aria-label', desc);
+    img.addEventListener('click', () => openLightbox(img));
+    img.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox(img);
+      }
+    });
+  }
+}

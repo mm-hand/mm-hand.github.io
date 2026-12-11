@@ -7,9 +7,9 @@
   <meta name="description" content="Print the parts, assemble the hand, and check joint movement.">
   <title>Assembly Guide | MM-Hand</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=site-i18n-modular-exploded">
-  <link rel="stylesheet" href="../assets/css/docs.css?v=site-i18n-bom">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=site-i18n-lightbox">
   <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../assets/js/docs.js?v=site-i18n" defer></script>
+  <script src="../assets/js/docs.js?v=site-i18n-lightbox" defer></script>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/assembly-guide.html">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/assembly-guide.html">
   <script type="module" src="../assets/js/videos.js?v=2"></script>
@@ -126,7 +126,11 @@
         <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Assembly Guide</span></h1>
       </header>
 
-      <p>Use this guide to prepare the printed parts, assemble the hand, and verify joint movement.</p>
+      <p>Use this guide to prepare the printed parts, assemble the hand, and verify joint movement. Check parts and quantities against the <a href="bill-of-materials.html">Bill of Materials</a> before starting.</p>
+
+      <aside class="docs-note">
+        <p><strong>Left-hand build shown.</strong> The photographs and CAD views in this guide show a left hand. If you are building a right hand, mirror the left/right phalanx halves, thumb orientation, and palm tendon routing accordingly.</p>
+      </aside>
 
       <h2 id="design-files" tabindex="-1"><span class="docs-anchor-alias" id="1-design-files" aria-hidden="true"></span><span class="docs-number">1</span> Design files</h2>
 
@@ -144,10 +148,9 @@
 
       <figure class="docs-figure"><img src="../assets/docs/images/servo-horn-and-winch-01.png" width="255" alt="Metal tendon winch." height="286" loading="lazy" decoding="async"><figcaption>Figure 3. Metal tendon winch.</figcaption></figure>
 
-      <p><strong>Metal winch</strong></p>
-
-      <p>Tendon tension can deform or break a PLA Basic winch shaft during extended use.
-Use the metal winch in its place.</p>
+      <aside class="docs-note">
+        <p><strong>Use the metal winch.</strong> Tendon tension can deform or break a PLA Basic winch shaft during extended use. Use the metal winch in its place.</p>
+      </aside>
 
       <h2 id="3d-printing" tabindex="-1"><span class="docs-anchor-alias" id="2-3d-printing" aria-hidden="true"></span><span class="docs-number">2</span> 3D printing</h2>
 
@@ -170,17 +173,17 @@ Use the metal winch in its place.</p>
       <h4 id="open-the-file-menu" tabindex="-1"><span class="docs-number">2.1.1</span> Open the File menu</h4>
 
       <div class="docs-figure-grid">
-  <figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-01.png" width="91" alt="Open the File menu in Bambu Studio." height="95" loading="lazy" decoding="async"><figcaption>Figure 4. Open the File menu in Bambu Studio.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-02.png" width="108" alt="File menu in the English interface." height="92" loading="lazy" decoding="async"><figcaption>Figure 7. File menu in the English interface.</figcaption></figure></div>
+  <figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-01.png" width="180" alt="Open the File menu in Bambu Studio (Chinese interface)." height="187" loading="lazy" decoding="async"><figcaption>Figure 4. Open the File menu in Bambu Studio (Chinese interface).</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-02.png" width="180" alt="File menu in the English interface." height="153" loading="lazy" decoding="async"><figcaption>Figure 5. File menu in the English interface.</figcaption></figure></div>
 
       <h4 id="open-the-import-submenu" tabindex="-1"><span class="docs-number">2.1.2</span> Open the Import submenu</h4>
 
       <div class="docs-figure-grid">
-  <figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-03.png" width="205" alt="Open the Import submenu." height="102" loading="lazy" decoding="async"><figcaption>Figure 5. Open the Import submenu.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-04.png" width="205" alt="Import submenu in the English interface." height="86" loading="lazy" decoding="async"><figcaption>Figure 8. Import submenu in the English interface.</figcaption></figure></div>
+  <figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-03.png" width="300" alt="Open the Import submenu (Chinese interface)." height="150" loading="lazy" decoding="async"><figcaption>Figure 6. Open the Import submenu (Chinese interface).</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-04.png" width="300" alt="Import submenu in the English interface." height="126" loading="lazy" decoding="async"><figcaption>Figure 7. Import submenu in the English interface.</figcaption></figure></div>
 
       <h4 id="import-the-preset-archive" tabindex="-1"><span class="docs-number">2.1.3</span> Import the preset archive</h4>
 
       <div class="docs-figure-grid">
-  <figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-05.png" width="206" alt="Select Import Configs to load the downloaded preset archive." height="102" loading="lazy" decoding="async"><figcaption>Figure 6. Select Import Configs to load the downloaded preset archive.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-06.png" width="206" alt="Import Configs in the English interface." height="86" loading="lazy" decoding="async"><figcaption>Figure 9. Import Configs in the English interface.</figcaption></figure></div>
+  <figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-05.png" width="300" alt="Select Import Configs to load the downloaded preset archive (Chinese interface)." height="149" loading="lazy" decoding="async"><figcaption>Figure 8. Select Import Configs to load the downloaded preset archive (Chinese interface).</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/print-settings-and-slicer-presets-06.png" width="300" alt="Import Configs in the English interface." height="125" loading="lazy" decoding="async"><figcaption>Figure 9. Import Configs in the English interface.</figcaption></figure></div>
 
       <h4 id="select-the-mm-hand-process-preset" tabindex="-1"><span class="docs-number">2.1.4</span> Select the MM-Hand process preset</h4>
 
@@ -200,23 +203,23 @@ Use the metal winch in its place.</p>
 
       <h3 id="modular-motor-frame" tabindex="-1"><span class="docs-number">2.3</span> Modular motor frame</h3>
 
-      <div class="docs-figure-grid"><figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-01.png" width="193" alt="Print orientation for the modular motor mount." height="120" loading="lazy" decoding="async"><figcaption>Figure 15. Print orientation for the modular motor mount.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-02.png" width="160" alt="Print orientation for the motor frame base plate." height="103" loading="lazy" decoding="async"><figcaption>Figure 16. Print orientation for the motor frame base plate.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-03.png" width="165" alt="Print orientation for the reinforced motor frame panel." height="105" loading="lazy" decoding="async"><figcaption>Figure 17. Print orientation for the reinforced motor frame panel.</figcaption></figure></div>
+      <div class="docs-figure-grid"><figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-01.png" width="230" alt="Print orientation for the modular motor mount." height="142" loading="lazy" decoding="async"><figcaption>Figure 15. Print orientation for the modular motor mount.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-02.png" width="230" alt="Print orientation for the motor frame base plate." height="148" loading="lazy" decoding="async"><figcaption>Figure 16. Print orientation for the motor frame base plate.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-03.png" width="230" alt="Print orientation for the reinforced motor frame panel." height="147" loading="lazy" decoding="async"><figcaption>Figure 17. Print orientation for the reinforced motor frame panel.</figcaption></figure></div>
 
       <figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-04.png" width="433" alt="Print orientation for the panel tube fitting." height="377" loading="lazy" decoding="async"><figcaption>Figure 18. Print orientation for the panel tube fitting.</figcaption></figure>
-
-      <p><strong>Print checks</strong></p>
-
-      <p>Check that the two marked through-holes are open.</p>
-
-      <p>Support material in the heat-set insert holes may remain where appropriate. Trim the edges of other supports with needle-nose pliers.</p>
-
-      <p>The two views below show how three tendons pass through the MCP abduction/adduction link.</p>
-
-      <figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-05.png" width="552" alt="DIP, PIP, and MCP tendon passages through the abduction/adduction link." height="310" loading="lazy" decoding="async"><figcaption>Figure 19. DIP, PIP, and MCP tendon passages through the abduction/adduction link.</figcaption></figure>
 
       <h3 id="inspect-the-tendon-passages" tabindex="-1"><span class="docs-number">2.4</span> Inspect the tendon passages</h3>
 
       <p>Clear the passages with fine-tipped tweezers or needle-nose pliers. Pass a threading wire or a piece of Dyneema through each hole to check that it is open and the printed part is intact.</p>
+
+      <p><strong>Print checks</strong></p>
+
+      <ul>
+<li>Check that the two marked through-holes are open.</li>
+<li>Support material in the heat-set insert holes may remain where appropriate. Trim the edges of other supports with needle-nose pliers.</li>
+<li>Check how the DIP, PIP, and MCP tendons pass through the MCP abduction/adduction link in the views below.</li>
+</ul>
+
+      <figure class="docs-figure"><img src="../assets/docs/images/modular-motor-frame-05.png" width="552" alt="DIP, PIP, and MCP tendon passages through the abduction/adduction link." height="310" loading="lazy" decoding="async"><figcaption>Figure 19. DIP, PIP, and MCP tendon passages through the abduction/adduction link.</figcaption></figure>
 
       <h3 id="identify-printed-parts" tabindex="-1"><span class="docs-number">2.5</span> Identify printed parts</h3>
 
@@ -228,7 +231,7 @@ Use the metal winch in its place.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-09.png" width="552" alt="Standard finger overview showing DIP, PIP, MCP, and abduction/adduction." height="310" loading="lazy" decoding="async"><figcaption>Figure 28. Standard finger overview showing DIP, PIP, MCP, and abduction/adduction.</figcaption></figure>
 
-      <div class="docs-figure-grid"><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-10.png" width="166" alt="Abduction/adduction link without fin." height="113" loading="lazy" decoding="async"><figcaption>Figure 29. Abduction/adduction link without fin.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-11.png" width="71" alt="Upper thumb base." height="103" loading="lazy" decoding="async"><figcaption>Figure 30. Upper thumb base.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-12.png" width="92" alt="Lower thumb base." height="106" loading="lazy" decoding="async"><figcaption>Figure 31. Lower thumb base.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-13.png" width="158" alt="Thumb mechanical stop." height="113" loading="lazy" decoding="async"><figcaption>Figure 32. Thumb mechanical stop.</figcaption></figure></div>
+      <div class="docs-figure-grid"><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-10.png" width="166" alt="Abduction/adduction link without fin." height="113" loading="lazy" decoding="async"><figcaption>Figure 29. Abduction/adduction link without fin.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-11.png" width="140" alt="Upper thumb base." height="202" loading="lazy" decoding="async"><figcaption>Figure 30. Upper thumb base.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-12.png" width="150" alt="Lower thumb base." height="173" loading="lazy" decoding="async"><figcaption>Figure 31. Lower thumb base.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-13.png" width="158" alt="Thumb mechanical stop." height="113" loading="lazy" decoding="async"><figcaption>Figure 32. Thumb mechanical stop.</figcaption></figure></div>
 
       <figure class="docs-figure"><img src="../assets/docs/images/identify-printed-parts-14.png" width="183" alt="Assembled thumb with the encoder boards shown." height="510" loading="lazy" decoding="async"><figcaption>Figure 33. Assembled thumb with the encoder boards shown.</figcaption></figure>
 
@@ -256,10 +259,10 @@ Use the metal winch in its place.</p>
       <h4 id="phillips-screwdriver-bits" tabindex="-1"><span class="docs-number">3.1.2</span> Phillips screwdriver bits</h4>
 
       <ul>
-<li>PH000 (M1.2-M1.6): Mainly used for fixing screws of encoders</li>
-<li>PH00 (M1.5-M1.7): Screws with a nominal size typically smaller than M2</li>
-<li>PH0 (M1.7-M2.5): Medium M2 size screw</li>
-<li>PH1 (M2.5-M3.0): Screws with a relatively large M3 size</li>
+<li>PH000 (M1.2–M1.6): Mainly used for encoder mounting screws.</li>
+<li>PH00 (M1.5–M1.7): Screws with a nominal size smaller than M2.</li>
+<li>PH0 (M1.7–M2.5): Standard M2 screws.</li>
+<li>PH1 (M2.5–M3.0): Larger M3 screws.</li>
 </ul>
 
       <h4 id="fine-tipped-tweezers" tabindex="-1"><span class="docs-number">3.1.3</span> Fine-tipped tweezers</h4>
@@ -268,7 +271,7 @@ Use the metal winch in its place.</p>
 
       <h4 id="needle-nose-pliers-and-flush-cutters" tabindex="-1"><span class="docs-number">3.1.4</span> Needle-nose pliers and flush cutters</h4>
 
-      <p>For post-processing to clean the surface of 3D printed parts</p>
+      <p>Use for post-processing to clean the surfaces of 3D-printed parts.</p>
 
       <h4 id="additional-tools" tabindex="-1"><span class="docs-number">3.1.5</span> Additional tools</h4>
 
@@ -324,6 +327,8 @@ Use the metal winch in its place.</p>
 
       <h3 id="standard-finger-assembly" tabindex="-1"><span class="docs-number">3.3</span> Standard finger assembly</h3>
 
+      <p>One hand requires <strong>four standard fingers</strong> and <strong>one thumb</strong>. Repeat 3.3.1–3.3.6 four times for the index, middle, ring, and little fingers. For the thumb, repeat 3.3.1–3.3.5 using the abduction/adduction link without a fin, then continue to <a href="#thumb-base-assembly">3.4 Thumb base assembly</a>.</p>
+
       <p><strong>Parts for one standard finger</strong></p>
 
       <div class="docs-table-wrap"><table class="docs-table">
@@ -335,47 +340,47 @@ Use the metal winch in its place.</p>
 </thead>
 <tbody>
 <tr>
-<td>M2 × 3 × 3 heat-set insert</td>
+<td>M2 × 3 × 3 mm heat-set insert</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr>
-<td>M1.6 × 3 × 2.5 heat-set insert</td>
+<td>M1.6 × 3 × 2.5 mm heat-set insert</td>
 <td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>M2 nut</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>M2 × 10 mm screw</td>
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>M2 × 10 screw</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr>
-<td>M2 × 12 screw</td>
+<td>M2 × 12 mm screw</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td>1 × 8 dowel pin</td>
+<td>Ø1 × 8 mm dowel pin</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Ø1 × 10 mm dowel pin</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td>1 × 10 dowel pin</td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td>1 × 14 dowel pin</td>
+<td>Ø1 × 14 mm dowel pin</td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td>2 × 4 dowel pin</td>
+<td>Ø2 × 4 mm dowel pin</td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td>Finger bearing</td>
+<td>Finger bearing (B676ZZ)</td>
 <td style="text-align: right;">8</td>
 </tr>
 <tr>
-<td>Small magnet</td>
+<td>Magnet (Ø4 × 1 mm, diametrically magnetized)</td>
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
@@ -387,8 +392,9 @@ Use the metal winch in its place.</p>
 </div>
 
       <ul>
+<li>Use <strong>diametrically magnetized</strong> Ø4 × 1 mm magnets. Standard axially magnetized magnets will not produce valid magnetic encoder readings.</li>
 <li>Route the MCP, DIP, and PIP tendons in that order to reduce tangling.</li>
-<li>The 2 × 4 and 1 × 8 MCP pins can work loose. Use a small amount of adhesive or an interference fit as appropriate.</li>
+<li>The Ø2 × 4 mm and Ø1 × 8 mm MCP pins can work loose. Use a small amount of adhesive or an interference fit as appropriate.</li>
 <li>With the PCB slot on the back of the hand, route the tendons through the three holes in the upper finger base and the two holes in the lower finger base.</li>
 </ul>
 
@@ -458,13 +464,13 @@ Use the metal winch in its place.</p>
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
 
-      <p>Use the finned link for a standard finger and the link without a fin for the thumb (Figure 49).</p>
+      <p>Use the finned link for a standard finger and the link without a fin for the thumb (Figure 47).</p>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.1</span> Figure 47. Magnet positions and attachment points for the two MCP abduction/adduction tendons.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-01.png" width="552" alt="Magnet positions and attachment points for the two MCP abduction/adduction tendons." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-03.png" width="552" alt="Compare the thumb link without a fin with the standard finger link." height="310" loading="lazy" decoding="async"><figcaption>Figure 47. Compare the thumb link without a fin with the standard finger link.</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.2</span> Figure 48. MCP pin locations and section view of the tendon path.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-02.png" width="552" alt="MCP pin locations and section view of the tendon path." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.1</span> Figure 48. Magnet positions and attachment points for the two MCP abduction/adduction tendons.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-01.png" width="552" alt="Magnet positions and attachment points for the two MCP abduction/adduction tendons." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-03.png" width="552" alt="Compare the thumb link without a fin with the standard finger link." height="310" loading="lazy" decoding="async"><figcaption>Figure 49. Compare the thumb link without a fin with the standard finger link.</figcaption></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.2</span> Figure 49. MCP pin locations and section view of the tendon path.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-02.png" width="552" alt="MCP pin locations and section view of the tendon path." height="310" loading="lazy" decoding="async"></figure>
 
       <p>Route the three tendons through their corresponding MCP joint channels as shown below. The recommended order is MCP, DIP, then PIP.</p>
 
@@ -496,7 +502,41 @@ Use the metal winch in its place.</p>
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
 
-      <p>After 3.3.5, fit the dedicated thumb base. In addition to the five finger tendons, add a radial CMC tendon and an ulnar CMC tendon at the base of the thumb.</p>
+      <p>After 3.3.5, fit the dedicated thumb base instead of the standard finger base. In addition to the five finger tendons, add a radial CMC tendon and an ulnar CMC tendon at the base of the thumb.</p>
+
+      <p><strong>Additional parts for the thumb base (beyond 3.3.1–3.3.5)</strong></p>
+
+      <div class="docs-table-wrap"><table class="docs-table">
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th style="text-align: right;" scope="col">Quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dyneema tendon (white, 150 cm, for CMC radial and ulnar)</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>M2 nut (CMC tendon anchors)</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>M2 × 10 mm screw (closes the thumb base; replaces the two M2 × 12 mm screws)</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Flanged bearing (F6703)</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Magnet (Ø4 × 1 mm, diametrically magnetized, for thumb CMC)</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
 
       <figure class="docs-figure"><img src="../assets/docs/images/thumb-base-assembly-01.png" width="552" alt="Thumb assembly overview and thumb-base parts." height="310" loading="lazy" decoding="async"><figcaption>Figure 57. Thumb assembly overview and thumb-base parts.</figcaption></figure>
 
@@ -528,21 +568,21 @@ Use the metal winch in its place.</p>
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> Figure 63. Route the 7.5 cm FPCs between the finger encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-01.png" width="552" alt="Route the 7.5 cm FPCs between the finger encoders." height="310" loading="lazy" decoding="async"></figure>
+      <p>First identify the three encoder board types and their mounting positions (Figure 63) and the printed locating features on each finger (Figure 64).</p>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> Figure 64. Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder.</figcaption><img src="../assets/docs/images/install-the-encoders-02.png" width="552" alt="Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-06.png" width="552" alt="Encoder types and mounting positions on the thumb and standard finger." height="310" loading="lazy" decoding="async"><figcaption>Figure 63. Encoder types and mounting positions on the thumb and standard finger.</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> Figure 66. M1.4 × 5 screw locations on the finger and thumb encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-04.png" width="552" alt="M1.4 × 5 screw locations on the finger and thumb encoders." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-05.png" width="552" alt="Printed support features that locate the encoder boards." height="310" loading="lazy" decoding="async"><figcaption>Figure 64. Printed support features that locate the encoder boards.</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-05.png" width="552" alt="Printed support features that locate the encoder boards." height="310" loading="lazy" decoding="async"><figcaption>Figure 67. Printed support features that locate the encoder boards.</figcaption></figure>
+      <p>Secure each encoder with M1.4 × 5 screws using a PH000 screwdriver bit. Use two mounting holes at each position: DIP–PIP, finger base or thumb base, and PIP–MCP.</p>
 
-      <p>Secure each encoder with M1.4 × 5 screws using a PH000 screwdriver bit.</p>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.1</span> Figure 65. M1.4 × 5 screw locations on the finger and thumb encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-04.png" width="552" alt="M1.4 × 5 screw locations on the finger and thumb encoders." height="310" loading="lazy" decoding="async"></figure>
 
-      <p>Use two mounting holes at each position: DIP–PIP, finger base or thumb base, and PIP–MCP.</p>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> Figure 66. Route the 7.5 cm FPCs between the finger encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-01.png" width="552" alt="Route the 7.5 cm FPCs between the finger encoders." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-06.png" width="552" alt="Encoder types and mounting positions on the thumb and standard finger." height="310" loading="lazy" decoding="async"><figcaption>Figure 68. Encoder types and mounting positions on the thumb and standard finger.</figcaption></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> Figure 67. Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder once the CMC support is fitted.</figcaption><img src="../assets/docs/images/install-the-encoders-02.png" width="552" alt="Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-07.png" width="552" alt="Completed encoder installation on a thumb and a standard finger." height="310" loading="lazy" decoding="async"><figcaption>Figure 69. Completed encoder installation on a thumb and a standard finger.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-07.png" width="552" alt="Completed encoder installation on a thumb and a standard finger." height="310" loading="lazy" decoding="async"><figcaption>Figure 68. Completed encoder installation on a thumb and a standard finger.</figcaption></figure>
 
       <h4 id="assemble-the-hand" tabindex="-1"><span class="docs-number">3.6.2</span> Assemble the hand</h4>
 
@@ -552,23 +592,23 @@ Use the metal winch in its place.</p>
 
       <p>Each finger and its servos form a module that can be serviced or replaced as a set. For initial assembly, build all five fingers and set out their matching servos. Mount the five fingers on the palm together, leaving the tendon ends free. Route the tendons before attaching them to the winches.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-01.png" width="552" alt="Thumb outlet hole mapping for the seven tendons." height="310" loading="lazy" decoding="async"><figcaption>Figure 70. Thumb outlet hole mapping for the seven tendons.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-01.png" width="552" alt="Thumb outlet hole mapping for the seven tendons." height="310" loading="lazy" decoding="async"><figcaption>Figure 69. Thumb outlet hole mapping for the seven tendons.</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.1</span> Figure 71. Install the thumb base in the palm and route the five finger tendons through the outlet.</figcaption><img src="../assets/docs/images/assemble-the-hand-02.png" width="552" alt="Install the thumb base in the palm and route the five finger tendons through the outlet." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.1</span> Figure 70. Install the thumb base in the palm and route the five finger tendons through the outlet.</figcaption><img src="../assets/docs/images/assemble-the-hand-02.png" width="552" alt="Install the thumb base in the palm and route the five finger tendons through the outlet." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.2</span> Figure 72. Route the two CMC tendons and fasten the thumb outlet support.</figcaption><img src="../assets/docs/images/assemble-the-hand-03.png" width="552" alt="Route the two CMC tendons and fasten the thumb outlet support." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.2</span> Figure 71. Route the two CMC tendons and fasten the thumb outlet support.</figcaption><img src="../assets/docs/images/assemble-the-hand-03.png" width="552" alt="Route the two CMC tendons and fasten the thumb outlet support." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.3</span> Figure 73. Install the upper flange bearing and thumb mechanical stop.</figcaption><img src="../assets/docs/images/assemble-the-hand-04.png" width="552" alt="Install the upper flange bearing and thumb mechanical stop." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.3</span> Figure 72. Install the upper flange bearing and thumb mechanical stop.</figcaption><img src="../assets/docs/images/assemble-the-hand-04.png" width="552" alt="Install the upper flange bearing and thumb mechanical stop." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-05.png" width="552" alt="Align and fasten the thumb mechanical stop at the indicated positions." height="310" loading="lazy" decoding="async"><figcaption>Figure 74. Align and fasten the thumb mechanical stop at the indicated positions.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-05.png" width="552" alt="Align and fasten the thumb mechanical stop at the indicated positions." height="310" loading="lazy" decoding="async"><figcaption>Figure 73. Align and fasten the thumb mechanical stop at the indicated positions.</figcaption></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.4</span> Figure 75. Fit the third encoder support and route the 10 cm FPC.</figcaption><img src="../assets/docs/images/assemble-the-hand-06.png" width="552" alt="Fit the third encoder support and route the 10 cm FPC." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.4</span> Figure 74. Fit the third encoder support and route the 10 cm FPC.</figcaption><img src="../assets/docs/images/assemble-the-hand-06.png" width="552" alt="Fit the third encoder support and route the 10 cm FPC." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.5</span> Figure 76. Positions of the four standard fingers in the palm.</figcaption><img src="../assets/docs/images/assemble-the-hand-07.png" width="552" alt="Positions of the four standard fingers in the palm." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.5</span> Figure 75. Positions of the four standard fingers in the palm.</figcaption><img src="../assets/docs/images/assemble-the-hand-07.png" width="552" alt="Positions of the four standard fingers in the palm." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-08.png" width="552" alt="The eight M2 × 22 mm screw locations for the four standard fingers, viewed from the palm side." height="310" loading="lazy" decoding="async"><figcaption>Figure 77. Fasten the four standard fingers from the palm side with eight M2 × 22 mm screws, two per finger.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-08.png" width="552" alt="The eight M2 × 22 mm screw locations for the four standard fingers, viewed from the palm side." height="310" loading="lazy" decoding="async"><figcaption>Figure 76. Fasten the four standard fingers from the palm side with eight M2 × 22 mm screws, two per finger.</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-03.png" width="552" alt="Encoder FPC connections to the PCB on the back of the hand." height="310" loading="lazy" decoding="async"><figcaption>Figure 65. After mounting all five fingers, connect the encoder FPCs to the PCB on the back of the hand.</figcaption></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.6</span> Figure 77. After mounting all five fingers, connect the encoder FPCs to the PCB on the back of the hand.</figcaption><img src="../assets/docs/images/install-the-encoders-03.png" width="552" alt="Encoder FPC connections to the PCB on the back of the hand." height="310" loading="lazy" decoding="async"></figure>
 
       <h4 id="route-the-tendons-through-the-palm" tabindex="-1"><span class="docs-number">3.6.3</span> Route the tendons through the palm</h4>
 
@@ -580,11 +620,13 @@ Use the metal winch in its place.</p>
 
       <p><span class="docs-number">3.6.3.1</span> <strong>Route the tendons by finger</strong></p>
 
-      <p>Route the tendons from the thumb toward the little finger. Use Figures 70–72 for the thumb's five finger tendons and two CMC tendons. Each standard finger has five tendons. From the bottom outlet hole up, Figure 78 shows MCP flexion/extension (red), DIP (blue), AA ulnar (white), PIP (yellow), and AA radial (white). Label the two white tendons “ulnar” and “radial.” Keep the tendon groups parallel and avoid crossing them.</p>
+      <p>Route the tendons from the thumb toward the little finger. Use Figures 69–71 for the thumb's five finger tendons and two CMC tendons. Each standard finger has five tendons. From the bottom outlet hole up, Figure 78 shows MCP flexion/extension (red), DIP (blue), AA ulnar (white), PIP (yellow), and AA radial (white). Label the two white tendons “ulnar” and “radial.” Keep the tendon groups parallel and avoid crossing them.</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.3.2</span> Figure 79. Seat the four standard finger outlets in the marked slots.</figcaption><img src="../assets/docs/images/route-the-tendons-through-the-palm-02.png" width="552" alt="Seat the four standard finger outlets in the marked slots." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/route-the-tendons-through-the-palm-03.png" width="552" alt="Tendon routing at the index finger outlet." height="310" loading="lazy" decoding="async"><figcaption>Figure 80. Tendon routing at the index finger outlet.</figcaption></figure>
+
+      <p>The motor numbers 0–26 in Figures 81–83 (and Figures 88–89) match the default servo ID mapping (<code>M00</code>–<code>M26</code>) used by the desktop software. See <a href="desktop-software-guide.html#motor-ids-and-renumbering">Motor IDs and renumbering</a> in the Desktop Software Guide.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/route-the-tendons-through-the-palm-04.png" width="552" alt="Joint-to-motor assignments viewed from the palm side." height="310" loading="lazy" decoding="async"><figcaption>Figure 81. Joint-to-motor assignments viewed from the palm side.</figcaption></figure>
 
@@ -644,11 +686,11 @@ M1.4 × 8 screws may fit, but print or assembly tolerances can cause binding in 
 
       <div class="docs-figure-grid"><figure class="docs-figure"><img src="../assets/docs/images/install-the-tactile-sensors-01.png" width="260" alt="S1610 tactile sensor for the finger pad." height="260" loading="lazy" decoding="async"><figcaption>Figure 90. S1610 tactile sensor for the finger pad.</figcaption></figure><figure class="docs-figure"><img src="../assets/docs/images/install-the-tactile-sensors-02.png" width="260" alt="S2015 tactile sensor for the fingertip." height="260" loading="lazy" decoding="async"><figcaption>Figure 91. S2015 tactile sensor for the fingertip.</figcaption></figure></div>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.1</span> Figure 92. Tactile sensor wiring and module numbering.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-03.png" width="552" alt="Tactile sensor wiring and module numbering." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.1</span> Figure 92. Connect sensors to the PaXini USB adapters for module numbering.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-03.png" width="552" alt="PaXini USB adapters connected to tactile sensors for module numbering." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.2</span> Figure 93. S2015 fingertip sensor wiring configuration.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-04.png" width="552" alt="S2015 fingertip sensor wiring configuration." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.2</span> Figure 93. Setting the S2015 fingertip sensor module number in the PaXini software.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-04.png" width="552" alt="Module number setting dialog for the S2015 fingertip sensor in the PaXini software." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.3</span> Figure 94. S1610 finger-pad sensor wiring configuration.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-05.png" width="552" alt="S1610 finger-pad sensor wiring configuration." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.3</span> Figure 94. Setting the S1610 finger-pad sensor module numbers in the PaXini software.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-05.png" width="552" alt="Module number setting dialog for the S1610 finger-pad sensors in the PaXini software." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.6.4</span> Figure 95. Finger-pad sensor insertion direction.</figcaption><img src="../assets/docs/images/install-the-tactile-sensors-06.png" width="552" alt="Finger-pad sensor insertion direction." height="310" loading="lazy" decoding="async"></figure>
 
