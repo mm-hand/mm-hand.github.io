@@ -59,7 +59,7 @@
         <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Bill of Materials</span></h1>
       </header>
 
-      <p><strong>Estimated base cost per hand: CNY 9,260.61 / USD 1,388.26.</strong></p>
+      <p><strong>Estimated base cost per hand: CNY 9,259.30 / USD 1,388.06.</strong></p>
 
       <p>Budget based on recorded listings and quotes; 1 CNY = 0.14991 USD (2026-12-04). Pack and batch prices are prorated. Line totals use unrounded unit prices, then round to cents; subtotals and the grand total sum the displayed line totals in each currency. See the <a href="assembly-guide.html">Assembly Guide</a>.</p>
 
@@ -69,7 +69,7 @@
 
       <h2 id="cost-breakdown" tabindex="-1"><span class="docs-number">1</span> Cost breakdown</h2>
 
-      <p><img src="../assets/docs/bom/images/cost-breakdown.png?v=77252f7a" width="720" alt="MM-Hand base cost for one hand" height="450" loading="lazy" decoding="async"></p>
+      <p><img src="../assets/docs/bom/images/cost-breakdown.png?v=c19b14f0" width="720" alt="MM-Hand base cost for one hand" height="450" loading="lazy" decoding="async"></p>
 
       <p>The chart and table show the same categories, ordered by share of the one-hand base cost.</p>
 
@@ -97,8 +97,8 @@
 </tr>
 <tr>
 <td>Electronics and Cables</td>
-<td style="text-align: right;">¥2,197.80</td>
-<td style="text-align: right;">$329.46</td>
+<td style="text-align: right;">¥2,196.49</td>
+<td style="text-align: right;">$329.26</td>
 <td style="text-align: right;">23.7%</td>
 </tr>
 <tr>
@@ -127,8 +127,8 @@
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>¥9,260.61</strong></td>
-<td style="text-align: right;"><strong>$1,388.26</strong></td>
+<td style="text-align: right;"><strong>¥9,259.30</strong></td>
+<td style="text-align: right;"><strong>$1,388.06</strong></td>
 <td style="text-align: right;"><strong>100%</strong></td>
 </tr>
 </tbody>
@@ -294,6 +294,42 @@
 <td>M1.4 × 10 mm (4 per finger)</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: right;">20</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Pending</td>
+<td>Pending</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<th scope="row">Return spring screw (head Ø6 mm)</th>
+<td>M2 × 5 mm, head6 (2 per finger; Figure 62 positions 2 &amp; 3)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Pending</td>
+<td>Pending</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<th scope="row">Return spring screw (head Ø5 mm)</th>
+<td>M2 × 5 mm, head5 (1 per finger; Figure 62 position 1)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>Pending</td>
+<td>Pending</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<th scope="row">Tactile sensor locating screw (spare)</th>
+<td>M1.4 × 12 mm (spare for locating tight finger-pad holes)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">As needed</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 <td>Pending</td>
@@ -598,7 +634,15 @@
 </table>
 </div>
 
+      <aside class="docs-note">
+        <p><strong>What “hooked length” means:</strong> For custom extension springs (<code>wire × OD × hooked length</code>), hooked length is the <strong>overall unloaded (free) length including both end hooks</strong> — not the length of a single hook and not the coil body alone. When ordering custom springs, confirm with the manufacturer whether the quote measures inside-to-inside or outside-to-outside of the hooks.</p>
+      </aside>
+
+      <figure class="docs-figure"><img src="../assets/docs/bom/images/hooked-length-diagram.png?v=52048cdd" width="720" height="285" alt="Diagram explaining extension spring wire diameter, outer diameter, coil body length, and hooked length." loading="lazy" decoding="async"><figcaption>Hooked length (total unloaded length including both end hooks) compared with coil-body-only length.</figcaption></figure>
+
       <h2 id="electronics-and-cables" tabindex="-1"><span class="docs-number">6</span> Electronics and Cables</h2>
+
+      <p>The base cost excludes unpriced parts (such as the 80 mm stock FPC below) and optional alternatives.</p>
 
       <div class="docs-table-wrap" role="region" aria-label="Electronics and Cables table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
 <thead>
@@ -690,39 +734,39 @@
 </tr>
 <tr>
 <th scope="row">FPC cable</th>
-<td>0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974)</td>
+<td>0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974; thumb MCP encoder3 → CMC encoder3 and CMC encoder3 → palm main board)</td>
 <td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
 <td style="text-align: right;">¥0.338 / pc</td>
 <td style="text-align: right;">$0.05067 / pc</td>
 <td><a href="https://item.szlcsc.com/5778440.html">LCSC</a></td>
 <td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C5151974.html">LCSC Global (100 mm)</a></td>
-<td style="text-align: right;">¥0.34</td>
-<td style="text-align: right;">$0.05</td>
+<td style="text-align: right;">¥0.68</td>
+<td style="text-align: right;">$0.10</td>
 </tr>
 <tr>
 <th scope="row">FPC cable</th>
-<td>0.5 mm pitch, 6-pin, reverse, 50 mm (JS05B-06P-050-3-4, C5151973)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-50mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 50 mm (JS05B-06P-050-3-4, C5151973)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥0.33 / pc</td>
-<td style="text-align: right;">$0.04947 / pc</td>
-<td><a href="https://item.szlcsc.com/5778439.html">LCSC</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C5151973.html">LCSC Global (50 mm)</a></td>
-<td style="text-align: right;">¥1.65</td>
-<td style="text-align: right;">$0.25</td>
+<td>0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4; four standard fingers' encoder3 → palm main board)</td>
+<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4)" height="64" loading="lazy" decoding="async"></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td><a href="https://item.szlcsc.com/6218818.html">LCSC</a></td>
+<td class="bom-purchase-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search (JS05B-06P-80-3-4)</a> · Verify 80 mm reverse spec and stock</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">FPC cable</th>
-<td>0.5 mm pitch, 6-pin, reverse, 100 mm — optional stock-cable alternative (not included in the base total)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 100 mm — optional stock-cable alternative (not included in the base total)" height="64" loading="lazy" decoding="async"></td>
+<th scope="row">FPC cable (optional all-stock alternative)</th>
+<td>0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4) — optional stock-cable alternative replacing the custom flex PCBs above (2 per finger; 14 × 80 mm + 2 × 100 mm total for an all-stock build; not included in the base total)</td>
+<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 80 mm optional stock-cable alternative" height="64" loading="lazy" decoding="async"></td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">¥0.338 / pc</td>
-<td style="text-align: right;">$0.05067 / pc</td>
-<td><a href="https://item.szlcsc.com/5778440.html">LCSC</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C5151974.html">LCSC Global (100 mm)</a></td>
-<td style="text-align: right;">¥3.38</td>
-<td style="text-align: right;">$0.51</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td><a href="https://item.szlcsc.com/6218818.html">LCSC</a></td>
+<td class="bom-purchase-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search (JS05B-06P-80-3-4)</a> · Verify 80 mm reverse spec and stock</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <th scope="row">XT30 (2+2) cable</th>
@@ -878,7 +922,7 @@
 <li>Dyneema tendon: budgeted at ¥0.95/m across four colours; exact pricing depends on the colour mix.</li>
 <li>Hook springs and guide tubes are priced from custom quotes.</li>
 <li>JLCPCB estimates (2026-12-08, unpaid) are prorated per hand. Rigid boards include fabrication and the quoted SMT; the palm-board estimate also adds public-stock DF53 connectors at ¥2.03 each. Through-hole connectors are excluded. The two custom FPCs are bare-board quotes.</li>
-<li>The optional 10 stock 100 mm cables are shown for reference and excluded from the base cost; the separate one-piece 100 mm cable is included. Verify fit and pinout before substituting.</li>
+<li>Encoder FPC options: only 80 mm and 100 mm reverse stock FPCs are used (50 mm is not needed). The base build pairs the two custom flex PCB sets with 4 × 80 mm (standard fingers' encoder3 → palm board) and 2 × 100 mm (thumb MCP → CMC and CMC → palm board); the 80 mm unit price is pending and not yet counted in the base total. For an all-stock build without custom flex PCBs, add 10 more 80 mm cables (14 × 80 mm + 2 × 100 mm total).</li>
 </ul>
 
       <footer class="docs-article-footer"><a href="../doc.html">← All docs</a></footer>
