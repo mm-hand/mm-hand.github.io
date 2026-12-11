@@ -75,6 +75,7 @@
                     <li><a href="#fine-tipped-tweezers"><span class="docs-number">3.1.3</span> <span>Fine-tipped tweezers</span></a></li>
                     <li><a href="#needle-nose-pliers-and-flush-cutters"><span class="docs-number">3.1.4</span> <span>Needle-nose pliers and flush cutters</span></a></li>
                     <li><a href="#additional-tools"><span class="docs-number">3.1.5</span> <span>Additional tools</span></a></li>
+                    <li><a href="#prepare-servo-modules"><span class="docs-number">3.1.6</span> <span>Preassemble the servos</span></a></li>
                   </ol>
                 </li>
                 <li><a href="#install-heat-set-inserts"><span class="docs-number">3.2</span> <span>Install heat-set inserts</span></a>
@@ -104,7 +105,7 @@
                     <li><a href="#assemble-the-hand"><span class="docs-number">3.6.2</span> <span>Assemble the hand</span></a></li>
                     <li><a href="#route-the-tendons-through-the-palm"><span class="docs-number">3.6.3</span> <span>Route the tendons through the palm</span></a></li>
                     <li><a href="#assemble-the-motor-hub"><span class="docs-number">3.6.4</span> <span>Assemble the motor hub</span></a></li>
-                    <li><a href="#install-the-motors"><span class="docs-number">3.6.5</span> <span>Install the motors</span></a></li>
+                    <li><a href="#install-the-motors"><span class="docs-number">3.6.5</span> <span>Check the motor modules</span></a></li>
                     <li><a href="#install-the-tactile-sensors"><span class="docs-number">3.6.6</span> <span>Install the tactile sensors</span></a></li>
                   </ol>
                 </li>
@@ -112,7 +113,7 @@
             </li>
             <li><a href="#acceptance-testing"><span class="docs-number">4</span> <span>Acceptance testing</span></a>
               <ol role="list">
-                <li><a href="#check-joint-movement-and-spring-return"><span class="docs-number">4.1</span> <span>Check joint movement and spring return</span></a></li>
+                <li><a href="#check-joint-movement-and-spring-return"><span class="docs-number">4.1</span> <span>Powered calibration and encoder checks</span></a></li>
               </ol>
             </li>
           </ol>
@@ -273,6 +274,14 @@ Use the metal winch in its place.</p>
 
       <p>Use combination pliers to hold tendon ends, magnets, or pins. A hammer can help seat pins. Use a bench vise or C-clamp to hold parts, and wear gloves as appropriate during cleanup.</p>
 
+      <h4 id="prepare-servo-modules" tabindex="-1"><span class="docs-number">3.1.6</span> Preassemble the servos</h4>
+
+      <ol class="docs-steps" data-depth="3" style="--step-prefix: '3.1.6.'">
+<li>Remove support material from the printed motor mounts. Clean the mounting holes and mating surfaces.</li>
+<li>Place each servo in its mount. Align the output shaft with the servo horn and line up the four mounting holes. If the horn does not seat, clear any debris from the mating surfaces.</li>
+<li>Secure each servo with four M2 × 16 mm screws.</li>
+</ol>
+
       <h3 id="install-heat-set-inserts" tabindex="-1"><span class="docs-number">3.2</span> Install heat-set inserts</h3>
 
       <p>Use a soldering iron to heat the insert and soften the surrounding plastic. Apply only light, straight pressure as the insert sinks into the hole.</p>
@@ -392,6 +401,11 @@ Use the metal winch in its place.</p>
 <li>If an end is too thick, trim it with scissors. Use a clean cut and leave the end thin, stiff, and free of loose strands.</li>
 </ol>
 
+      <aside class="docs-note" id="winch-end-knot" tabindex="-1">
+        <p><strong>Winch-end knot.</strong> Leave the tendon ends free for routing. After each tendon passes through the winch and its retainer, tie the end to an M2.5 anchor nut. A video and photos of the recommended knot will be added here.</p>
+        <!-- Add the recommended knot video and photos here. -->
+      </aside>
+
       <h4 id="fit-the-finger-inserts" tabindex="-1"><span class="docs-number">3.3.2</span> Fit the finger inserts</h4>
 
       <div class="docs-video-slot" data-video="heat-set-inserts" data-video-title="Fit the finger inserts — MM-Hand assembly video">
@@ -430,19 +444,21 @@ Use the metal winch in its place.</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.3</span> Figure 42. DIP tendon path through the distal and proximal sections.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-03.png" width="552" alt="DIP tendon path through the distal and proximal sections." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.4</span> Figure 43. PIP tendon path into the proximal phalanx.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-04.png" width="552" alt="PIP tendon path into the proximal phalanx." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.4</span> Figure 43. Follow arrows 1–4 to route the PIP tendon. Arrow 5 shows how the PIP–MCP section will close in 3.3.5.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-04.png" width="552" alt="PIP tendon path and closing direction of the PIP–MCP section." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.5</span> Figure 44. Check the DIP and PIP bearings and magnet positions before closing the finger.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-05.png" width="552" alt="Check the DIP and PIP bearings and magnet positions before closing the finger." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.5</span> Figure 44. Check the bearing and magnet positions before closing the DIP–PIP section.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-05.png" width="552" alt="DIP and PIP bearing and magnet positions." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.6</span> Figure 45. Close the finger assembly at the marked M2 × 10 screw locations.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-06.png" width="552" alt="Close the finger assembly at the marked M2 × 10 screw locations." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.4.6</span> Figure 45. Secure the DIP–PIP section with two M2 × 10 screws. Leave the PIP–MCP section open for the MCP joint.</figcaption><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-06.png" width="552" alt="Two M2 × 10 screw locations in the DIP–PIP section." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-07.png" width="552" alt="Photographs of the assembled finger and installed tendons." height="310" loading="lazy" decoding="async"><figcaption>Figure 46. Photographs of the assembled finger and installed tendons.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-pip-and-mcp-joints-07.png" width="552" alt="Finger after the DIP–PIP section has been secured, with the PIP–MCP section open." height="310" loading="lazy" decoding="async"><figcaption>Figure 46. At the end of 3.3.4, the DIP–PIP section is secured and the MCP end is open.</figcaption></figure>
 
       <h4 id="route-tendons-through-the-mcp-joint" tabindex="-1"><span class="docs-number">3.3.5</span> Route tendons through the MCP joint</h4>
 
       <div class="docs-video-slot" data-video="mcp-joint-tendon-routing" data-video-title="Route tendons through the MCP joint — MM-Hand assembly video">
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
+
+      <p>Use the finned link for a standard finger and the link without a fin for the thumb (Figure 49).</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.1</span> Figure 47. Magnet positions and attachment points for the two MCP abduction/adduction tendons.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-01.png" width="552" alt="Magnet positions and attachment points for the two MCP abduction/adduction tendons." height="310" loading="lazy" decoding="async"></figure>
 
@@ -460,7 +476,9 @@ Use the metal winch in its place.</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.6</span> Figure 53. Four bearing positions in the MCP joint.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-07.png" width="552" alt="Four bearing positions in the MCP joint." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.7</span> Figure 54. Check the PIP tendon path and close the PIP–MCP section.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-08.png" width="552" alt="Check the PIP tendon path and close the PIP–MCP section." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.3.5.7</span> Figure 54. With the MCP joint in place, check the PIP tendon path and close the PIP–MCP section with two M2 × 10 screws.</figcaption><img src="../assets/docs/images/route-tendons-through-the-mcp-joint-08.png" width="552" alt="Two M2 × 10 screw locations in the PIP–MCP section after tendon routing." height="310" loading="lazy" decoding="async"></figure>
+
+      <p>For a standard finger, continue to <a href="#assemble-the-finger-base">3.3.6 Assemble the finger base</a>. For the thumb, go to <a href="#thumb-base-assembly">3.4 Thumb base assembly</a>.</p>
 
       <h4 id="assemble-the-finger-base" tabindex="-1"><span class="docs-number">3.3.6</span> Assemble the finger base</h4>
 
@@ -477,6 +495,8 @@ Use the metal winch in its place.</p>
       <div class="docs-video-slot" data-video="thumb-base-assembly" data-video-title="Thumb base assembly — MM-Hand assembly video">
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
+
+      <p>After 3.3.5, fit the dedicated thumb base. In addition to the five finger tendons, add a radial CMC tendon and an ulnar CMC tendon at the base of the thumb.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/thumb-base-assembly-01.png" width="552" alt="Thumb assembly overview and thumb-base parts." height="310" loading="lazy" decoding="async"><figcaption>Figure 57. Thumb assembly overview and thumb-base parts.</figcaption></figure>
 
@@ -498,7 +518,7 @@ Use the metal winch in its place.</p>
 
       <p><span class="docs-number">3.5.2</span> <strong>Check the spring return</strong></p>
 
-      <p>After assembling the finger, pull each tendon by hand. Verify that each joint moves and returns under spring tension.</p>
+      <p>After fitting the return springs, you can pull each tendon by hand to check that its joint moves through its full range and returns under spring tension.</p>
 
       <h3 id="final-assembly" tabindex="-1"><span class="docs-number">3.6</span> Final assembly</h3>
 
@@ -512,9 +532,7 @@ Use the metal winch in its place.</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.2</span> Figure 64. Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder.</figcaption><img src="../assets/docs/images/install-the-encoders-02.png" width="552" alt="Route the 10 cm FPC from the thumb MCP encoder to the CMC encoder." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> Figure 65. Encoder FPC connections to the PCB on the back of the hand.</figcaption><img src="../assets/docs/images/install-the-encoders-03.png" width="552" alt="Encoder FPC connections to the PCB on the back of the hand." height="310" loading="lazy" decoding="async"></figure>
-
-      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.4</span> Figure 66. M1.4 × 5 screw locations on the finger and thumb encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-04.png" width="552" alt="M1.4 × 5 screw locations on the finger and thumb encoders." height="310" loading="lazy" decoding="async"></figure>
+      <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.1.3</span> Figure 66. M1.4 × 5 screw locations on the finger and thumb encoders.</figcaption><img src="../assets/docs/images/install-the-encoders-04.png" width="552" alt="M1.4 × 5 screw locations on the finger and thumb encoders." height="310" loading="lazy" decoding="async"></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-05.png" width="552" alt="Printed support features that locate the encoder boards." height="310" loading="lazy" decoding="async"><figcaption>Figure 67. Printed support features that locate the encoder boards.</figcaption></figure>
 
@@ -532,6 +550,8 @@ Use the metal winch in its place.</p>
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
 
+      <p>Each finger and its servos form a module that can be serviced or replaced as a set. For initial assembly, build all five fingers and set out their matching servos. Mount the five fingers on the palm together, leaving the tendon ends free. Route the tendons before attaching them to the winches.</p>
+
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-01.png" width="552" alt="Thumb outlet hole mapping for the seven tendons." height="310" loading="lazy" decoding="async"><figcaption>Figure 70. Thumb outlet hole mapping for the seven tendons.</figcaption></figure>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.1</span> Figure 71. Install the thumb base in the palm and route the five finger tendons through the outlet.</figcaption><img src="../assets/docs/images/assemble-the-hand-02.png" width="552" alt="Install the thumb base in the palm and route the five finger tendons through the outlet." height="310" loading="lazy" decoding="async"></figure>
@@ -546,7 +566,9 @@ Use the metal winch in its place.</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.2.5</span> Figure 76. Positions of the four standard fingers in the palm.</figcaption><img src="../assets/docs/images/assemble-the-hand-07.png" width="552" alt="Positions of the four standard fingers in the palm." height="310" loading="lazy" decoding="async"></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-08.png" width="552" alt="Fasten the four fingers from the palm side." height="310" loading="lazy" decoding="async"><figcaption>Figure 77. Fasten the four fingers from the palm side.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-hand-08.png" width="552" alt="The eight M2 × 22 mm screw locations for the four standard fingers, viewed from the palm side." height="310" loading="lazy" decoding="async"><figcaption>Figure 77. Fasten the four standard fingers from the palm side with eight M2 × 22 mm screws, two per finger.</figcaption></figure>
+
+      <figure class="docs-figure"><img src="../assets/docs/images/install-the-encoders-03.png" width="552" alt="Encoder FPC connections to the PCB on the back of the hand." height="310" loading="lazy" decoding="async"><figcaption>Figure 65. After mounting all five fingers, connect the encoder FPCs to the PCB on the back of the hand.</figcaption></figure>
 
       <h4 id="route-the-tendons-through-the-palm" tabindex="-1"><span class="docs-number">3.6.3</span> Route the tendons through the palm</h4>
 
@@ -556,10 +578,9 @@ Use the metal winch in its place.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/route-the-tendons-through-the-palm-01.png" width="552" alt="Tendon and outlet hole mapping from the dorsal and palm sides." height="310" loading="lazy" decoding="async"><figcaption>Figure 78. Tendon and outlet hole mapping from the dorsal and palm sides.</figcaption></figure>
 
-      <p><span class="docs-number">3.6.3.1</span> <strong>Route the tendons in rows</strong></p>
+      <p><span class="docs-number">3.6.3.1</span> <strong>Route the tendons by finger</strong></p>
 
-      <p>Route the tendons from the thumb toward the little finger. Start with the bottom row, finish each row, and work upward. The row order is MCP flexion/extension, DIP, AA ulnar, PIP, and AA radial (red, blue, white, yellow, and white).
-Keep the five tendons in each row parallel. Keep the rows parallel to each other and avoid crossing the tendons.</p>
+      <p>Route the tendons from the thumb toward the little finger. Use Figures 70–72 for the thumb's five finger tendons and two CMC tendons. Each standard finger has five tendons. From the bottom outlet hole up, Figure 78 shows MCP flexion/extension (red), DIP (blue), AA ulnar (white), PIP (yellow), and AA radial (white). Label the two white tendons “ulnar” and “radial.” Keep the tendon groups parallel and avoid crossing them.</p>
 
       <figure class="docs-figure docs-figure-step"><figcaption><span class="docs-number">3.6.3.2</span> Figure 79. Seat the four standard finger outlets in the marked slots.</figcaption><img src="../assets/docs/images/route-the-tendons-through-the-palm-02.png" width="552" alt="Seat the four standard finger outlets in the marked slots." height="310" loading="lazy" decoding="async"></figure>
 
@@ -571,22 +592,17 @@ Keep the five tendons in each row parallel. Keep the rows parallel to each other
 
       <figure class="docs-figure"><img src="../assets/docs/images/route-the-tendons-through-the-palm-06.png" width="552" alt="Joint-to-motor labels at the outlets." height="310" loading="lazy" decoding="async"><figcaption>Figure 83. Joint-to-motor labels at the outlets.</figcaption></figure>
 
+      <p>After mounting all five fingers and routing the tendons, move each joint by hand through its full range. Check that the tendons move freely, the mechanical stops engage, and the springs return the joints.</p>
+
       <h4 id="assemble-the-motor-hub" tabindex="-1"><span class="docs-number">3.6.4</span> Assemble the motor hub</h4>
 
       <div class="docs-video-slot" data-video="motor-hub-assembly" data-video-title="Assemble the motor hub — MM-Hand assembly video">
         <div class="video-frame docs-video"><noscript><p class="video-message">Enable JavaScript to load the video player.</p></noscript></div>
       </div>
 
-      <p><strong>Motor hub assembly sequence</strong></p>
+      <p><span class="docs-number">3.6.4.1</span> <strong>Route and secure one finger's tendons</strong></p>
 
-      <ul>
-<li><strong>Option 1.</strong> Secure the tendon to the motor shaft first. Then install the motor, servo horn, motor mount, and shaft assembly in sequence.</li>
-<li><strong>Option 2.</strong> Assemble the shaft, motor mount, and servo horn first. Then thread the tendon with tweezers.</li>
-</ul>
-
-      <p><span class="docs-number">3.6.4.1</span> <strong>Guide the tendons through the tubes</strong></p>
-
-      <p>Guide the 27 tendons at the base of the palm through the selected spring tube or plastic tube.</p>
+      <p>Start with the index finger and work with its five tendons as a set. Guide each tendon from the palm outlet through its spring or plastic tube, then through the tube fitting and the corresponding hole in the motor frame to its winch. Use Figures 81–83 to match joints to motors and Figures 84–86 to check the routing and free length.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-01.png" width="552" alt="Tube fittings and tendon outlet order at the motor hub." height="310" loading="lazy" decoding="async"><figcaption>Figure 84. Tube fittings and tendon outlet order at the motor hub.</figcaption></figure>
 
@@ -594,25 +610,23 @@ Keep the five tendons in each row parallel. Keep the rows parallel to each other
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-03.png" width="552" alt="Suggested free tendon length at the motor mounts." height="310" loading="lazy" decoding="async"><figcaption>Figure 86. Suggested free tendon length at the motor mounts.</figcaption></figure>
 
+      <p>Fasten each metal winch to its servo using one <strong>M3-head screw supplied with the FEETECH servo</strong>. All 27 screws per hand come with the servos.</p>
+
+      <p>Pass each tendon through the metal winch and then through the tendon retainer. Tie the free end to an M2.5 anchor nut. See the <a href="#winch-end-knot">knot reference in 3.3.1</a>.</p>
+
+      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-04.png" width="552" alt="Tendon path through the metal winch and retainer to the M2.5 anchor nut." height="310" loading="lazy" decoding="async"><figcaption>Figure 87. Route the tendon through the winch and retainer, then tie its end to the M2.5 anchor nut.</figcaption></figure>
+
       <p><span class="docs-number">3.6.4.2</span> <strong>Group the motor mounts</strong></p>
 
-      <p>The recommended motor hub grouping is Thumb–CMC–Index and Middle–Ring–Little.</p>
-
-      <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-04.png" width="552" alt="Metal winch, tendon retainer, and M2.5 anchor nut." height="310" loading="lazy" decoding="async"><figcaption>Figure 87. Metal winch, tendon retainer, and M2.5 anchor nut.</figcaption></figure>
+      <p>Repeat the index-finger procedure for the middle, ring, and little fingers. The thumb uses two motor boxes for its five finger tendons and two CMC tendons, for seven servos in total. Once the modules are ready, use Figures 88 and 89 to check the full layout: Thumb–CMC–Index and Middle–Ring–Little.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-05.png" width="552" alt="Motor hub layout for the thumb, CMC, and index finger." height="310" loading="lazy" decoding="async"><figcaption>Figure 88. Motor hub layout for the thumb, CMC, and index finger.</figcaption></figure>
 
       <figure class="docs-figure"><img src="../assets/docs/images/assemble-the-motor-hub-06.png" width="552" alt="Motor hub layout for the middle, ring, and little fingers." height="310" loading="lazy" decoding="async"><figcaption>Figure 89. Motor hub layout for the middle, ring, and little fingers.</figcaption></figure>
 
-      <h4 id="install-the-motors" tabindex="-1"><span class="docs-number">3.6.5</span> Install the motors</h4>
+      <h4 id="install-the-motors" tabindex="-1"><span class="docs-number">3.6.5</span> Check the motor modules</h4>
 
-      <ol class="docs-steps" data-depth="3" style="--step-prefix: '3.6.5.'">
-<li>Insert the motor and align its shaft with the servo horn.</li>
-<li>Tighten the four servo horn screws in a diagonal sequence.</li>
-<li>If the servo horn does not seat, check the printed mating surfaces for debris.
-   If needed, use two longer M3 × 10 screws to pull the servo horn into position. Install the original servo horn screws in the remaining positions, then replace the temporary M3 × 10 screws with the original screws.</li>
-<li>After completing the assembly, use the controller to verify the magnetic encoder readings and check that the motors move the joints through the tendons.</li>
-</ol>
+      <p>Check the output shaft and horn alignment and the four mounting screws on each servo against <a href="#prepare-servo-modules">3.1.6 Preassemble the servos</a>. At each winch, check the supplied mounting screw, the tendon assignment, and the knot at the M2.5 anchor nut. Then proceed to <a href="#acceptance-testing">acceptance testing</a>.</p>
 
       <h4 id="install-the-tactile-sensors" tabindex="-1"><span class="docs-number">3.6.6</span> Install the tactile sensors</h4>
 
@@ -644,11 +658,11 @@ M1.4 × 8 screws may fit, but print or assembly tolerances can cause binding in 
 
       <h2 id="acceptance-testing" tabindex="-1"><span class="docs-anchor-alias" id="4-acceptance-testing" aria-hidden="true"></span><span class="docs-number">4</span> Acceptance testing</h2>
 
-      <h3 id="check-joint-movement-and-spring-return" tabindex="-1"><span class="docs-number">4.1</span> Check joint movement and spring return</h3>
+      <h3 id="check-joint-movement-and-spring-return" tabindex="-1"><span class="docs-number">4.1</span> Powered calibration and encoder checks</h3>
+
+      <p>Complete the individual finger spring-return checks in 3.5 and the assembled hand checks in 3.6.3. Connect the <a href="desktop-software-guide.html">desktop software</a> for the powered tests.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '4.1.'">
-<li>On each individual finger, pull the tendons by hand to move every joint through one full cycle.</li>
-<li>After mounting all five fingers on the palm, move each joint by hand through one full cycle. Check the mechanical limits and confirm that the springs return the joints.</li>
 <li>Run automatic calibration and use the motors to move each joint through one full cycle.</li>
 <li>In the desktop application, check the measured range of each magnetic encoder and verify that its readings respond to joint movement.</li>
 </ol>
