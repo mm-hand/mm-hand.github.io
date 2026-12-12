@@ -1,13 +1,15 @@
 // One entry per clip, shared by the English and Chinese pages.
 // Add a verified Bilibili embed as bilibili: { bvid: '…', page: 1, cid: '…' } (cid is optional).
+const isChinese = document.documentElement.lang.startsWith('zh');
 const videos = {
   'promotional-film': { youtube: 'zun2_R2jYhw', bilibili: { bvid: 'BV1fbCqzFEwq', page: 1 } },
   'teleoperation-1': { youtube: '5gD8neGELpE', bilibili: { bvid: 'BV1fbCqzFE3Y', page: 1 } },
   'teleoperation-2': { youtube: 'T_N73eXVC64', bilibili: { bvid: 'BV1E4CqzaE6N', page: 1 } },
   'teleoperation-3': { youtube: 'KXA_4oH7z9o', bilibili: { bvid: 'BV1E4CqzaES7', page: 1 } },
   'teleoperation-4': { youtube: 'ocsFoof8kQs', bilibili: { bvid: 'BV1f4CqzhE2M', page: 1 } },
+  'winch-end-knot': { bilibili: { bvid: 'BV1TryNzdEqQ', page: 1 } },
   'heat-set-inserts': { youtube: '9tH3kKlRbXg', bilibili: { bvid: 'BV1AJCqzTEab', page: 1 } },
-  'dip-pip-assembly': { youtube: 'lFFs9tbzXIM', bilibili: { bvid: 'BV1NdCqzkEv5', page: 1 } },
+  'dip-pip-assembly': { youtube: isChinese ? 'lFFs9tbzXIM' : '1FA_jOTAT4M', bilibili: { bvid: 'BV1NdCqzkEv5', page: 1 } },
   'pip-mcp-assembly': { youtube: 'JfSH233NS0g', bilibili: { bvid: 'BV1WjCqzuEZe', page: 1 } },
   'mcp-joint-tendon-routing': { youtube: 'Ciqr_1-deO8', bilibili: { bvid: 'BV1N5Cqz6Eq1', page: 1 } },
   'finger-base-assembly': { youtube: 'Mu6bpvDZWh8', bilibili: { bvid: 'BV1bUCqz7EVc', page: 1 } },
@@ -20,7 +22,7 @@ const videos = {
   'tactile-sensor-installation': { youtube: 'LE9ihu3Wagc', bilibili: { bvid: 'BV1S2CqzmEva', page: 1 } },
 };
 
-const labels = document.documentElement.lang.startsWith('zh') ? {
+const labels = isChinese ? {
   source: '视频线路', auto: '自动', bilibili: 'B 站', youtube: 'YouTube', missing: '未提供',
   ready: '滚动到此处后加载播放器。', checking: '正在选择视频线路…',
   unavailable: '此线路暂无可播放的视频，请选择其他可用线路。',
