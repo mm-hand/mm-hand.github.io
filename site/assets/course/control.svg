@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 298" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <radialGradient id="ambient"><stop stop-color="#173849"/><stop offset="1" stop-color="#0c1521"/></radialGradient>
+  <radialGradient id="globe" cx="35%" cy="26%" r="76%"><stop stop-color="#338782"/><stop offset="1" stop-color="#0a2432"/></radialGradient>
+  <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef7ff"/><stop offset="1" stop-color="#8195ac"/></linearGradient>
+  <pattern id="pitch" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#7494aa" opacity=".4"/></pattern>
+</defs>
+<title>Joint target, step response and sensor sampling</title>
+<rect width="560" height="298" fill="url(#ambient)"/>
+<rect width="560" height="298" fill="url(#pitch)"/>
+<path d="M15 29v-14h14 M531 15h14v14 M15 269v14h14 M531 283h14v-14" stroke="#5d7289" stroke-width="1.5"/>
+<path d="M64 41V215H508" fill="none" stroke="#8ca3b8" stroke-width="2" opacity="1"/>
+<path d="M64 65L503 65" fill="none" stroke="#344656" stroke-width="1" opacity="1" stroke-dasharray="3 5"/>
+<path d="M64 101L503 101" fill="none" stroke="#344656" stroke-width="1" opacity="1" stroke-dasharray="3 5"/>
+<path d="M64 137L503 137" fill="none" stroke="#344656" stroke-width="1" opacity="1" stroke-dasharray="3 5"/>
+<path d="M64 173L503 173" fill="none" stroke="#344656" stroke-width="1" opacity="1" stroke-dasharray="3 5"/>
+<path d="M64 202H117V106H500" fill="none" stroke="#ffbc70" stroke-width="2.5" opacity="1" stroke-dasharray="7 5"/>
+<path d="M64 202H117 L117 202.0 L120 201.4 L123 199.9 L126 197.4 L129 194.2 L132 190.1 L135 185.5 L138 180.2 L141 174.4 L144 168.3 L147 161.8 L150 155.1 L153 148.2 L156 141.3 L159 134.4 L162 127.5 L165 120.8 L168 114.3 L171 108.1 L174 102.2 L177 96.6 L180 91.4 L183 86.7 L186 82.4 L189 78.6 L192 75.3 L195 72.5 L198 70.2 L201 68.4 L204 67.1 L207 66.3 L210 65.9 L213 66.0 L216 66.5 L219 67.3 L222 68.6 L225 70.1 L228 72.0 L231 74.1 L234 76.4 L237 78.9 L240 81.5 L243 84.3 L246 87.2 L249 90.0 L252 92.9 L255 95.8 L258 98.7 L261 101.4 L264 104.1 L267 106.6 L270 109.0 L273 111.2 L276 113.3 L279 115.1 L282 116.8 L285 118.3 L288 119.5 L291 120.6 L294 121.4 L297 122.0 L300 122.5 L303 122.7 L306 122.8 L309 122.6 L312 122.3 L315 121.9 L318 121.3 L321 120.6 L324 119.7 L327 118.8 L330 117.8 L333 116.7 L336 115.5 L339 114.4 L342 113.2 L345 112.0 L348 110.8 L351 109.6 L354 108.4 L357 107.3 L360 106.2 L363 105.2 L366 104.2 L369 103.3 L372 102.5 L375 101.8 L378 101.1 L381 100.6 L384 100.1 L387 99.7 L390 99.4 L393 99.2 L396 99.0 L399 99.0 L402 99.0 L405 99.1 L408 99.3 L411 99.5 L414 99.8 L417 100.1 L420 100.5 L423 100.9 L426 101.3 L429 101.8 L432 102.3 L435 102.8 L438 103.3 L441 103.8 L444 104.3 L447 104.8 L450 105.3 L453 105.7 L456 106.2 L459 106.6 L462 107.0 L465 107.3 L468 107.6 L471 107.9 L474 108.2 L477 108.4 L480 108.6 L483 108.7 L486 108.8 L489 108.9 L492 108.9 L495 108.9 L498 108.9" fill="none" stroke="#63f5e0" stroke-width="3.3" opacity="1"/>
+<path d="M212 62L212 106" fill="none" stroke="#e6edf4" stroke-width="1.5" opacity="1" stroke-dasharray="3 3"/>
+<text x="241" y="55" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="18" fill="#e6edf4">Δq</text>
+<text x="51" y="43" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="18" fill="#8ca3b8">q</text>
+<text x="516" y="229" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="18" fill="#8ca3b8">t</text>
+<circle cx="86" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="121" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="121" cy="261" r="3.5" fill="#ada0ff" stroke="#ada0ff" stroke-width="1" opacity="1"/>
+<circle cx="156" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="191" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="191" cy="261" r="3.5" fill="#ada0ff" stroke="#ada0ff" stroke-width="1" opacity="1"/>
+<circle cx="226" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="261" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="261" cy="261" r="3.5" fill="#ada0ff" stroke="#ada0ff" stroke-width="1" opacity="1"/>
+<circle cx="296" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="331" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="331" cy="261" r="3.5" fill="#ada0ff" stroke="#ada0ff" stroke-width="1" opacity="1"/>
+<circle cx="366" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="401" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="401" cy="261" r="3.5" fill="#ada0ff" stroke="#ada0ff" stroke-width="1" opacity="1"/>
+<circle cx="436" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="471" cy="242" r="3.5" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="471" cy="261" r="3.5" fill="#ada0ff" stroke="#ada0ff" stroke-width="1" opacity="1"/>
+</svg>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>Learning to turn a ball in simulation | MM-Hand Mini Course</title>
+  <meta name="description" content="Define a MuJoCo task, explore PPO and decide what counts as success.">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/policy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/policy.html">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../assets/css/course.css?v=1">
+  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../assets/js/course.js?v=1" defer></script>
+  <script src="../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="policy">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">Docs</a>
+        <a href="../order.html">Order</a>
+        <a href="./" class="active" aria-current="location">Mini Course</a>
+        <a href="../team.html">Team</a>
+        <a class="nav-language" href="../zh/course/policy.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← Course map</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="Completed lessons"></progress></div>
+      <nav aria-label="Lessons">
+        <a href="system.html" data-href="system"><b>01</b>Systems thinking</a>
+        <a href="grasp.html" data-href="grasp"><b>02</b>Grasp mechanics</a>
+        <a href="drive.html" data-href="drive"><b>03</b>Mechanical design</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>Electronics</a>
+        <a href="control.html" data-href="control"><b>05</b>Embedded control</a>
+        <a href="teleop.html" data-href="teleop"><b>06</b>Teleoperation</a>
+        <a href="learning.html" data-href="learning"><b>07</b>Imitation learning</a>
+        <a href="policy.html" data-href="policy" aria-current="page"><b>08</b>Reinforcement learning</a>
+      </nav>
+      <a class="jump" href="#exercise">Experiment ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">LESSON 08 <span>/</span> Reinforcement learning <span>·</span> 20 min</p>
+        <h1>Learning to turn a ball in simulation</h1>
+        <p class="intro">If the simulated fingers open and the ball keeps spinning in midair, did the model make dropping it impossible?</p>
+      </header>
+      <figure class="plate"><img src="../assets/course/policy.svg" width="560" height="298" alt="A mark off the axis makes the turn visible. Measure its orientation relative to the palm, not the camera."><figcaption><b>Fig. 08</b>A mark off the axis makes the turn visible. Measure its orientation relative to the palm, not the camera.</figcaption></figure>
+      <section class="reading" id="part-1"><h2>Build a scene where the ball can fall</h2>
+        <p>Start with the MM-Hand URDF. After importing it into MuJoCo, check the joint axes, limits, masses and inertias. In MuJoCo’s MJCF format, fix the palm, add fingertip collision shapes and position actuators, and give the marked sphere a freejoint. A ball joint at the sphere’s center attached to the world would allow rotation but pin the center in place.</p>
+        <p>First open the fingers with nothing underneath. The ball should fall under gravity. Then check contact: the normal force presses toward the center of the sphere, while tangential friction can produce a turning moment. Too little friction and a moving fingertip may slide across the surface. With a 2 ms physics step, holding each command for ten steps gives a 20 ms control interval.</p>
+      </section>
+      <ol class="chain" aria-label="Signal path or calculation">
+        <li><strong>Observe</strong><small>q, θ, touch</small></li>
+        <li><strong>Policy</strong><small>Δq</small></li>
+        <li><strong>Physics</strong><small>10 × 2 ms</small></li>
+        <li><strong>Reward</strong><small>Δ progress</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>Reward progress, then score the outcome separately</h2>
+        <p>Reinforcement learning uses cumulative reward rather than a target label for every step. Here the policy observes joint angles, contact signals and the orientation of the mark, then requests bounded changes to joint targets. Measure the ball’s signed rotation θ from its starting pose about the specified palm axis. The target error is e = |90° − θ|.</p>
+        <p>A reward for total angular travel gives 40° of credit for 70° → 90° → 70°. Reward the decrease in error instead: +20 followed by −20 gives zero net progress. Penalize a drop and end the episode as soon as the ball’s center falls below a preset height. Otherwise run to the time limit. Success requires no drop and a final angle of 80° through 100°, inclusive.</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">Interactive model · illustrative</div>
+        <h2>Score three candidate policies</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>How PPO changes the next attempt</h2>
+        <p>Proximal Policy Optimization (PPO) collects trials with the current policy. A value network estimates the future return. An action that does better than expected has positive advantage, so the update favors it. PPO-Clip compares how likely the action is under the new and old policies. With a clip setting of 0.2, increasing that ratio beyond 1.2 earns no further credit for a positive-advantage sample. This does not limit the joint angle.</p>
+        <p>For sim-to-real transfer, vary friction, ball mass and observation delay during training. Freeze the policy, then compare it with a fixed sequence on the same unseen initial poses and parameter combinations. Report successes and drops out of all trials for each condition. These tests reveal sensitivities; they do not establish performance on a physical hand.</p>
+      </section>
+      <details class="technical" id="detail"><summary>A minimal MuJoCo sanity check</summary><p>With the Python mujoco package, let the ball fall for 0.1 seconds before modeling the fingers. The center should move from 0.20 m to about 0.15 m. If its center is fixed in space, even a policy that never grasps the ball could appear to succeed.</p><pre tabindex="0"><code>import mujoco as mj
+
+xml = &quot;&quot;&quot;&lt;mujoco&gt;
+  &lt;option timestep=&quot;0.002&quot; gravity=&quot;0 0 -9.81&quot;/&gt;
+  &lt;worldbody&gt;
+    &lt;body pos=&quot;0 0 0.2&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;sphere&quot; size=&quot;0.03&quot; mass=&quot;0.04&quot;/&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;&quot;&quot;&quot;
+model = mj.MjModel.from_xml_string(xml)
+data = mj.MjData(model)
+for _ in range(50):
+    mj.mj_step(model, data)
+print(data.qpos[2])</code></pre></details>
+      <div class="photos pair">
+        <figure><a class="photo" href="../assets/images/assembly-finger.png" target="_blank" rel="noopener"><img src="../assets/images/assembly-finger.png" alt="Printed parts define the physical shape." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>Printed parts define the physical shape.</figcaption></figure>
+        <figure><a class="photo" href="../assets/docs/desktop-software/core-plot-hand.png" target="_blank" rel="noopener"><img src="../assets/docs/desktop-software/core-plot-hand.png" alt="A pose viewer shows geometry, not contact dynamics. This is the MM-Hand console, not MuJoCo." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>A pose viewer shows geometry, not contact dynamics. This is the MM-Hand console, not MuJoCo.</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">Evaluation / Practice</p>
+        <h2>Use the last step to correct a shortfall</h2>
+        <ol>
+          <li>For each of the three illustrative traces, note the final angle, absolute target error, whether the ball ever dropped and the verdict. Score the last point, even if a trace crossed 90° earlier. These are examples, not measured trials.</li>
+          <li>Run a separate paper simulation with no drops. Start at θ = 0° and update θ ← θ + ku. Here u is a requested ball rotation, not a joint command. Try the four requests [30°, 30°, 30°, 0°] first with response factor k = 1, then with k = 0.8.</li>
+          <li>Keep the same four steps and 30° limit, but use the remaining angle 90° − θ for the last request. Recalculate both runs. If a drop were flagged on that last step, how would the verdict change?</li>
+        </ol>
+        <details><summary>Check your reasoning</summary><p>No hardware or simulator is needed. The fixed sequence ends at 90° and 72°. For k = 0.8, the last request becomes 18°, adding 14.4° for a final 86.4°. Both feedback runs pass unless a drop occurs.</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>Ask an AI assistant</h2><button type="button" data-copy>Copy prompt</button></div><p>Write a standalone offline Python script using mujoco and two inline MJCF scenes. Release a sphere from rest at a center height of 0.20 m, with no floor and vertical gravity −9.81 m/s². Compare a freejoint with a ball joint anchored at the sphere’s center to the world. Run 50 mj_step calls at 0.002 s each, then mj_forward. Print both center heights and compare with a free-fall calculation. Label unrun results as estimates. Do not load a hand model, train a policy or connect to hardware.</p></aside>
+      <section class="self-check" id="check">
+        <h2>Check your understanding</h2>
+        <p data-storage>Submit both answers to mark this lesson complete. Saved in this browser only.</p>
+        <form>
+<fieldset data-answer="0"><legend><b>1.</b> Neither trial drops the ball. A reaches 90° but ends at 78°. B ends at 100°. Which passes?</legend>
+<label><input type="radio" name="q1" value="0" required><span>B only</span></label>
+<label><input type="radio" name="q1" value="1" required><span>A only</span></label>
+<label><input type="radio" name="q1" value="2" required><span>Both</span></label>
+        <p class="explanation" hidden><strong></strong> A ends 12° away. B ends exactly 10° away, which is within the inclusive tolerance. A momentary crossing does not determine the result.</p>
+      </fieldset>
+<fieldset data-answer="1"><legend><b>2.</b> A PPO-Clip sample has advantage +2, a new-to-old likelihood ratio of 1.4 and a clip setting of 0.2. What is its clipped contribution to the policy objective?</legend>
+<label><input type="radio" name="q2" value="0" required><span>2.8</span></label>
+<label><input type="radio" name="q2" value="1" required><span>2.4</span></label>
+<label><input type="radio" name="q2" value="2" required><span>1.2</span></label>
+        <p class="explanation" hidden><strong></strong> For positive advantage, use the smaller of the actual ratio and 1 + 0.2. Multiply by the advantage: 1.2 × 2 = 2.4. The ratio itself can still exceed 1.2.</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">Check answers</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>Sources and further reading</h2>
+        <a href="https://mujoco.readthedocs.io/en/stable/modeling.html#curdf" target="_blank" rel="noopener">MuJoCo: modeling and URDF ↗</a>
+        <a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-joint" target="_blank" rel="noopener">MuJoCo: joint types ↗</a>
+        <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html#key-equations" target="_blank" rel="noopener">Spinning Up: PPO-Clip ↗</a>
+        <a href="https://arxiv.org/abs/1808.00177" target="_blank" rel="noopener">Sim-to-real study on the Shadow Hand ↗</a>
+      </section>
+      <nav class="pager" aria-label="Lesson navigation"><a href="learning.html">← Imitation learning</a><a href="./">Course map →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">Documentation &amp; code ↗</a></footer>
+</body>
+</html>

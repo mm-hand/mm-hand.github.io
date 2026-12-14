@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>人手动作如何映射到机械手 | MM-Hand Mini Course</title>
+  <meta name="description" content="区分机械臂逆运动学与手指重定向，尝试相机跟踪。">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/teleop.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/teleop.html">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/course.js?v=1" defer></script>
+  <script src="../../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="teleop">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">文档</a>
+        <a href="../order.html">订购</a>
+        <a href="./" class="active" aria-current="location">迷你课程</a>
+        <a href="../team.html">团队</a>
+        <a class="nav-language" href="../../course/teleop.html" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← 课程地图</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="已完成课程"></progress></div>
+      <nav aria-label="课程目录">
+        <a href="system.html" data-href="system"><b>01</b>系统视角</a>
+        <a href="grasp.html" data-href="grasp"><b>02</b>抓取力学</a>
+        <a href="drive.html" data-href="drive"><b>03</b>机械设计</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>感知与电路</a>
+        <a href="control.html" data-href="control"><b>05</b>嵌入式控制</a>
+        <a href="teleop.html" data-href="teleop" aria-current="page"><b>06</b>遥操作</a>
+        <a href="learning.html" data-href="learning"><b>07</b>模仿学习</a>
+        <a href="policy.html" data-href="policy"><b>08</b>强化学习</a>
+      </nav>
+      <a class="jump" href="#exercise">实践练习 ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">第 06 讲 <span>/</span> 遥操作 <span>·</span> 20 分钟</p>
+        <h1>人手动作如何映射到机械手</h1>
+        <p class="intro">相机能识别人手的 21 个关键点，MM-Hand 也有 21 个关节角。为什么不能把这两组数据直接对应起来？</p>
+      </header>
+      <figure class="plate"><img src="../../assets/course/teleop.svg" width="560" height="298" alt="关键点描述人手各处的位置。要复现动作，仍需解出机器人的关节角。"><figcaption><b>Fig. 06</b>关键点描述人手各处的位置。要复现动作，仍需解出机器人的关节角。</figcaption></figure>
+      <section class="reading" id="part-1"><h2>同一段示范，手臂和手指各做什么？</h2>
+        <p>把杯子从桌子左侧移到右侧，和在手里调整握杯位置，解决的是两个不同问题。机械臂负责把手腕送到指定位置和朝向，手指负责改变物体周围的接触。前者需要一个空间位姿，后者要给出各关节的目标角。</p>
+        <p>已知关节角算出末端位姿，叫正运动学。给定位姿反求关节角，叫逆运动学（IK）。数值法从一个猜测出发，度量误差，逐步调整关节角。解析法利用几何关系直接算出候选解。即使同样能到达一个点，肘部也可能有多种摆法。</p>
+        <p>在 mmhand-agilex-control 中，PICO 手柄为七轴 Nero 机械臂提供位姿输入。程序先对冗余臂角采样，再利用几何关系解出肘和腕的姿态，过滤越过关节限位的解，按连续性等指标排序。演示模式能用合成输入看双臂运动，不需要真机。这部分并不求解手指动作。</p>
+      </section>
+      <ol class="chain" aria-label="信号或计算路径">
+        <li><strong>输入</strong><small>相机或手套</small></li>
+        <li><strong>观测</strong><small>21 × 3</small></li>
+        <li><strong>求解</strong><small>SLSQP</small></li>
+        <li><strong>目标</strong><small>21 个角度</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>换一只手，还要保留哪些特征？</h2>
+        <p>mmhand-teleop 从相机或 MANUS 手套取得 21 个三维点，共 63 个坐标值。它们描述手在空间中的形状，不是 21 个电机位置。换一只手，拇指可能更短，转轴也可能不同。照抄人的关节角，捏合时指尖之间可能仍有空隙。</p>
+        <p>左手跟踪就绪后，程序在关节限位内对机器人的 21 个关节角做数值优化，综合考虑拇指位置、手指弯曲角和指尖间向量等误差。输入能提供指腹朝向时也用上这一信息。MediaPipe 不提供这项观测，所以相关权重置零。上一帧的解用来初始化下一帧。</p>
+        <p>看下面的简化例子：姿势 A 距目标差 1 mm，但比上一帧多动了 20°；姿势 B 差 3 mm，只动了 5°。若代价等于距离误差（mm）加上 λ 乘以角度变化（°），λ 就决定了动作突变的代价。这是教学用的评分方式，并非仓库的实际损失函数。</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">交互模型 · 教学示意</div>
+        <h2>位置精度与动作连续性</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>姿势相似，为什么球还是会掉？</h2>
+        <p>数值优化每帧重新求解。GeoRT 的思路是先训练一个映射网络，使用时由网络直接预测关节构型。TopoRetarget 则把手和物体的关键点放在一起考虑，尽量保持交互时的空间关系，包括应该在哪里接触。后两者是用于比较的研究方法，并非 MM-Hand 控制台里的切换选项。</p>
+        <p>要比较这些方法，先固定同一段人手输入、同一个机器人模型和对齐方式，再检查指尖距离、相邻帧角度变化和球面接触是否保持。没有物体的观测，指尖误差再小也不能证明球转过了目标角度。实机用 ROS 2 传递目标角，屏幕里的手很流畅也不代表实物已经跟上。</p>
+      </section>
+      <details class="technical" id="detail"><summary>区分跟踪与控制</summary><p>在跟踪项目的环境里，python track.py --no-ros 启动时关闭 ROS 输出，先对比左手骨架和虚拟手。另在机械臂项目中，python run.py --demo 使用合成位姿。这两个预览本身都不能证明实物在动。依赖和支持设备见下方项目文档。</p></details>
+      <div class="photos pair">
+        <figure><a class="photo" href="../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" target="_blank" rel="noopener"><img src="../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" alt="输入：相机跟踪的左手关键点。" loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>输入：相机跟踪的左手关键点。</figcaption></figure>
+        <figure><a class="photo" href="../../assets/docs/desktop-software/teleop-console-overview.png" target="_blank" rel="noopener"><img src="../../assets/docs/desktop-software/teleop-console-overview.png" alt="跟踪控制台分别展示人手和机械手。" loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>跟踪控制台分别展示人手和机械手。</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">真机实验 02 / 练习</p>
+        <h2>先预览左手，再让单个关节跟随</h2>
+        <ol>
+          <li>已装好跟踪软件时，先关闭 ROS 输出，预览左手。在 RGB 相机前缓慢弯曲食指，对照人手骨架与机器人模型。没有相机就用上图的两组候选姿态，分别在 λ 为 0 和 0.20 时比较得分。</li>
+          <li>选做真机实验前，先完成第 5 讲的单关节测试。按桌面指南准备两个运行环境，确认 ROS 2 域一致。固定手掌、空载、清空活动范围，找到 STOP。确认反馈有效、已校准、没有告警，输入姿势稳定且接近实物。</li>
+          <li>只选已测试的一个关节，点 ENABLE Selected 后再授权 ROS2 INPUT。小幅改变输入，看 ROS2 Target 和 Current。动作异常、跟踪丢失或反馈停更立即按 STOP。正常结束也按 STOP，退出两个进程并断电。</li>
+        </ol>
+        <details><summary>查看参考判断</summary><p>不惩罚角度变化时选 A。λ = 0.20 mm/° 时，A 的代价是 5 mm，B 为 4 mm。真机上，目标角变化说明输入到达，实测角向它靠近才说明关节跟上了。</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>向 AI 追问</h2><button type="button" data-copy>复制提示词</button></div><p>沿公开的 mmhand-teleop 仓库追踪一帧左手输入。列出观测与关节目标的数据形状、单位和坐标系。用 MediaPipe 时哪些误差项停用？请区分求解的初值与实际损失项，给出对应函数。不要连接设备或发布指令。</p></aside>
+      <section class="self-check" id="check">
+        <h2>课后自测</h2>
+        <p data-storage>答完两题并提交即完成本讲。进度只保存在当前浏览器。</p>
+        <form>
+<fieldset data-answer="1"><legend><b>1.</b> 两只手的关节角相同，为什么捏合时指尖间距可能不同？</legend>
+<label><input type="radio" name="q1" value="0" required><span>ROS 2 改变了手指长度</span></label>
+<label><input type="radio" name="q1" value="1" required><span>指节长度和关节轴的位置可能不同</span></label>
+<label><input type="radio" name="q1" value="2" required><span>一定是其中一只手的观测点更少</span></label>
+        <p class="explanation" hidden><strong></strong> 指尖位置同时取决于关节角与连杆几何。重定向可以让指尖接近比逐个关节角完全一致更重要。</p>
+      </fieldset>
+<fieldset data-answer="0"><legend><b>2.</b> 虚拟手动了，核心控制台也收到新目标。要证明实体关节跟随了，还缺什么？</legend>
+<label><input type="radio" name="q2" value="0" required><span>持续更新、向目标靠近的实测角</span></label>
+<label><input type="radio" name="q2" value="1" required><span>输入关键点总数</span></label>
+<label><input type="radio" name="q2" value="2" required><span>更高的画面帧率</span></label>
+        <p class="explanation" hidden><strong></strong> 目标与实测是两路信号。编码器反馈可以验证实物关节是否跟随，但不能单独证明球的姿态。</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">提交答案</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>参考资料与延伸阅读</h2>
+        <a href="../docs/desktop-software-guide.html#preview-the-left-hand" target="_blank" rel="noopener">MM-Hand · 左手预览与实机跟随 ↗</a>
+        <a href="https://github.com/mm-hand/mmhand-teleop" target="_blank" rel="noopener">相机与手套重定向 ↗</a>
+        <a href="https://github.com/mm-hand/mmhand-agilex-control" target="_blank" rel="noopener">Nero 机械臂 IK ↗</a>
+        <a href="https://arxiv.org/abs/2606.16272" target="_blank" rel="noopener">TopoRetarget ↗</a>
+      </section>
+      <nav class="pager" aria-label="讲次导航"><a href="control.html">← 嵌入式控制</a><a href="learning.html">模仿学习 →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">文档与代码 ↗</a></footer>
+</body>
+</html>

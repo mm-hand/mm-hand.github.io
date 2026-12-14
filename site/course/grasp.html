@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>When do you need a dexterous hand? | MM-Hand Mini Course</title>
+  <meta name="description" content="Compare a parallel gripper with a multi-finger hand under the same load.">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/grasp.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/grasp.html">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../assets/css/course.css?v=1">
+  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../assets/js/course.js?v=1" defer></script>
+  <script src="../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="grasp">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">Docs</a>
+        <a href="../order.html">Order</a>
+        <a href="./" class="active" aria-current="location">Mini Course</a>
+        <a href="../team.html">Team</a>
+        <a class="nav-language" href="../zh/course/grasp.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← Course map</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="Completed lessons"></progress></div>
+      <nav aria-label="Lessons">
+        <a href="system.html" data-href="system"><b>01</b>Systems thinking</a>
+        <a href="grasp.html" data-href="grasp" aria-current="page"><b>02</b>Grasp mechanics</a>
+        <a href="drive.html" data-href="drive"><b>03</b>Mechanical design</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>Electronics</a>
+        <a href="control.html" data-href="control"><b>05</b>Embedded control</a>
+        <a href="teleop.html" data-href="teleop"><b>06</b>Teleoperation</a>
+        <a href="learning.html" data-href="learning"><b>07</b>Imitation learning</a>
+        <a href="policy.html" data-href="policy"><b>08</b>Reinforcement learning</a>
+      </nav>
+      <a class="jump" href="#exercise">Experiment ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">LESSON 02 <span>/</span> Grasp mechanics <span>·</span> 20 min</p>
+        <h1>When do you need a dexterous hand?</h1>
+        <p class="intro">Picking up a screwdriver and shifting your grip to reach a screw are different problems. Which changes the tool’s pose relative to your palm?</p>
+      </header>
+      <figure class="plate"><img src="../assets/course/grasp.svg" width="560" height="298" alt="Normal forces N pass through the center. Opposite tangential forces Fₜ form a couple that turns the ball."><figcaption><b>Fig. 02</b>Normal forces N pass through the center. Opposite tangential forces Fₜ form a couple that turns the ball.</figcaption></figure>
+      <section class="reading" id="part-1"><h2>What must the contacts do?</h2>
+        <p>A parallel gripper moving a box wants the object to stay put relative to its jaws. For a good pinch, the inward forces oppose each other, and friction supports the load. On a tapered bottle the surface normals may push the bottle out. Moving the contact by a few millimeters can also change how much torque gravity exerts about the grasp.</p>
+        <p>Make a simple model: two vertical, flat pads each press inward with normal force N. With static friction coefficient μ, each contact can support at most μN tangentially. For a centered load of mass m, the vertical force budget is 2μN. If it is less than mg, the object slides. Passing this check alone does not rule out rotation.</p>
+      </section>
+      <ol class="chain" aria-label="Signal path or calculation">
+        <li><strong>Pinch</strong><small>N per pad</small></li>
+        <li><strong>Friction</strong><small>≤ μN per pad</small></li>
+        <li><strong>Vertical load</strong><small>mg</small></li>
+        <li><strong>Check</strong><small>2μN ≥ mg?</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>A secure hold versus a deliberate slip</h2>
+        <p>A ball in a vise is stable, but the vise cannot easily roll it. In-hand manipulation changes the object’s pose in the hand. A pen sliding down to a writing grip is translation; a marked ball turning in place is rotation. At the contacts, a finger may stick, roll, slide or briefly lift and regrasp.</p>
+        <p>Imagine two fingertips on opposite sides of a ball. Equal inward pushes through its center create no turning moment. Coordinated tangential pushes in opposite directions can cancel in net force yet add in torque. A third finger can support the ball as a moving finger reaches its joint limit and changes contact. In a real grasp these actions compete for the same friction budget.</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">Interactive model · illustrative</div>
+        <h2>Friction budget</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>Choose the simplest hand that fits the task</h2>
+        <p>A parallel gripper with custom pads may be the right answer for a thousand identical bottles. A table edge, an extra arm or powered fingertips can extend what two jaws can do. In a home, switching between a curved bottle, a key and a tool makes repeated fixture changes expensive and impractical.</p>
+        <p>MM-Hand’s opposing thumb and individually movable fingers provide more ways to place and redistribute contacts. The price is more actuators, more sensing and a harder control problem. Compare systems on the same set of objects: count successful trials, changes of grip, dropped items and time per task. Do not score by finger count.</p>
+      </section>
+      <details class="technical" id="detail"><summary>What does a friction cone show?</summary><p>Draw the inward normal at a contact. For a simple point contact, no slip requires the tangential force magnitude to be at most μ times the normal load. The resultant lies in a cone with half-angle arctan μ. With μ = 0.40 the angle is about 22°. A curved surface tilts the local normal, so a different pair of contacts can change the verdict.</p></details>
+      <div class="photos pair">
+        <figure><a class="photo" href="../assets/images/gesture-06.jpg" target="_blank" rel="noopener"><img src="../assets/images/gesture-06.jpg" alt="Fingers distributed around a curved surface." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>Fingers distributed around a curved surface.</figcaption></figure>
+        <figure><a class="photo" href="../assets/images/gesture-08.jpg" target="_blank" rel="noopener"><img src="../assets/images/gesture-08.jpg" alt="A tool handle requires resistance to twisting." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>A tool handle requires resistance to twisting.</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">Contact mechanics / Practice</p>
+        <h2>Test a two-contact pinch on paper</h2>
+        <ol>
+          <li>Use a 200 g test object and g = 9.81 m/s². Set μ to 0.40 and N to 3 N per jaw in the diagram. Predict whether gravity alone can cause sliding.</li>
+          <li>Keep the object and force fixed. Reduce μ to 0.20. Find the minimum normal force per jaw needed in this ideal model.</li>
+          <li>Now imagine the center of mass moves 20 mm sideways. Draw the new gravity torque. Decide whether your vertical force check answers the whole question.</li>
+        </ol>
+        <details><summary>Check your reasoning</summary><p>The original 2.40 N budget exceeds the 1.96 N weight. At μ = 0.20 you need about 4.91 N per jaw even before adding a margin. The offset introduces about 0.039 N·m of torque, which the scalar check does not test.</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>Ask an AI assistant</h2><button type="button" data-copy>Copy prompt</button></div><p>Compare a parallel gripper and MM-Hand for picking up a curved bottle, then reorienting it without moving the wrist. Sketch the contacts. State your friction and contact assumptions, one condition where two jaws suffice and one test that could overturn your recommendation.</p></aside>
+      <section class="self-check" id="check">
+        <h2>Check your understanding</h2>
+        <p data-storage>Submit both answers to mark this lesson complete. Saved in this browser only.</p>
+        <form>
+<fieldset data-answer="0"><legend><b>1.</b> A 200 g object is pinched between two vertical pads. Each applies 3 N and μ = 0.20. How much vertical friction is available in total?</legend>
+<label><input type="radio" name="q1" value="0" required><span>1.2 N</span></label>
+<label><input type="radio" name="q1" value="1" required><span>3.0 N</span></label>
+<label><input type="radio" name="q1" value="2" required><span>6.0 N</span></label>
+        <p class="explanation" hidden><strong></strong> Each pad contributes at most 0.20 × 3 = 0.6 N. The total is below the weight, so this ideal grasp cannot support the object.</p>
+      </fieldset>
+<fieldset data-answer="1"><legend><b>2.</b> Which observation demonstrates in-hand manipulation?</legend>
+<label><input type="radio" name="q2" value="0" required><span>The arm carries a box with a fixed grip.</span></label>
+<label><input type="radio" name="q2" value="1" required><span>The palm stays still and the pen slides into a writing grip.</span></label>
+<label><input type="radio" name="q2" value="2" required><span>The wrist turns and the object follows rigidly.</span></label>
+        <p class="explanation" hidden><strong></strong> The pen changes position relative to the palm. The other two motions change the pose of the entire hand–object assembly.</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">Check answers</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>Sources and further reading</h2>
+        <a href="https://manipulation.csail.mit.edu/clutter.html" target="_blank" rel="noopener">MIT · Grasp selection and contact forces ↗</a>
+        <a href="https://dex-manipulation.github.io/icra2026/" target="_blank" rel="noopener">ICRA · Dexterity with Multifingered Hands ↗</a>
+        <a href="../#gesture-gallery" target="_blank" rel="noopener">MM-Hand · Grasp gallery ↗</a>
+      </section>
+      <nav class="pager" aria-label="Lesson navigation"><a href="system.html">← Systems thinking</a><a href="drive.html">Mechanical design →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">Documentation &amp; code ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>Mapping human motion to robot joints | MM-Hand Mini Course</title>
+  <meta name="description" content="Compare arm IK and finger retargeting. Try camera-based tracking.">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/teleop.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/teleop.html">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../assets/css/course.css?v=1">
+  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../assets/js/course.js?v=1" defer></script>
+  <script src="../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="teleop">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">Docs</a>
+        <a href="../order.html">Order</a>
+        <a href="./" class="active" aria-current="location">Mini Course</a>
+        <a href="../team.html">Team</a>
+        <a class="nav-language" href="../zh/course/teleop.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← Course map</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="Completed lessons"></progress></div>
+      <nav aria-label="Lessons">
+        <a href="system.html" data-href="system"><b>01</b>Systems thinking</a>
+        <a href="grasp.html" data-href="grasp"><b>02</b>Grasp mechanics</a>
+        <a href="drive.html" data-href="drive"><b>03</b>Mechanical design</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>Electronics</a>
+        <a href="control.html" data-href="control"><b>05</b>Embedded control</a>
+        <a href="teleop.html" data-href="teleop" aria-current="page"><b>06</b>Teleoperation</a>
+        <a href="learning.html" data-href="learning"><b>07</b>Imitation learning</a>
+        <a href="policy.html" data-href="policy"><b>08</b>Reinforcement learning</a>
+      </nav>
+      <a class="jump" href="#exercise">Experiment ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">LESSON 06 <span>/</span> Teleoperation <span>·</span> 20 min</p>
+        <h1>Mapping human motion to robot joints</h1>
+        <p class="intro">A camera estimates 21 points on a left hand. MM-Hand has 21 joint angles. Why can’t we copy the numbers across?</p>
+      </header>
+      <figure class="plate"><img src="../assets/course/teleop.svg" width="560" height="298" alt="A keypoint cloud describes where the hand is. A solver must still choose joint angles to reproduce the gesture."><figcaption><b>Fig. 06</b>A keypoint cloud describes where the hand is. A solver must still choose joint angles to reproduce the gesture.</figcaption></figure>
+      <section class="reading" id="part-1"><h2>One demonstration, two different targets</h2>
+        <p>Moving a cup across a table and shifting it between fingertips solve different problems. The arm places the wrist in space. The fingers change the contact pattern around the object. A wrist target specifies position and orientation, while the hand controller needs one target per joint.</p>
+        <p>Forward kinematics maps joint angles to a pose. Inverse kinematics (IK) asks which angles could reach a desired pose. A numerical solver starts from a guess, measures the error and repeatedly adjusts the angles. An analytical solver uses the geometry to compute candidates directly. A reachable point can still have several elbow configurations.</p>
+        <p>In mmhand-agilex-control a PICO controller provides poses for a seven-axis Nero arm. The solver samples the redundant arm angle, solves for elbow and wrist geometry, rejects joint-limit violations and ranks the remaining solutions partly by continuity. A demo mode uses synthetic poses and needs no arm. It does not solve the fingers.</p>
+      </section>
+      <ol class="chain" aria-label="Signal path or calculation">
+        <li><strong>Input</strong><small>RGB / glove</small></li>
+        <li><strong>Observation</strong><small>21 × 3</small></li>
+        <li><strong>Solver</strong><small>SLSQP</small></li>
+        <li><strong>Targets</strong><small>21 angles</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>What should the hand preserve?</h2>
+        <p>The camera or MANUS glove in mmhand-teleop produces 21 points with three coordinates each. Those 63 values describe a shape in space, not 21 motor positions. A thumb on a different hand may be shorter or swivel around a different axis. Copying the human angles can leave an unwanted gap in a pinch.</p>
+        <p>For a ready left hand, the retargeter solves a bounded numerical optimization over 21 robot joint angles. It balances thumb position, finger angles and fingertip vectors. It also uses pad directions when the input provides them. MediaPipe does not, so those terms get zero weight. The last solution initializes the next solve.</p>
+        <p>Try the simplified example below. Suppose candidate A misses by 1 mm but moves 20° from the last position. B misses by 3 mm and moves 5°. With cost = distance in mm + λ × change in degrees, λ sets the price of a sudden move. This teaching cost illustrates a design decision; it is not the repository’s exact objective.</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">Interactive model · illustrative</div>
+        <h2>Trade accuracy for continuity</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>A plausible pose can still drop the object</h2>
+        <p>A solver can minimize a new error for each frame. GeoRT instead trains a neural mapping and predicts joint configurations at inference time. TopoRetarget uses hand and object keypoints to preserve interaction geometry, including where contact should occur. These are research alternatives, not switches in the MM-Hand console.</p>
+        <p>To compare methods, keep the human sequence, robot model and alignment fixed. Inspect fingertip distance, frame-to-frame joint changes and whether contact with the ball is preserved. Without an object observation, a small fingertip error cannot establish that the ball turned. In the live system, ROS 2 carries targets; a smooth virtual hand alone does not confirm physical tracking.</p>
+      </section>
+      <details class="technical" id="detail"><summary>How to separate tracking from control</summary><p>In the tracking environment, python track.py --no-ros starts with ROS output disabled. Compare the left-hand skeleton with the virtual model first. Separately, python run.py --demo in the arm repository supplies synthetic poses. Neither view demonstrates physical movement. Use the linked setup guides for dependencies and supported devices.</p></details>
+      <div class="photos pair">
+        <figure><a class="photo" href="../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" target="_blank" rel="noopener"><img src="../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" alt="One input: the tracked left hand." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>One input: the tracked left hand.</figcaption></figure>
+        <figure><a class="photo" href="../assets/docs/desktop-software/teleop-console-overview.png" target="_blank" rel="noopener"><img src="../assets/docs/desktop-software/teleop-console-overview.png" alt="The tracking console separates human and robot views." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>The tracking console separates human and robot views.</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">Hardware lab 02 / Practice</p>
+        <h2>Preview first, then follow one joint</h2>
+        <ol>
+          <li>With tracking software already installed, start a left-hand preview with ROS output off. Slowly flex the index finger in view of an RGB camera. Compare the input skeleton with the robot view. Without a camera, use the two candidates above and compare scores at λ = 0 and 0.20.</li>
+          <li>Optional hardware: finish the single-joint check in lesson 5 first. Use the desktop guide’s two environments and matching ROS 2 domain. Secure the hand, clear the workspace, keep the ball out and locate STOP. Confirm fresh feedback, calibration, a steady input close to the actual pose and no warnings.</li>
+          <li>Select only the tested joint, choose ENABLE Selected and only then authorize ROS2 INPUT. Make a small input change. Watch ROS2 Target and Current. Press STOP immediately for unexpected motion, lost tracking or stale feedback. Also stop after the test, exit both processes and power off.</li>
+        </ol>
+        <details><summary>Check your reasoning</summary><p>In the example A wins at zero penalty. At 0.20 mm/° the costs are 5 mm for A and 4 mm for B. For the hardware test, a changing target shows that the input arrived; a corresponding measured angle shows that the joint followed.</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>Ask an AI assistant</h2><button type="button" data-copy>Copy prompt</button></div><p>Trace one left-hand frame through the public mmhand-teleop repository. Give the shape, unit and coordinate frame of the observations and joint targets. Which terms are disabled for MediaPipe? Distinguish the solver’s initial guess from its actual loss terms. Cite functions. Do not connect devices or publish commands.</p></aside>
+      <section class="self-check" id="check">
+        <h2>Check your understanding</h2>
+        <p data-storage>Submit both answers to mark this lesson complete. Saved in this browser only.</p>
+        <form>
+<fieldset data-answer="1"><legend><b>1.</b> Why can two similar-looking hands produce different fingertip gaps at the same joint angles?</legend>
+<label><input type="radio" name="q1" value="0" required><span>ROS 2 changes finger lengths.</span></label>
+<label><input type="radio" name="q1" value="1" required><span>Link lengths and joint axes can differ.</span></label>
+<label><input type="radio" name="q1" value="2" required><span>One hand must have fewer observations.</span></label>
+        <p class="explanation" hidden><strong></strong> Fingertip positions depend on the link geometry as well as the joint angles. Retargeting can give proximity more weight than exact angle matching.</p>
+      </fieldset>
+<fieldset data-answer="0"><legend><b>2.</b> The virtual hand moves and the core console receives a new target. Which evidence is still missing for physical tracking?</legend>
+<label><input type="radio" name="q2" value="0" required><span>A fresh measured joint angle moving toward that target</span></label>
+<label><input type="radio" name="q2" value="1" required><span>The number of keypoints in the input</span></label>
+<label><input type="radio" name="q2" value="2" required><span>A higher display frame rate</span></label>
+        <p class="explanation" hidden><strong></strong> The reference and the measured state are separate signals. A live encoder trace is evidence about the physical joint; it still does not establish the pose of the ball.</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">Check answers</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>Sources and further reading</h2>
+        <a href="../docs/desktop-software-guide.html#preview-the-left-hand" target="_blank" rel="noopener">MM-Hand · Left-hand preview and hardware setup ↗</a>
+        <a href="https://github.com/mm-hand/mmhand-teleop" target="_blank" rel="noopener">Camera and glove retargeting ↗</a>
+        <a href="https://github.com/mm-hand/mmhand-agilex-control" target="_blank" rel="noopener">Nero arm IK ↗</a>
+        <a href="https://arxiv.org/abs/2606.16272" target="_blank" rel="noopener">TopoRetarget ↗</a>
+      </section>
+      <nav class="pager" aria-label="Lesson navigation"><a href="control.html">← Embedded control</a><a href="learning.html">Imitation learning →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">Documentation &amp; code ↗</a></footer>
+</body>
+</html>

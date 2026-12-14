@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 298" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <radialGradient id="ambient"><stop stop-color="#173849"/><stop offset="1" stop-color="#0c1521"/></radialGradient>
+  <radialGradient id="globe" cx="35%" cy="26%" r="76%"><stop stop-color="#338782"/><stop offset="1" stop-color="#0a2432"/></radialGradient>
+  <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef7ff"/><stop offset="1" stop-color="#8195ac"/></linearGradient>
+  <pattern id="pitch" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#7494aa" opacity=".4"/></pattern>
+</defs>
+<title>Illustrative pressure cells and a contact signal over time</title>
+<rect width="560" height="298" fill="url(#ambient)"/>
+<rect width="560" height="298" fill="url(#pitch)"/>
+<path d="M15 29v-14h14 M531 15h14v14 M15 269v14h14 M531 283h14v-14" stroke="#5d7289" stroke-width="1.5"/>
+<path d="M69 234V116Q69 54 141 54Q213 54 213 116V234Z" fill="#101d2a" stroke="#e6edf4" stroke-width="2" opacity="1"/>
+<circle cx="112" cy="84" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="84" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="84" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="84" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="102" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="102" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="102" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="102" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="102" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="102" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="120" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="120" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="120" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="120" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="120" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="120" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="138" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="138" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="138" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="138" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="138" r="6" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="138" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="156" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="156" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="156" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="156" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="156" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="156" r="6" fill="#63f5e0" stroke="#63f5e0" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="174" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="174" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="174" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="174" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="174" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="174" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="192" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="192" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="192" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="192" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="192" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="192" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="93" cy="210" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="112" cy="210" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="131" cy="210" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="210" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="210" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<circle cx="188" cy="210" r="6" fill="#405468" stroke="#405468" stroke-width="1" opacity="1"/>
+<path d="M174 104H242L268 78H345" fill="none" stroke="#ffbc70" stroke-width="2.5" opacity="1"/>
+<circle cx="345" cy="78" r="9" fill="#08131e" stroke="#ffbc70" stroke-width="2" opacity="1"/>
+<circle cx="345" cy="78" r="3" fill="#ffbc70" stroke="#ffbc70" stroke-width="1" opacity="1"/>
+<path d="M267 117V223H495 M275 153H496 M275 186H496" fill="none" stroke="#8ca3b8" stroke-width="1" opacity="1" stroke-dasharray="4 6"/>
+<path d="M267 208h50l5 -3 8 5 12 -1 14 -63 23 -13 21 -6 17 2 10 4 13 53 9 20 14 2H495" fill="none" stroke="#63f5e0" stroke-width="3" opacity="1"/>
+<text x="493" y="247" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="18" fill="#e6edf4">t</text>
+<text x="266" y="103" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="18" fill="#e6edf4">F</text>
+<text x="135" y="254" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="16" fill="#8ca3b8">6 × 8</text>
+</svg>

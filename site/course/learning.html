@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>From a demonstration to a neural network | MM-Hand Mini Course</title>
+  <meta name="description" content="Align a recording, map it to LeRobot and take one PyTorch training step.">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/learning.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/learning.html">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../assets/css/course.css?v=1">
+  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../assets/js/course.js?v=1" defer></script>
+  <script src="../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="learning">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">Docs</a>
+        <a href="../order.html">Order</a>
+        <a href="./" class="active" aria-current="location">Mini Course</a>
+        <a href="../team.html">Team</a>
+        <a class="nav-language" href="../zh/course/learning.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← Course map</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="Completed lessons"></progress></div>
+      <nav aria-label="Lessons">
+        <a href="system.html" data-href="system"><b>01</b>Systems thinking</a>
+        <a href="grasp.html" data-href="grasp"><b>02</b>Grasp mechanics</a>
+        <a href="drive.html" data-href="drive"><b>03</b>Mechanical design</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>Electronics</a>
+        <a href="control.html" data-href="control"><b>05</b>Embedded control</a>
+        <a href="teleop.html" data-href="teleop"><b>06</b>Teleoperation</a>
+        <a href="learning.html" data-href="learning" aria-current="page"><b>07</b>Imitation learning</a>
+        <a href="policy.html" data-href="policy"><b>08</b>Reinforcement learning</a>
+      </nav>
+      <a class="jump" href="#exercise">Experiment ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">LESSON 07 <span>/</span> Imitation learning <span>·</span> 20 min</p>
+        <h1>From a demonstration to a neural network</h1>
+        <p class="intro">If a finger joint reads 12° when the operator requests 14°, which angle should an imitation policy predict?</p>
+      </header>
+      <figure class="plate"><img src="../assets/course/learning.svg" width="560" height="298" alt="A dense network combines observations into hidden features and then outputs. Node counts are schematic."><figcaption><b>Fig. 07</b>A dense network combines observations into hidden features and then outputs. Node counts are schematic.</figcaption></figure>
+      <section class="reading" id="part-1"><h2>Pair each decision with what the operator could see</h2>
+        <p>One attempt, from placing the ball to ending the trial, is an episode. The observation includes only information available before the decision, such as the measured joint angle. The action is the requested target, 14°. Predicting the next sensor reading would teach the model how the joint responds instead.</p>
+        <p>One target can persist for many rows in 02_joint_feedback.csv. On a single clock, find the last valid measurement before the target change. Check the command log for the send time. To track the mark on the ball, you also need synchronized images.</p>
+        <p>Converting to LeRobotDataset takes an adapter. Align sampling rates, units and joint order, map measurements to observation.state and targets to action, and preserve timestamps and episode boundaries.</p>
+      </section>
+      <ol class="chain" aria-label="Signal path or calculation">
+        <li><strong>State</strong><small>B × 2</small></li>
+        <li><strong>Linear</strong><small>B × 8</small></li>
+        <li><strong>ReLU</strong><small>max(0, x)</small></li>
+        <li><strong>Target</strong><small>B × 1</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>Train a small network to predict one target</h2>
+        <p>Behavior cloning learns from these pairs. Put the measured joint angle and the angle still to turn into a B × 2 PyTorch tensor, one row per example. A linear layer combines the two inputs into eight values. ReLU sets negative values to zero. A second linear layer produces one target per row, a B × 1 tensor. The weights and biases are the learnable parameters.</p>
+        <p>The interactive example keeps just one parameter: ŷ = wx. For the normalized samples x = [1, 2, 3], y = [0.5, 1, 1.5], averaging the squared errors gives MSE = 14(w − 0.5)²/3. At w = 0 this is (0.25 + 1 + 2.25)/3 = 7/6.</p>
+        <p>Clear old gradients with optimizer.zero_grad(). Backpropagation via loss.backward() gives the slope of the loss, −14/3. With a learning rate of 0.1, the SGD optimizer’s step() subtracts 0.1 times that slope. The new w is 7/15, closer to the exact fit of 0.5.</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">Interactive model · illustrative</div>
+        <h2>One step of gradient descent</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>How long should the hand follow a prediction?</h2>
+        <p>ACT uses a Transformer to predict a chunk of actions. At 20 Hz, four targets cover 0.2 seconds. If the ball starts slipping, executing only the first two before looking again lets the policy adjust after 0.1 seconds instead.</p>
+        <p>Split whole episodes into training, validation and test sets. Fit the weights on training episodes and choose the model on validation episodes. Splitting adjacent frames can put nearly identical examples in both. On held-out tests, measure target error. Then test in closed-loop simulation from new starting poses: a small error can change the next observation and lead to a dropped ball.</p>
+      </section>
+      <details class="technical" id="detail"><summary>Try the update in PyTorch · CPU</summary><p>Run this in a Python environment with PyTorch. Expect w ≈ 0.46667 and loss ≈ 0.00519 after one step. This scalar model checks the update rule, not a deployable controller.</p><pre tabindex="0"><code>import torch
+
+x = torch.tensor([1., 2., 3.])
+y = torch.tensor([0.5, 1., 1.5])
+w = torch.nn.Parameter(torch.tensor(0.))
+opt = torch.optim.SGD([w], lr=0.1)
+opt.zero_grad()
+loss = ((w * x - y) ** 2).mean()
+loss.backward()
+opt.step()
+print(w.item(), ((w * x - y) ** 2).mean().item())</code></pre></details>
+      <div class="photos">
+        <figure><a class="photo" href="../assets/docs/desktop-software/core-save-data-scope.png" target="_blank" rel="noopener"><img src="../assets/docs/desktop-software/core-save-data-scope.png" alt="The recording dialog selects the CSV tables. A stream name alone does not tell you its sampling rate." loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>The recording dialog selects the CSV tables. A stream name alone does not tell you its sampling rate.</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">Hardware lab 03 / Practice</p>
+        <h2>Record one unloaded joint movement and check the timeline</h2>
+        <ol>
+          <li>Without hardware, skip to step 3. Use only a hand with verified calibration, a secured palm, clear travel, no warnings, a READY joint and live feedback. Locate ■ STOP. In the core console, choose Stop Recording → Save Data, select 02_joint_feedback, then Start Recording.</li>
+          <li>Follow section 1.3 of the desktop guide. In Feedback Control select one joint and click ENABLE Selected. Check for ENABLED, FEEDBACK and a steady pose. Enter a target close to Current within Min/Max and click that row’s Send. Press ■ STOP at the end or immediately if anything looks wrong. Click Stop Recording to finalize the files. Check Settings → Diagnostics for the operation history, then shut down as directed in the guide.</li>
+          <li>In the recording’s 02_joint_feedback.csv, use valid rows near the command. Read J20_target_deg and J20_current_deg against p4_time_ms, replacing J20 with your joint ID. Mark the target change and first clear response above baseline noise. Or use these examples (relative ms, measured °, target °): (0, 12, 12), (20, 12, 14), (40, 13.2, 14).</li>
+        </ol>
+        <details><summary>Check your reasoning</summary><p>Use the file or the example. Plot → Curves shows both angles live; avoid Replay, which can move the hand. The example first shows the new target at 20 ms and a measured change at 40 ms. This 20 ms sample gap is not a precise motor latency measurement.</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>Ask an AI assistant</h2><button type="button" data-copy>Copy prompt</button></div><p>Write a minimal offline PyTorch CPU example for ŷ = wx without a bias. Use x = [1, 2, 3], y = [0.5, 1, 1.5], w = 0 and one full-batch SGD step at 0.1. Print tensor shapes, the gradient, and w and MSE before and after the step. Check the numbers by hand. Do not read files or connect to hardware.</p></aside>
+      <section class="self-check" id="check">
+        <h2>Check your understanding</h2>
+        <p data-storage>Submit both answers to mark this lesson complete. Saved in this browser only.</p>
+        <form>
+<fieldset data-answer="1"><legend><b>1.</b> For the new command in the example, which pair uses a measurement strictly before the target change?</legend>
+<label><input type="radio" name="q1" value="0" required><span>13.2° at 40 ms → 14°</span></label>
+<label><input type="radio" name="q1" value="1" required><span>12° at 0 ms → 14°</span></label>
+<label><input type="radio" name="q1" value="2" required><span>12° at 0 ms → 13.2°</span></label>
+        <p class="explanation" hidden><strong></strong> The last earlier sample is at 0 ms. The target changes to 14°; 13.2° is a later response, unavailable at decision time and not the requested angle.</p>
+      </fieldset>
+<fieldset data-answer="2"><legend><b>2.</b> After loss.backward(), w.grad is −14/3 but w is still zero. What updates w?</legend>
+<label><input type="radio" name="q2" value="0" required><span>Run the forward pass again</span></label>
+<label><input type="radio" name="q2" value="1" required><span>Call optimizer.zero_grad()</span></label>
+<label><input type="radio" name="q2" value="2" required><span>Call optimizer.step()</span></label>
+        <p class="explanation" hidden><strong></strong> Backpropagation computes the gradient. The optimizer uses it to update the parameter. Clearing the gradient first would discard the information needed for this step.</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">Check answers</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>Sources and further reading</h2>
+        <a href="../docs/desktop-software-guide.html#recording-and-diagnostics" target="_blank" rel="noopener">MM-Hand: recording and diagnostics ↗</a>
+        <a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html" target="_blank" rel="noopener">PyTorch: optimizing model parameters ↗</a>
+        <a href="https://huggingface.co/docs/lerobot/main/en/lerobot-dataset-v3" target="_blank" rel="noopener">LeRobotDataset v3 ↗</a>
+        <a href="https://huggingface.co/docs/lerobot/main/en/act" target="_blank" rel="noopener">LeRobot: action chunking with ACT ↗</a>
+      </section>
+      <nav class="pager" aria-label="Lesson navigation"><a href="teleop.html">← Teleoperation</a><a href="policy.html">Reinforcement learning →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">Documentation &amp; code ↗</a></footer>
+</body>
+</html>

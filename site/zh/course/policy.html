@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>在仿真中学会转球 | MM-Hand Mini Course</title>
+  <meta name="description" content="用 MuJoCo 定义任务，理解 PPO，检验策略是否真的完成目标。">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/policy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/policy.html">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/course.js?v=1" defer></script>
+  <script src="../../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="policy">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">文档</a>
+        <a href="../order.html">订购</a>
+        <a href="./" class="active" aria-current="location">迷你课程</a>
+        <a href="../team.html">团队</a>
+        <a class="nav-language" href="../../course/policy.html" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← 课程地图</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="已完成课程"></progress></div>
+      <nav aria-label="课程目录">
+        <a href="system.html" data-href="system"><b>01</b>系统视角</a>
+        <a href="grasp.html" data-href="grasp"><b>02</b>抓取力学</a>
+        <a href="drive.html" data-href="drive"><b>03</b>机械设计</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>感知与电路</a>
+        <a href="control.html" data-href="control"><b>05</b>嵌入式控制</a>
+        <a href="teleop.html" data-href="teleop"><b>06</b>遥操作</a>
+        <a href="learning.html" data-href="learning"><b>07</b>模仿学习</a>
+        <a href="policy.html" data-href="policy" aria-current="page"><b>08</b>强化学习</a>
+      </nav>
+      <a class="jump" href="#exercise">实践练习 ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">第 08 讲 <span>/</span> 强化学习 <span>·</span> 20 分钟</p>
+        <h1>在仿真中学会转球</h1>
+        <p class="intro">仿真里手指已经张开，球却还悬在原地转，会不会是模型根本不允许球掉下来？</p>
+      </header>
+      <figure class="plate"><img src="../../assets/course/policy.svg" width="560" height="298" alt="偏离转轴的标记让转动可见。测量时以手掌为参照，而非以相机为参照。"><figcaption><b>Fig. 08</b>偏离转轴的标记让转动可见。测量时以手掌为参照，而非以相机为参照。</figcaption></figure>
+      <section class="reading" id="part-1"><h2>先搭一个能掉球的场景</h2>
+        <p>把 MM-Hand 的 URDF 导入 MuJoCo，先核对关节轴、限位、质量和惯量。再用 MuJoCo 的模型格式 MJCF 固定手掌，补上指尖碰撞体和位置执行器，给带标记的小球设置自由关节 freejoint。若用球心处的球关节 ball 把球连到世界坐标系，球能转，球心却不能平移。</p>
+        <p>先张开手指，确认下方没有支撑时球会在重力下落。再检查接触：法向力指向球心，切向摩擦力能产生转矩。摩擦太小，指尖动了却可能只在球面上打滑。假设物理步长为 2 ms，每条指令保持 10 步，控制周期就是 20 ms。</p>
+      </section>
+      <ol class="chain" aria-label="信号或计算路径">
+        <li><strong>观察</strong><small>关节、转角、触觉</small></li>
+        <li><strong>策略</strong><small>Δq</small></li>
+        <li><strong>物理仿真</strong><small>10 × 2 ms</small></li>
+        <li><strong>奖励</strong><small>目标误差的减少</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>用奖励引导动作，另定成败标准</h2>
+        <p>强化学习根据累计奖励调整策略，无需逐步标注目标角。这里，策略观察关节角、接触信号和球面标记朝向，输出限幅后的关节目标角增量。以初始姿态为零，记球相对手掌绕指定轴的有符号转角为 θ，目标误差 e = |90° − θ|。</p>
+        <p>若按累计转动量给分，70° → 90° → 70° 来回一次就能赚 40°。改为奖励误差的减少量，两步分别得 +20 和 −20，净进展为零。球心跌破预设高度就判掉球，扣分并立即终止；否则运行到规定时刻。全程未掉球且末角在 80° 至 100° 之间才成功，含两个端点。</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">交互模型 · 教学示意</div>
+        <h2>给三条转球轨迹评分</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>PPO 如何改变下一次尝试</h2>
+        <p>近端策略优化（PPO）先用当前策略采集轨迹。价值网络估计未来累计回报。某个动作表现好于预期，优势为正，更新就倾向于让它更常出现。PPO-Clip 比较新旧策略下该动作的概率密度。若裁剪系数为 0.2，对正优势样本，密度比超过 1.2 的部分不再增加收益。这里裁剪的不是关节角。</p>
+        <p>从仿真迁移到实物（Sim2Real）时，可在训练中随机改变摩擦、球质量和观测延迟。固定策略后，用未见过的初始姿态和参数组合，与固定动作序列做同条件对照。各组都用全部尝试作分母，报告成功率和掉球率。这样能看出策略对什么敏感，实物表现还需另测。</p>
+      </section>
+      <details class="technical" id="detail"><summary>最小 MuJoCo 验证</summary><p>在安装了 mujoco 的 Python 环境中先让球自由下落 0.1 秒，再添加手指模型。球心应从 0.20 m 降至约 0.15 m。如果球心被固定在空间中，策略即使没抓住球也可能看起来成功。</p><pre tabindex="0"><code>import mujoco as mj
+
+xml = &quot;&quot;&quot;&lt;mujoco&gt;
+  &lt;option timestep=&quot;0.002&quot; gravity=&quot;0 0 -9.81&quot;/&gt;
+  &lt;worldbody&gt;
+    &lt;body pos=&quot;0 0 0.2&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;sphere&quot; size=&quot;0.03&quot; mass=&quot;0.04&quot;/&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;&quot;&quot;&quot;
+model = mj.MjModel.from_xml_string(xml)
+data = mj.MjData(model)
+for _ in range(50):
+    mj.mj_step(model, data)
+print(data.qpos[2])</code></pre></details>
+      <div class="photos pair">
+        <figure><a class="photo" href="../../assets/images/assembly-finger.png" target="_blank" rel="noopener"><img src="../../assets/images/assembly-finger.png" alt="打印零件决定实物外形。" loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>打印零件决定实物外形。</figcaption></figure>
+        <figure><a class="photo" href="../../assets/docs/desktop-software/core-plot-hand.png" target="_blank" rel="noopener"><img src="../../assets/docs/desktop-software/core-plot-hand.png" alt="姿态预览显示几何关系，并不模拟接触动力学。图为 MM-Hand 控制台，不是 MuJoCo。" loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>姿态预览显示几何关系，并不模拟接触动力学。图为 MM-Hand 控制台，不是 MuJoCo。</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">策略评测 / 练习</p>
+        <h2>用最后一步补偿少转的角度</h2>
+        <ol>
+          <li>逐条读图中三条示意轨迹，列出末角、目标绝对误差、是否曾掉球和判定结果。即使中途经过 90°，也要读到最后。图中轨迹不是实测结果。</li>
+          <li>另做一个不掉球的纸上模拟。从 θ = 0° 开始，每步更新 θ ← θ + ku。这里 u 是想让球转过的角度，不是关节指令。依次输入 [30°, 30°, 30°, 0°]，响应系数 k 分别取 1 和 0.8。</li>
+          <li>保持四步预算和每步 30° 的上限，只把最后一步的请求改为剩余角度 90° − θ。重算两组末角。若最后一步标记为掉球，结果又该怎么判？</li>
+        </ol>
+        <details><summary>查看参考判断</summary><p>不用设备或仿真软件也能复核。固定序列的末角分别为 90°、72°。当 k = 0.8，最后一步请求 18°，实际增加 14.4°，末角为 86.4°。反馈方案两组都达标，但只要掉球就判失败。</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>向 AI 追问</h2><button type="button" data-copy>复制提示词</button></div><p>用 Python 的 mujoco 包写一个独立离线脚本，内嵌两份 MJCF。球心初始高度 0.20 m，初速为零，无地面，竖直重力加速度 −9.81 m/s²。比较 freejoint 和把球心固定在世界坐标系的 ball 关节。步长 0.002 s，调用 mj_step 50 次，再调用 mj_forward。打印两种球心高度，与自由落体手算值对照。未运行的结果请标为估算。不加载手模型，不训练，不连硬件。</p></aside>
+      <section class="self-check" id="check">
+        <h2>课后自测</h2>
+        <p data-storage>答完两题并提交即完成本讲。进度只保存在当前浏览器。</p>
+        <form>
+<fieldset data-answer="0"><legend><b>1.</b> 两次都没掉球。甲曾到 90°，结束时为 78°；乙结束时为 100°。谁达标？</legend>
+<label><input type="radio" name="q1" value="0" required><span>仅乙</span></label>
+<label><input type="radio" name="q1" value="1" required><span>仅甲</span></label>
+<label><input type="radio" name="q1" value="2" required><span>两者都达标</span></label>
+        <p class="explanation" hidden><strong></strong> 甲的末角误差为 12°。乙恰好差 10°，在容差边界上，计为成功。中途经过目标不决定结果。</p>
+      </fieldset>
+<fieldset data-answer="1"><legend><b>2.</b> 某个 PPO-Clip 样本的优势为 +2，新旧策略的概率密度比为 1.4，裁剪系数为 0.2。这个样本对裁剪后策略目标的贡献是多少？</legend>
+<label><input type="radio" name="q2" value="0" required><span>2.8</span></label>
+<label><input type="radio" name="q2" value="1" required><span>2.4</span></label>
+<label><input type="radio" name="q2" value="2" required><span>1.2</span></label>
+        <p class="explanation" hidden><strong></strong> 优势为正，取实际密度比和 1 + 0.2 中较小的值，再乘优势：1.2 × 2 = 2.4。实际密度比仍可能超过 1.2。</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">提交答案</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>参考资料与延伸阅读</h2>
+        <a href="https://mujoco.readthedocs.io/en/stable/modeling.html#curdf" target="_blank" rel="noopener">MuJoCo：建模与 URDF ↗</a>
+        <a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-joint" target="_blank" rel="noopener">MuJoCo：关节类型 ↗</a>
+        <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html#key-equations" target="_blank" rel="noopener">Spinning Up：PPO-Clip ↗</a>
+        <a href="https://arxiv.org/abs/1808.00177" target="_blank" rel="noopener">Shadow Hand 的仿真迁移研究 ↗</a>
+      </section>
+      <nav class="pager" aria-label="讲次导航"><a href="learning.html">← 模仿学习</a><a href="./">课程地图 →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">文档与代码 ↗</a></footer>
+</body>
+</html>

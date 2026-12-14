@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>从抓稳到手内操作 | MM-Hand Mini Course</title>
+  <meta name="description" content="对比两指夹爪和多指手，估算摩擦余量，分析接触切换。">
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/grasp.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/grasp.html">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/course.js?v=1" defer></script>
+  <script src="../../assets/js/course-labs.js?v=1" defer></script>
+</head>
+<body class="course" data-lesson="grasp">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">文档</a>
+        <a href="../order.html">订购</a>
+        <a href="./" class="active" aria-current="location">迷你课程</a>
+        <a href="../team.html">团队</a>
+        <a class="nav-language" href="../../course/grasp.html" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell lesson-shell">
+    <aside class="rail">
+      <a class="back-map" href="./">← 课程地图</a>
+      <div class="progress"><span class="progress-count" data-total>0 / 8</span><progress max="8" value="0" aria-label="已完成课程"></progress></div>
+      <nav aria-label="课程目录">
+        <a href="system.html" data-href="system"><b>01</b>系统视角</a>
+        <a href="grasp.html" data-href="grasp" aria-current="page"><b>02</b>抓取力学</a>
+        <a href="drive.html" data-href="drive"><b>03</b>机械设计</a>
+        <a href="sensing.html" data-href="sensing"><b>04</b>感知与电路</a>
+        <a href="control.html" data-href="control"><b>05</b>嵌入式控制</a>
+        <a href="teleop.html" data-href="teleop"><b>06</b>遥操作</a>
+        <a href="learning.html" data-href="learning"><b>07</b>模仿学习</a>
+        <a href="policy.html" data-href="policy"><b>08</b>强化学习</a>
+      </nav>
+      <a class="jump" href="#exercise">实践练习 ↓</a>
+    </aside>
+    <article class="lesson">
+      <header class="lesson-header">
+        <p class="micro">第 02 讲 <span>/</span> 抓取力学 <span>·</span> 20 分钟</p>
+        <h1>从抓稳到手内操作</h1>
+        <p class="intro">拿起一把螺丝刀，和不放下它就把握持位置调到合适的地方，是两个不同的问题。哪一步改变了工具相对手掌的姿态？</p>
+      </header>
+      <figure class="plate"><img src="../../assets/course/grasp.svg" width="560" height="298" alt="法向力 N 穿过球心，方向相反的切向力 Fₜ 形成力偶，带动球转动。"><figcaption><b>Fig. 02</b>法向力 N 穿过球心，方向相反的切向力 Fₜ 形成力偶，带动球转动。</figcaption></figure>
+      <section class="reading" id="part-1"><h2>要抓得稳，接触点得做什么？</h2>
+        <p>平行夹爪搬运纸盒时，希望纸盒相对夹爪静止。夹在两个平面上，向内的力互相抵消，摩擦力托住重量。换成上窄下宽的曲面瓶身，两个接触点的法向力可能一起把瓶子挤出去。夹持位置只移动几毫米，重力相对抓取点产生的力矩也可能改变。</p>
+        <p>先做一个简化模型：两个竖直平面分别用大小为 N 的法向力夹紧物体。静摩擦系数为 μ，每个接触点最多提供 μN 的切向力。质量为 m、重心居中的物体，竖直支撑力上限就是 2μN。若它小于重力 mg，物体会下滑。反过来，即使通过这项检查，也不能排除物体会转动。</p>
+      </section>
+      <ol class="chain" aria-label="信号或计算路径">
+        <li><strong>夹持</strong><small>每侧 N</small></li>
+        <li><strong>摩擦</strong><small>每侧 ≤ μN</small></li>
+        <li><strong>竖直负载</strong><small>mg</small></li>
+        <li><strong>判断</strong><small>2μN ≥ mg？</small></li>
+      </ol>
+      <section class="reading" id="part-2"><h2>想让物体动，哪些接触要保持？</h2>
+        <p>台钳能夹紧球，却不容易让球原地滚动。手内操作要求物体相对手掌改变位姿。把笔沿手指下移到书写位置，是平移；让球面标记原地转过一个角度，是旋转。手指与物体之间可以保持黏着、滚动、滑动，也可以短暂脱离再接触。</p>
+        <p>想象两根手指按住球的两侧。沿球心相向挤压，不能直接产生绕球心的转矩。若在两侧施加方向相反的切向力，合力可以抵消，力矩却能叠加。某根手指快到行程末端时，第三根手指可以先接过支撑任务，让它换个位置再接触。真实抓取还要在承重和转动之间分配有限的摩擦力。</p>
+      </section>
+      <section id="model" class="model-lab" hidden>
+        <div class="micro">交互模型 · 教学示意</div>
+        <h2>两指夹持的摩擦余量</h2>
+        <div data-interactive></div>
+      </section>
+      <section class="reading" id="part-3"><h2>什么时候多几根手指值得？</h2>
+        <p>流水线上搬运一千个相同的瓶子，配上专用指垫的夹爪可能更合适。借助桌沿、第二只机械臂或主动滚轮，两指夹爪也能完成部分手内操作。家庭里却可能刚拿完曲面瓶，接着就要换钥匙、用工具。频繁换夹具、找支点或重新抓取会增加时间和场地要求。</p>
+        <p>MM-Hand 的对掌拇指和能独立运动的手指，给了系统更多布置和重新分配接触点的办法。代价是更多执行器、传感器和控制难题。要比较两套方案，可以用相同的一组物体，统计成功率、换握次数、掉落次数和耗时，而不只看手指数量。</p>
+      </section>
+      <details class="technical" id="detail"><summary>摩擦锥表示什么？</summary><p>先画出接触处指向物体内部的法线。简化点接触不滑动时，切向力大小最多是法向力的 μ 倍，合力方向位于以法线为轴、半角为 arctan μ 的锥体内。μ = 0.40 时，半角约 22°。曲面上不同位置的法线不同，所以换一对接触点，结论可能就变了。</p></details>
+      <div class="photos pair">
+        <figure><a class="photo" href="../../assets/images/gesture-06.jpg" target="_blank" rel="noopener"><img src="../../assets/images/gesture-06.jpg" alt="多个手指沿曲面分布。" loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>多个手指沿曲面分布。</figcaption></figure>
+        <figure><a class="photo" href="../../assets/images/gesture-08.jpg" target="_blank" rel="noopener"><img src="../../assets/images/gesture-08.jpg" alt="工具握柄还需要抵抗扭转。" loading="lazy"><span aria-hidden="true">↗</span></a><figcaption>工具握柄还需要抵抗扭转。</figcaption></figure>
+      </div>
+      <section class="exercise" id="exercise">
+        <p class="micro">接触力学 / 练习</p>
+        <h2>估算两指夹持的摩擦余量</h2>
+        <ol>
+          <li>物体质量为 200 g，取 g = 9.81 m/s²。在图中设 μ = 0.40、每侧 N = 3 N，判断单看重力是否会下滑。</li>
+          <li>保持物体和夹持力不变，把 μ 降到 0.20。找出这个理想模型中每侧至少要施加多大的法向力。</li>
+          <li>假设重心又水平偏移了 20 mm，画出重力产生的力矩。判断只做竖直方向的受力检查够不够。</li>
+        </ol>
+        <details><summary>查看参考判断</summary><p>原先的摩擦上限 2.40 N 大于重力 1.96 N。μ 降至 0.20 后，不计安全余量，每侧也需要约 4.91 N。重心偏移又带来约 0.039 N·m 的力矩，这不在竖直力检查之内。</p></details>
+      </section>
+
+      <aside class="ask" id="ask"><div><h2>向 AI 追问</h2><button type="button" data-copy>复制提示词</button></div><p>比较平行夹爪和 MM-Hand 拿起曲面瓶、再保持手腕不动调整瓶身朝向的方案。请画出接触点，写明对摩擦和接触形式的假设，给出一个两指足够的条件，再设计一项可能推翻你建议的测试。</p></aside>
+      <section class="self-check" id="check">
+        <h2>课后自测</h2>
+        <p data-storage>答完两题并提交即完成本讲。进度只保存在当前浏览器。</p>
+        <form>
+<fieldset data-answer="0"><legend><b>1.</b> 两个竖直指垫夹住 200 g 物体，每侧法向力 3 N，μ = 0.20。最大竖直摩擦力的总和是多少？</legend>
+<label><input type="radio" name="q1" value="0" required><span>1.2 N</span></label>
+<label><input type="radio" name="q1" value="1" required><span>3.0 N</span></label>
+<label><input type="radio" name="q1" value="2" required><span>6.0 N</span></label>
+        <p class="explanation" hidden><strong></strong> 每侧最多提供 0.20 × 3 = 0.6 N。两侧合计仍小于物体重力，这个理想夹持无法把物体托住。</p>
+      </fieldset>
+<fieldset data-answer="1"><legend><b>2.</b> 哪一段动作能直接说明发生了手内操作？</legend>
+<label><input type="radio" name="q2" value="0" required><span>机械臂保持原来的握姿搬运纸盒</span></label>
+<label><input type="radio" name="q2" value="1" required><span>掌心不动，笔沿手指滑到书写位置</span></label>
+<label><input type="radio" name="q2" value="2" required><span>手腕转动，物体和手掌一起转</span></label>
+        <p class="explanation" hidden><strong></strong> 第二种情况下笔相对手掌移动了。另两种改变的是手与物体整体的位姿。</p>
+      </fieldset>
+          <div class="actions"><button type="submit" class="start">提交答案</button><output aria-live="polite"></output></div>
+        </form>
+      </section>
+      <section class="refs" id="further"><h2>参考资料与延伸阅读</h2>
+        <a href="https://manipulation.csail.mit.edu/clutter.html" target="_blank" rel="noopener">MIT · 抓取点选择与接触力 ↗</a>
+        <a href="https://dex-manipulation.github.io/icra2026/" target="_blank" rel="noopener">ICRA · 多指手灵巧操作 ↗</a>
+        <a href="../#gesture-gallery" target="_blank" rel="noopener">MM-Hand · 抓取图集 ↗</a>
+      </section>
+      <nav class="pager" aria-label="讲次导航"><a href="system.html">← 系统视角</a><a href="drive.html">机械设计 →</a></nav>
+    </article>
+  </main>
+  <footer class="course-foot site-shell"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">文档与代码 ↗</a></footer>
+</body>
+</html>
