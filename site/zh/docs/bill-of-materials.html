@@ -1,91 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050509">
-  <meta name="description" content="一只手买什么、多少钱、在哪买。表中价格为中国采购价。">
-  <title>物料清单 | MM-Hand</title>
-  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/bill-of-materials.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/bill-of-materials.html">
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=site-i18n-modular-exploded">
-  <link rel="stylesheet" href="../../assets/css/docs.css?v=site-i18n-bom">
-  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../assets/js/docs.js?v=site-i18n" defer></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#050509" name="theme-color"/>
+<meta content="一只手买什么、多少钱、在哪买。表中价格为中国采购价。" name="description"/>
+<title>物料清单 | MM-Hand</title>
+<link href="https://mm-hand.github.io/docs/bill-of-materials.html" hreflang="en" rel="alternate"/>
+<link href="https://mm-hand.github.io/zh/docs/bill-of-materials.html" hreflang="zh-CN" rel="alternate"/>
+<link href="../../assets/css/styles.css?v=site-i18n-modular-exploded" rel="stylesheet"/>
+<link href="../../assets/css/docs.css?v=site-i18n-bom-notes" rel="stylesheet"/>
+<script defer="" src="../../assets/js/main-v3.js?v=site-i18n"></script>
+<script defer="" src="../../assets/js/docs.js?v=site-i18n"></script>
 </head>
 <body class="docs-page">
-  <a class="docs-skip-link" href="#guide">跳到正文</a>
-  <header class="site-header">
-    <nav class="site-nav site-shell" aria-label="主导航">
-      <div class="site-brands">
-        <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab 主页">
-          <img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
-        </a>
-        <a class="site-logo" href="https://www.slai.edu.cn/" aria-label="深圳河套学院官网">
-          <img class="site-logo-image" src="../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院">
-        </a>
-      </div>
-      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
-      <div class="nav-links" data-nav-links>
-        <a href="../">MM-Hand</a>
-        <a class="active" href="../doc.html">文档</a>
-        <a href="../#contact">联系</a>
-        <a href="../order.html">订购</a>
-        <a href="../team.html">团队</a>
-        <a class="nav-language" href="../../docs/bill-of-materials.html" hreflang="en" lang="en" data-lang-switch>English</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="site-shell docs-layout">
-    <details class="docs-toc">
-      <summary>本页目录</summary>
-      <nav aria-label="本页目录">
-          <ol role="list">
-            <li><a href="#cost-breakdown"><span class="docs-number">1</span> <span>成本构成</span></a></li>
-            <li><a href="#fasteners-and-pins"><span class="docs-number">2</span> <span>紧固件与销钉</span></a></li>
-            <li><a href="#bearings-and-tendon-hardware"><span class="docs-number">3</span> <span>轴承与腱绳五金</span></a></li>
-            <li><a href="#actuation-and-tactile-sensors"><span class="docs-number">4</span> <span>驱动与触觉传感器</span></a></li>
-            <li><a href="#return-springs"><span class="docs-number">5</span> <span>回位弹簧</span></a></li>
-            <li><a href="#electronics-and-cables"><span class="docs-number">6</span> <span>电子与线缆</span></a></li>
-            <li><a href="#structure-print-and-skinning"><span class="docs-number">7</span> <span>结构、打印与蒙皮</span></a></li>
-            <li><a href="#sec-8"><span class="docs-number">8</span> <span>采购说明</span></a></li>
-          </ol>
-      </nav>
-    </details>
-
-    <article class="docs-article" aria-labelledby="guide">
-      <header>
-      <a class="docs-back" href="../doc.html">← 全部文档</a>
-        <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">物料清单</span></h1>
-      </header>
-
-      <p><strong>一只手的基础成本估算：¥9,259.30 / $1,388.06。</strong></p>
-
-
-      <aside class="docs-note"><p><strong>表里的价格都是中国采购价。</strong> 单价和小计以人民币计，来源是国内的渠道：天猫、淘宝、嘉立创、立创商城。美元列只是按上面的汇率折算出来做预算参考，不是境外报价。</p>
-</aside>
-
-      <p>价格来自记录下来的商品页和报价单，汇率按 <code>1 CNY = 0.14991 USD</code>（2026-12-04）。整包和批量价格已经摊到单只手上。</p>
-
-
-      <p>表中金额按单手用量估算，实际下单还要考虑整包装、运费、税费和渠道差价。</p>
-
-
-      <aside class="docs-note"><p><strong>价格怎么算的：</strong> 每行小计用未四舍五入的单价乘数量，再取到分。分类小计和总计是把表里显示的小计加起来。</p>
-</aside>
-
-      <p><strong>怎么用这张表：</strong> 每一类先看数量，再看规格。规格里的型号对不上就别替换，尤其是轴承、磁铁和舵机。</p>
-
-
-      <hr>
-
-
-      <p>「中国购买链接」直接指向天猫、淘宝、嘉立创或立创商城的商品页，点开就能下单。「国际购买链接」区分商品页、替代品、待核对及定制／询价，标为「待核对」的不保证能直接替换。库存、起订量、运费和税费请按收货地核对；表中金额仍是中国采购估算。</p>
-
-      <h2 id="cost-breakdown" tabindex="-1"><span class="docs-number">1</span> 成本构成</h2>
-
-      <div class="docs-table-wrap"><table class="docs-table">
+<a class="docs-skip-link" href="#guide">跳到正文</a>
+<header class="site-header">
+<nav aria-label="主导航" class="site-nav site-shell">
+<div class="site-brands">
+<a aria-label="HKU MMLab 主页" class="site-logo" href="https://mmlab.hk/">
+<img alt="HKU MMLAB" class="site-logo-image" height="636" src="../../assets/images/mmlab-logo-white.png" width="2138"/>
+</a>
+<a aria-label="深圳河套学院官网" class="site-logo" href="https://www.slai.edu.cn/">
+<img alt="深圳河套学院" class="site-logo-image" height="42" src="../../assets/images/slai-logo-zh-white.svg" width="174"/>
+</a>
+</div>
+<button aria-expanded="false" aria-label="打开导航" class="menu-toggle" data-menu-toggle="" type="button"><span></span><span></span></button>
+<div class="nav-links" data-nav-links="">
+<a href="../">MM-Hand</a>
+<a class="active" href="../doc.html">文档</a>
+<a href="../#contact">联系</a>
+<a href="../order.html">订购</a>
+<a href="../team.html">团队</a>
+<a class="nav-language" data-lang-switch="" href="../../docs/bill-of-materials.html" hreflang="en" lang="en">English</a>
+</div>
+</nav>
+</header>
+<main class="site-shell docs-layout">
+<details class="docs-toc">
+<summary>本页目录</summary>
+<nav aria-label="本页目录">
+<ol role="list">
+<li><a href="#cost-breakdown"><span class="docs-number">1</span> <span>成本构成</span></a></li>
+<li><a href="#fasteners-and-pins"><span class="docs-number">2</span> <span>紧固件与销钉</span></a></li>
+<li><a href="#bearings-and-tendon-hardware"><span class="docs-number">3</span> <span>轴承与腱绳五金</span></a></li>
+<li><a href="#actuation-and-tactile-sensors"><span class="docs-number">4</span> <span>驱动与触觉传感器</span></a></li>
+<li><a href="#return-springs"><span class="docs-number">5</span> <span>回位弹簧</span></a></li>
+<li><a href="#electronics-and-cables"><span class="docs-number">6</span> <span>电子与线缆</span></a></li>
+<li><a href="#structure-print-and-skinning"><span class="docs-number">7</span> <span>结构、打印与蒙皮</span></a></li>
+</ol>
+</nav>
+</details>
+<article aria-labelledby="guide" class="docs-article">
+<header>
+<a class="docs-back" href="../doc.html">← 全部文档</a>
+<h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">物料清单</span></h1>
+</header>
+<p>一只手的基础成本估算：¥9,224.91 / $1,382.90。</p><p>表中价格均为中国采购价（人民币）。美元仅供预算参考，按 1 CNY = 0.14991 USD（2026-12-04）折算。</p><aside class="docs-note"><p><strong>国际购买链接仅为我们找到的类似替代，尚未经过验证。</strong>下单前请核对规格、库存、运费和税费。</p></aside><h2 id="cost-breakdown" tabindex="-1"><span class="docs-number">1</span> 成本构成</h2>
+<div class="docs-table-wrap"><table class="docs-table">
 <thead>
 <tr>
 <th>类别</th>
@@ -99,18 +72,18 @@
 <td>触觉传感器</td>
 <td style="text-align: right;">¥3,435.00</td>
 <td style="text-align: right;">$514.94</td>
-<td style="text-align: right;">37.1%</td>
+<td style="text-align: right;">37.2%</td>
 </tr>
 <tr>
 <td>驱动</td>
-<td style="text-align: right;">¥3,202.20</td>
-<td style="text-align: right;">$480.04</td>
-<td style="text-align: right;">34.6%</td>
+<td style="text-align: right;">¥3,172.50</td>
+<td style="text-align: right;">$475.59</td>
+<td style="text-align: right;">34.4%</td>
 </tr>
 <tr>
 <td>电子与线缆</td>
-<td style="text-align: right;">¥2,196.49</td>
-<td style="text-align: right;">$329.26</td>
+<td style="text-align: right;">¥2,187.49</td>
+<td style="text-align: right;">$327.91</td>
 <td style="text-align: right;">23.7%</td>
 </tr>
 <tr>
@@ -133,667 +106,595 @@
 </tr>
 <tr>
 <td>紧固件与销钉</td>
-<td style="text-align: right;">¥6.50</td>
-<td style="text-align: right;">$0.99</td>
+<td style="text-align: right;">¥10.81</td>
+<td style="text-align: right;">$1.63</td>
 <td style="text-align: right;">0.1%</td>
 </tr>
 <tr>
 <td><strong>合计</strong></td>
-<td style="text-align: right;"><strong>¥9,259.30</strong></td>
-<td style="text-align: right;"><strong>$1,388.06</strong></td>
+<td style="text-align: right;"><strong>¥9,224.91</strong></td>
+<td style="text-align: right;"><strong>$1,382.90</strong></td>
 <td style="text-align: right;"><strong>100%</strong></td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <figure class="docs-figure"><img src="../../assets/docs/bom/images/cost-breakdown.png?v=c19b14f0" width="720" height="450" alt="一只手的基础成本构成饼图。" loading="lazy" decoding="async"><figcaption>图 1. 一只手的基础成本构成，按人民币占比。</figcaption></figure>
-
-      <p>下面每类表的单价和小计只列人民币，方便国内下单。美元单价见英文原表。</p>
-
-
-      <hr>
-
-
-      <h2 id="fasteners-and-pins" tabindex="-1"><span class="docs-number">2</span> 紧固件与销钉</h2>
-
-      <p>未定价零件暂未计入总价。</p>
-
-      <p class="bom-scroll-hint">屏幕较窄时，可横向滑动表格查看其余列。</p>
-
-      <div class="docs-table-wrap" role="region" aria-labelledby="fasteners-and-pins" tabindex="0"><table class="docs-table bom-table">
+<figure class="docs-figure"><img alt="一只手的基础成本构成饼图。" decoding="async" height="450" loading="lazy" src="../../assets/docs/bom/images/cost-breakdown.png?v=115722f6" width="720"/><figcaption>图 1. 一只手的基础成本构成，按人民币占比。</figcaption></figure>
+<hr/>
+<h2 id="fasteners-and-pins" tabindex="-1"><span class="docs-number">2</span> 紧固件与销钉</h2>
+<p>未定价零件暂未计入总价。</p>
+<p class="bom-scroll-hint">屏幕较窄时，可横向滑动表格查看其余列。</p>
+<div aria-labelledby="fasteners-and-pins" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th>零件</th>
-<th>规格</th>
-<th style="text-align: right;">数量</th>
-<th style="text-align: right;">单价</th>
-<th style="text-align: right;">小计</th>
-<th scope="col">中国购买链接</th>
-<th scope="col">国际购买链接</th>
+<th class="bom-col-part" scope="col">零件</th>
+<th class="bom-col-spec" scope="col">规格</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">数量</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">单价</th>
+<th class="bom-col-line-cny" scope="col" style="text-align: right;">小计</th>
+<th class="bom-col-cn-link" scope="col">中国购买链接</th>
+<th class="bom-col-intl-link" scope="col">国际购买链接</th><th class="bom-col-notes" scope="col">采购说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>热熔嵌件</td>
-<td>M2 × 3 × 3 mm</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">¥0.07</td>
-<td style="text-align: right;">¥1.05</td>
-<td><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=6117739497526">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C51938845.html">LCSC Global</a> / <a href="https://www.amazon.com/dp/B0CTCQWVYY">Amazon</a> / <a href="https://es.aliexpress.com/item/1005008666672949.html">AliExpress</a> · 选长度 3 mm、外径 3 mm</td>
+<td class="bom-col-part">热熔嵌件</td>
+<td class="bom-col-spec">M2 × 3 × 3 mm</td>
+<td class="bom-col-qty" style="text-align: right;">15</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.07</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥1.05</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=6117739497526">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0CTCQWVYY">Amazon</a></td><td class="bom-col-notes">选长 3 mm、外径 3 mm。</td>
 </tr>
 <tr>
-<td>热熔嵌件</td>
-<td>M1.6 × 3 × 2.5 mm</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">¥0.055</td>
-<td style="text-align: right;">¥1.38</td>
-<td><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=5140415221221">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C51938937.html">LCSC Global</a> / <a href="https://es.aliexpress.com/item/1005008318533389.html">AliExpress</a> · 选 M1.6、长度 3 mm、外径 2.5 mm</td>
+<td class="bom-col-part">热熔嵌件</td>
+<td class="bom-col-spec">M1.6 × 3 × 2.5 mm</td>
+<td class="bom-col-qty" style="text-align: right;">25</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.055</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥1.38</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=5140415221221">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/product-detail/C51938937.html">LCSC Global</a></td><td class="bom-col-notes">选 M1.6、长 3 mm、外径 2.5 mm。</td>
 </tr>
 <tr>
-<td>六角螺母</td>
-<td>M2</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥0.06</td>
-<td style="text-align: right;">¥1.62</td>
-<td><a href="https://detail.tmall.com/item.htm?id=549640610734&amp;skuId=3507734575864">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.amazon.ca/dp/B0FMRGHP8T">Amazon 加拿大</a></td>
+<td class="bom-col-part">六角螺母</td>
+<td class="bom-col-spec">M2</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.06</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥1.62</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=549640610734&amp;skuId=3507734575864">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FMRGHP8T">Amazon</a></td><td class="bom-col-notes">—</td>
 </tr>
 <tr>
-<td>绞盘腱绳锚螺母</td>
-<td>M2.5（每个绞盘 1 颗）</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">绞盘腱绳锚螺母</td>
+<td class="bom-col-spec">M2.5（每个绞盘 1 颗）</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://www.taobao.com/list/item/SytWM2k2eU8rcm9JbGdaVEJDYjJNZz09.htm">固万基（淘宝）</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07H3WGLJN">Amazon</a></td><td class="bom-col-notes">核对 M2.5 是否适配；链接为通用六角螺母。</td>
 </tr>
 <tr>
-<td>螺丝</td>
-<td>M2 × 10 mm</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">¥0.04</td>
-<td style="text-align: right;">¥0.92</td>
-<td><a href="https://detail.tmall.com/item.htm?id=671590959819&amp;skuId=5199969587473">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.daraz.com.bd/products/400-2-3-304-i361385721.html">Daraz 孟加拉站</a> · 套装含 10 mm 十字薄平头螺丝；核对 Ø4 × 0.8 mm 头部间隙</td>
+<td class="bom-col-part">螺丝</td>
+<td class="bom-col-spec">M2 × 10 mm</td>
+<td class="bom-col-qty" style="text-align: right;">23</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0205</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.47</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6093104378375">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B07LGWJ9LJ">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥4.10/200 只；盘头。</td>
 </tr>
 <tr>
-<td>螺丝</td>
-<td>M2 × 12 mm</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥0.044</td>
-<td style="text-align: right;">¥0.44</td>
-<td><a href="https://detail.tmall.com/item.htm?id=671590959819&amp;skuId=5199969587474">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.daraz.com.bd/products/400-2-3-304-i361385721.html">Daraz 孟加拉站</a> · 套装含 12 mm 十字薄平头螺丝；核对 Ø4 × 0.8 mm 头部间隙</td>
+<td class="bom-col-part">螺丝</td>
+<td class="bom-col-spec">M2 × 12 mm</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0205</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.21</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6093104378386">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B07YS97V1N">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥4.10/200 只；盘头。</td>
 </tr>
 <tr>
-<td>螺丝</td>
-<td>M2 × 8 mm</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">螺丝</td>
+<td class="bom-col-spec">M2 × 8 mm</td>
+<td class="bom-col-qty" style="text-align: right;">20</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.017</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.34</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6306749023396">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07M6RTWCC">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥3.40/200 只；盘头。</td>
 </tr>
 <tr>
-<td>舵机固定螺丝</td>
-<td>M2 × 16 mm</td>
-<td style="text-align: right;">108</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">舵机固定螺丝</td>
+<td class="bom-col-spec">M2 × 16 mm</td>
+<td class="bom-col-qty" style="text-align: right;">108</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0234</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥2.53</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=4407648573032">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07YCBLK2S">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥2.34/100 只；盘头。</td>
 </tr>
 <tr>
-<td>手指与手掌连接螺丝</td>
-<td>M2 × 22 mm</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">手指与手掌连接螺丝</td>
+<td class="bom-col-spec">M2 × 22 mm</td>
+<td class="bom-col-qty" style="text-align: right;">8</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0516</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.41</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6093104378365">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07YS91YDM">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥5.16/100 只；盘头。</td>
 </tr>
 <tr>
-<td>编码器固定螺丝</td>
-<td>M1.6 × 5 mm（每指 5 颗）</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">编码器固定螺丝</td>
+<td class="bom-col-spec">M1.6 × 5 mm（每指 5 颗）</td>
+<td class="bom-col-qty" style="text-align: right;">25</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0331</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.83</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=3194843893692">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SDMF13">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥3.31/100 只；盘头。</td>
 </tr>
 <tr>
-<td>指尖触觉传感器螺丝</td>
-<td>M1.4 × 6 mm（每指 2 颗）</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">指尖触觉传感器螺丝</td>
+<td class="bom-col-spec">M1.4 × 6 mm（每指 2 颗）</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0243</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.24</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=3194843893690">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SHSZ4T">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥2.43/100 只；盘头。</td>
 </tr>
 <tr>
-<td>指腹触觉传感器螺丝</td>
-<td>M1.4 × 10 mm（每指 4 颗）</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">指腹触觉传感器螺丝</td>
+<td class="bom-col-spec">M1.4 × 10 mm（每指 4 颗）</td>
+<td class="bom-col-qty" style="text-align: right;">20</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0322</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.64</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=3204331712588">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SCH44X">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥3.22/100 只；盘头。</td>
 </tr>
 <tr>
-<td>回位弹簧固定螺丝（头径 6 mm）</td>
-<td>M2 × 5 mm，head6（每指 2 颗，图 62 位置 2、3）</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">回位弹簧固定螺丝（头径 6 mm）</td>
+<td class="bom-col-spec">M2 × 5 mm，head6（每指 2 颗，图 63 位置 2、3）</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://pcdetail.taobao.com/RHo0RC9GUUYwdlZNM2xHMlowRTB6Zz09.html">淘宝（大扁头螺丝）</a></td>
+<td class="bom-col-intl-link"><a href="https://accu-components.com/us/large-slotted-pan-head-screws/611747-SFPL-M2-5-A1">Accu</a></td><td class="bom-col-notes">一字槽，非十字；头径 Ø6 mm。</td>
 </tr>
 <tr>
-<td>回位弹簧固定螺丝（头径 5 mm）</td>
-<td>M2 × 5 mm，head5（每指 1 颗，图 62 位置 1）</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">回位弹簧固定螺丝（头径 5 mm）</td>
+<td class="bom-col-spec">M2 × 5 mm，head5（每指 1 颗，图 63 位置 1）</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://pcdetail.taobao.com/RHo0RC9GUUYwdlZNM2xHMlowRTB6Zz09.html">淘宝（大扁头螺丝）</a></td>
+<td class="bom-col-intl-link"><a href="https://www.aliexpress.com/item/1005004501537826.html">AliExpress</a></td><td class="bom-col-notes">确认 M2 × 5 mm、头径 Ø5 mm。</td>
 </tr>
 <tr>
-<td>触觉传感器定位备用螺丝</td>
-<td>M1.4 × 12 mm（孔位偏紧时定位备用）</td>
-<td style="text-align: right;">按需备少量</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>待补</td>
-<td>待补</td>
+<td class="bom-col-part">触觉传感器定位备用螺丝</td>
+<td class="bom-col-spec">M1.4 × 12 mm（孔位偏紧时定位备用）</td>
+<td class="bom-col-qty" style="text-align: right;">按需备少量</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0236</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6091097682769">天猫</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SGTJNX">Amazon</a></td><td class="bom-col-notes">店铺优惠后 ¥4.72/200 只；备用，不计入总价。</td>
 </tr>
 <tr>
-<td>销钉</td>
-<td>Ø1 × 8 mm</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">¥0.0315</td>
-<td style="text-align: right;">¥0.47</td>
-<td><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096021">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> / <a href="https://www.amazon.com/dp/B0FJBWY7S4">Amazon</a> · 选 Ø1 × 8 mm；批量采购前试配</td>
+<td class="bom-col-part">销钉</td>
+<td class="bom-col-spec">Ø1 × 8 mm</td>
+<td class="bom-col-qty" style="text-align: right;">15</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0315</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.47</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096021">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FJBWY7S4">Amazon</a></td><td class="bom-col-notes">—</td>
 </tr>
 <tr>
-<td>销钉</td>
-<td>Ø1 × 10 mm</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥0.032</td>
-<td style="text-align: right;">¥0.32</td>
-<td><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096023">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> / <a href="https://www.amazon.com/dp/B0BC8WXG7V">Amazon</a> · 选 Ø1 × 10 mm；批量采购前试配</td>
+<td class="bom-col-part">销钉</td>
+<td class="bom-col-spec">Ø1 × 10 mm</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.032</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.32</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096023">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0BC8WXG7V">Amazon</a></td><td class="bom-col-notes">—</td>
 </tr>
 <tr>
-<td>销钉</td>
-<td>Ø1 × 14 mm</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥0.035</td>
-<td style="text-align: right;">¥0.18</td>
-<td><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096118">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> · 选 Ø1 × 14 mm；批量采购前试配</td>
+<td class="bom-col-part">销钉</td>
+<td class="bom-col-spec">Ø1 × 14 mm</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.035</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.18</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096118">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> / <a href="https://www.amazon.co.jp/dp/B0FNM8WTC1">Amazon Japan</a></td><td class="bom-col-notes">确认 Ø1 × 14 mm 及头型。</td>
 </tr>
 <tr>
-<td>销钉</td>
-<td>Ø2 × 4 mm</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥0.0242</td>
-<td style="text-align: right;">¥0.12</td>
-<td><a href="https://detail.tmall.com/item.htm?id=682759723938&amp;skuId=5058337319823">天猫</a></td>
-<td class="bom-purchase-link">待核对：<a href="https://www.amazon.co.uk/dp/B0BC8SJC8H">Amazon 英国</a> / <a href="https://www.trfastenings.com/Products/Catalogue/Other-Hardware/Pins-and-Keys/Pins/Parallel-Dowel/ISO2338-h8-Tolerance/TR00033917-399">TR Fastenings（h8、A1 不锈钢；询价）</a> · 下单前确认直径公差 0/−0.02 mm、长度公差 ±0.05 mm</td>
+<td class="bom-col-part">销钉</td>
+<td class="bom-col-spec">Ø2 × 4 mm</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0242</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.12</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=682759723938&amp;skuId=5058337319823">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FJBMLJZW">Amazon</a></td><td class="bom-col-notes">确认直径 0/−0.02 mm、长度 ±0.05 mm。</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <hr>
-
-
-      <h2 id="bearings-and-tendon-hardware" tabindex="-1"><span class="docs-number">3</span> 轴承与腱绳五金</h2>
-
-      <div class="docs-table-wrap" role="region" aria-labelledby="bearings-and-tendon-hardware" tabindex="0"><table class="docs-table bom-table">
+<hr/>
+<h2 id="bearings-and-tendon-hardware" tabindex="-1"><span class="docs-number">3</span> 轴承与腱绳五金</h2>
+<div aria-labelledby="bearings-and-tendon-hardware" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th>零件</th>
-<th>规格</th>
-<th style="text-align: right;">数量</th>
-<th style="text-align: right;">单价</th>
-<th style="text-align: right;">小计</th>
-<th scope="col">中国购买链接</th>
-<th scope="col">国际购买链接</th>
+<th class="bom-col-part" scope="col">零件</th>
+<th class="bom-col-spec" scope="col">规格</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">数量</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">单价</th>
+<th class="bom-col-line-cny" scope="col" style="text-align: right;">小计</th>
+<th class="bom-col-cn-link" scope="col">中国购买链接</th>
+<th class="bom-col-intl-link" scope="col">国际购买链接</th><th class="bom-col-notes" scope="col">采购说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>手指轴承</td>
-<td>B676ZZ，6 × 10 × 3 mm（内径 × 外径 × 厚）</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">¥0.80</td>
-<td style="text-align: right;">¥32.00</td>
-<td><a href="https://item.taobao.com/item.htm?id=891788413974&amp;skuId=5739441801261">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://fr.misumi-ec.com/vona2/detail/110300107560/?HissuCode=B676ZZ">MISUMI 欧洲站（B676ZZ）</a> · 可能需要企业账户</td>
+<td class="bom-col-part">手指轴承</td>
+<td class="bom-col-spec">B676ZZ，6 × 10 × 3 mm（内径 × 外径 × 厚）</td>
+<td class="bom-col-qty" style="text-align: right;">40</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.80</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥32.00</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=891788413974&amp;skuId=5739441801261">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0GWXMQVG9">Amazon</a></td><td class="bom-col-notes">链接型号为 MR106ZZ，同为 6 × 10 × 3 mm；下单前确认。</td>
 </tr>
 <tr>
-<td>法兰轴承</td>
-<td>F6703，17 × 23 × 4 mm</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">¥3.60</td>
-<td style="text-align: right;">¥7.20</td>
-<td><a href="https://item.taobao.com/item.htm?id=806512198040&amp;skuId=5654287559921">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.skdin.com/products/productid-F6703ZZ">SKDIN（F6703ZZ）</a> · 法兰 Ø24.5 × 0.8 mm</td>
+<td class="bom-col-part">法兰轴承</td>
+<td class="bom-col-spec">F6703，17 × 23 × 4 mm</td>
+<td class="bom-col-qty" style="text-align: right;">2</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥3.60</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥7.20</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=806512198040&amp;skuId=5654287559921">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.mcmaster.com/4390N172/">McMaster-Carr</a></td><td class="bom-col-notes">法兰 Ø24.5 × 0.8 mm。</td>
 </tr>
 <tr>
-<td>磁铁</td>
-<td>Ø4 × 1 mm，沿直径充磁（原装 N52）</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">¥0.60</td>
-<td style="text-align: right;">¥12.60</td>
-<td><a href="https://item.taobao.com/item.htm?id=814577964499&amp;skuId=6161621729019">淘宝</a></td>
-<td class="bom-purchase-link">替代：<a href="https://www.buyneomagnets.com/p/4mm-x-1mm-diametrically-magnetized-disc-magnet-neodymium-round-magnets-n35-rare-earth-radial-magnets-100-pack/">BuyNeoMagnets（N35）</a> · Ø4 × 1 mm，沿直径充磁。磁性能低于 N52，先用样品确认关节编码器读数。</td>
+<td class="bom-col-part">磁铁</td>
+<td class="bom-col-spec">Ø4 × 1 mm，沿直径充磁（原装 N52）</td>
+<td class="bom-col-qty" style="text-align: right;">21</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.60</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥12.60</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=814577964499&amp;skuId=6161621729019">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.aliexpress.com/item/33023230121.html">AliExpress</a></td><td class="bom-col-notes">选直径充磁；较低牌号可能影响编码器读数。</td>
 </tr>
 <tr>
-<td>Dyneema 腱绳</td>
-<td>Ø1 mm，蓝、黄、红、白；27 段，每段 160 cm</td>
-<td style="text-align: right;">43.2 m</td>
-<td style="text-align: right;">¥0.95 / m</td>
-<td style="text-align: right;">¥41.04</td>
-<td><a href="https://item.taobao.com/item.htm?id=992763971510&amp;skuId=6135197782439">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.schnurhaus.shop/en/c/cord-rope/1mm">Schnurhaus（LIROS D-Pro）</a> · 选 1 mm Dyneema SK78 的四种颜色，自行裁切</td>
+<td class="bom-col-part">Dyneema 腱绳</td>
+<td class="bom-col-spec">Ø1 mm，蓝、黄、红、白；27 段，每段 160 cm</td>
+<td class="bom-col-qty" style="text-align: right;">43.2 m</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.95 / m</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥41.04</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=992763971510&amp;skuId=6135197782439">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.liros.com/catalog/de/d-pro-1mm-p871/">LIROS D-Pro</a></td><td class="bom-col-notes">按 ¥0.95/m 估算；确认能配齐四色。</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <hr>
-
-
-      <h2 id="actuation-and-tactile-sensors" tabindex="-1"><span class="docs-number">4</span> 驱动与触觉传感器</h2>
-
-      <div class="docs-table-wrap" role="region" aria-labelledby="actuation-and-tactile-sensors" tabindex="0"><table class="docs-table bom-table">
+<hr/>
+<h2 id="actuation-and-tactile-sensors" tabindex="-1"><span class="docs-number">4</span> 驱动与触觉传感器</h2>
+<div aria-labelledby="actuation-and-tactile-sensors" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th>零件</th>
-<th>规格</th>
-<th style="text-align: right;">数量</th>
-<th style="text-align: right;">单价</th>
-<th style="text-align: right;">小计</th>
-<th scope="col">中国购买链接</th>
-<th scope="col">国际购买链接</th>
+<th class="bom-col-part" scope="col">零件</th>
+<th class="bom-col-spec" scope="col">规格</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">数量</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">单价</th>
+<th class="bom-col-line-cny" scope="col" style="text-align: right;">小计</th>
+<th class="bom-col-cn-link" scope="col">中国购买链接</th>
+<th class="bom-col-intl-link" scope="col">国际购买链接</th><th class="bom-col-notes" scope="col">采购说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>FEETECH 舵机</td>
-<td>STS3215-12V（ST-3215-C018，1:345 减速比）</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥110.00</td>
-<td style="text-align: right;">¥2,970.00</td>
-<td><a href="https://item.taobao.com/item.htm?id=615340872015&amp;skuId=5415390069138">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.alibaba.com/suppliersubdomainalibabacom/product-detail/_1601216757543.html">Alibaba 飞特原厂</a> / <a href="https://armdojo.com/products/feetech-sts3215-serial-bus-servo">ArmDojo</a> · 选 C018、12 V、1:345</td>
+<td class="bom-col-part">FEETECH 舵机</td>
+<td class="bom-col-spec">STS3215-12V（ST-3215-C018，1:345 减速比）</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥110.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥2,970.00</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=615340872015&amp;skuId=5415390069138">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FMY17QRT">Amazon</a></td><td class="bom-col-notes">¥110 为参考价，非已核实成交价。</td>
 </tr>
 <tr>
-<td>舵机绞盘</td>
-<td>1/10 RC 25T 绞盘轮</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥7.50</td>
-<td style="text-align: right;">¥202.50</td>
-<td><a href="https://item.taobao.com/item.htm?id=993816010271">淘宝</a></td>
-<td class="bom-purchase-link">待核对：<a href="https://www.amazon.com/dp/B09LD1NN51">Amazon（CrazyHobby）</a> · 需对照电机轮毂核实花键、绞盘尺寸和腱绳固定点</td>
+<td class="bom-col-part">舵机绞盘</td>
+<td class="bom-col-spec">1/10 RC 25T 绞盘轮</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥7.50</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥202.50</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=993816010271">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B09LD1NN51">Amazon</a></td><td class="bom-col-notes">核对花键、绞盘尺寸和腱绳固定点。</td>
+</tr>
+<tr><th class="bom-col-part">绞盘固定螺丝</th><td class="bom-col-spec">飞特舵机原配 M3 十字头螺丝，用于将金属绞盘固定到舵机</td><td class="bom-col-qty">27（每个绞盘 1 颗）</td><td class="bom-col-unit-cny">—</td><td class="bom-col-line-cny">—</td><td class="bom-col-cn-link">随 FEETECH 舵机附带</td><td class="bom-col-intl-link">随 FEETECH 舵机附带</td><td class="bom-col-notes">—</td></tr>
+<tr>
+<td class="bom-col-part">PaXini 指腹触觉传感器</td>
+<td class="bom-col-spec">S1610（PX6AX-GEN4-IP-S1610-Elite）</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥199.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥1,990.00</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565682">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://paxini.com/en/ax/gen4">PaXini GEN4</a> / <a href="https://paxini.com/us/">PaXini Global Sales</a></td><td class="bom-col-notes">仅询价；请指定该型号。</td>
 </tr>
 <tr>
-<td>绞盘固定螺丝</td>
-<td>飞特舵机原配 M3 十字头螺丝，用于将金属绞盘固定到舵机</td>
-<td style="text-align: right;">27（每个绞盘 1 颗）</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td colspan="2">随飞特舵机附送，无需另购</td>
+<td class="bom-col-part">PaXini 指尖触觉传感器</td>
+<td class="bom-col-spec">S2015（PX6AX-GEN4-DP-S2015-Elite）</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥199.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥995.00</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565680">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://paxini.com/en/ax/gen4">PaXini GEN4</a> / <a href="https://paxini.com/us/">PaXini Global Sales</a></td><td class="bom-col-notes">仅询价；请指定该型号。</td>
 </tr>
 <tr>
-<td>舵机臂</td>
-<td>25T 金属圆盘臂（银色）</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥1.10</td>
-<td style="text-align: right;">¥29.70</td>
-<td><a href="https://item.taobao.com/item.htm?id=608455077901">淘宝</a></td>
-<td class="bom-purchase-link">待核对：<a href="https://www.amazon.com/dp/B07NRXQ5ZF">Amazon（uxcell）</a> · 银色 25T 圆盘臂；先试配四孔安装位和花键</td>
+<td class="bom-col-part">传感器线束</td>
+<td class="bom-col-spec">DF53，180 mm</td>
+<td class="bom-col-qty" style="text-align: right;">15</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥18.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥270.00</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=965246600488&amp;skuId=6243521550640">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini Mall</a></td><td class="bom-col-notes">选 DF53–DF53、180 mm；确认能否配送。</td>
 </tr>
 <tr>
-<td>PaXini 指腹触觉传感器</td>
-<td>S1610（PX6AX-GEN4-IP-S1610-Elite）</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥199.00</td>
-<td style="text-align: right;">¥1,990.00</td>
-<td><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565682">天猫</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://paxini.com/en/ax/gen4">PaXini 官方 GEN4 型录</a> / <a href="https://paxini.com/us/">国际销售</a> · 询 PX6AX-GEN4-IP-S1610-Elite</td>
-</tr>
-<tr>
-<td>PaXini 指尖触觉传感器</td>
-<td>S2015（PX6AX-GEN4-DP-S2015-Elite）</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥199.00</td>
-<td style="text-align: right;">¥995.00</td>
-<td><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565680">天猫</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://paxini.com/en/ax/gen4">PaXini 官方 GEN4 型录</a> / <a href="https://paxini.com/us/">国际销售</a> · 询 PX6AX-GEN4-DP-S2015-Elite</td>
-</tr>
-<tr>
-<td>传感器线束</td>
-<td>DF53，180 mm</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">¥18.00</td>
-<td style="text-align: right;">¥270.00</td>
-<td><a href="https://detail.tmall.com/item.htm?id=965246600488&amp;skuId=6243521550640">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">帕西尼商城</a> · 选 DF53–DF53、180 mm；下单前确认配送。</td>
-</tr>
-<tr>
-<td>传感器线束</td>
-<td>DF53，90 mm</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥18.00</td>
-<td style="text-align: right;">¥180.00</td>
-<td><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini 商城</a></td>
-<td class="bom-purchase-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">帕西尼商城</a> · 下单前向店家确认 90 mm 规格，不要误选其他长度。</td>
+<td class="bom-col-part">传感器线束</td>
+<td class="bom-col-spec">DF53，90 mm</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥18.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥180.00</td>
+<td class="bom-col-cn-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini 商城</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://paxini.com/us/">PaXini Global Sales</a></td><td class="bom-col-notes">⚠ 国际链接不完美：仅询价；90 mm 非在售标准规格。</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <hr>
-
-
-      <h2 id="return-springs" tabindex="-1"><span class="docs-number">5</span> 回位弹簧</h2>
-
-      <div class="docs-table-wrap" role="region" aria-labelledby="return-springs" tabindex="0"><table class="docs-table bom-table">
+<hr/>
+<h2 id="return-springs" tabindex="-1"><span class="docs-number">5</span> 回位弹簧</h2>
+<div aria-labelledby="return-springs" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th>零件</th>
-<th>规格</th>
-<th style="text-align: right;">数量</th>
-<th style="text-align: right;">单价</th>
-<th style="text-align: right;">小计</th>
-<th scope="col">中国购买链接</th>
-<th scope="col">国际购买链接</th>
+<th class="bom-col-part" scope="col">零件</th>
+<th class="bom-col-spec" scope="col">规格</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">数量</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">单价</th>
+<th class="bom-col-line-cny" scope="col" style="text-align: right;">小计</th>
+<th class="bom-col-cn-link" scope="col">中国购买链接</th>
+<th class="bom-col-intl-link" scope="col">国际购买链接</th><th class="bom-col-notes" scope="col">采购说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>定制拉簧</td>
-<td>弹簧钢，0.6 × 6 × 28 mm（线径 × 外径 × 带钩长度）</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥6.66</td>
-<td style="text-align: right;">¥33.30</td>
-<td><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">天猫</a></td>
-<td class="bom-purchase-link">需定制</td>
+<td class="bom-col-part">定制拉簧</td>
+<td class="bom-col-spec">弹簧钢，0.6 × 6 × 28 mm（线径 × 外径 × 带钩长度）</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥6.66</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥33.30</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.leespring.com/custom-quote-request">Lee Spring custom quote</a></td><td class="bom-col-notes">定制报价；确认「带钩长度」的测量口径。</td>
 </tr>
 <tr>
-<td>定制拉簧</td>
-<td>弹簧钢，0.7 × 5 × 48 mm（线径 × 外径 × 带钩长度）</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥6.66</td>
-<td style="text-align: right;">¥33.30</td>
-<td><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">天猫</a></td>
-<td class="bom-purchase-link">需定制</td>
+<td class="bom-col-part">定制拉簧</td>
+<td class="bom-col-spec">弹簧钢，0.7 × 5 × 48 mm（线径 × 外径 × 带钩长度）</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥6.66</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥33.30</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.leespring.com/custom-quote-request">Lee Spring custom quote</a></td><td class="bom-col-notes">定制报价；确认「带钩长度」的测量口径。</td>
 </tr>
 <tr>
-<td>不锈钢弹簧导套</td>
-<td>0.6 mm 线 × 3.5 mm 外径 × 1.2 m</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥6.62963</td>
-<td style="text-align: right;">¥179.00</td>
-<td><a href="https://detail.tmall.com/item.htm?id=986973723131">天猫</a></td>
-<td class="bom-purchase-link">需定制</td>
+<td class="bom-col-part">不锈钢弹簧导套</td>
+<td class="bom-col-spec">0.6 mm 线 × 3.5 mm 外径 × 1.2 m</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥6.62963</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥179.00</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=986973723131">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link">需定制</td><td class="bom-col-notes">⚠ 国际链接不完美：无链接，需定制。</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <aside class="docs-note">
-        <p><strong>什么是「带钩长度」：</strong> 定制拉簧规格（<code>线径 × 外径 × 带钩长度</code>）里的「带钩长度」指拉簧在<strong>自然未拉伸状态下、包含两端挂钩的总长度</strong>（并非单个挂钩的长度，也不只是中间纯簧身的长度）。向厂家定制下单时，建议确认其按内钩（两钩内侧间距）还是外钩（最外端总长）计长。</p>
-      </aside>
-
-      <figure class="docs-figure"><img src="../../assets/docs/bom/images/hooked-length-diagram-zh.png?v=359d75e5" width="720" height="285" alt="定制拉簧线径、外径、仅簧身长度与带钩长度的尺寸示意图。" loading="lazy" decoding="async"><figcaption>图 2. 定制拉簧尺寸示意：「带钩长度」包含两端挂钩，区别于仅簧身长度。</figcaption></figure>
-
-      <hr>
-
-
-      <h2 id="electronics-and-cables" tabindex="-1"><span class="docs-number">6</span> 电子与线缆</h2>
-
-      <p>未定价零件（如下表 80 mm 现货 FPC）及可选替代项暂未计入基础总价。</p>
-
-      <div class="docs-table-wrap" role="region" aria-labelledby="electronics-and-cables" tabindex="0"><table class="docs-table bom-table">
+<figure class="docs-figure"><img alt="定制拉簧线径、外径、仅簧身长度与带钩长度的尺寸示意图。" decoding="async" height="285" loading="lazy" src="../../assets/docs/bom/images/hooked-length-diagram-zh.png?v=359d75e5" width="720"/><figcaption>图 2. 定制拉簧尺寸示意：「带钩长度」包含两端挂钩，区别于仅簧身长度。</figcaption></figure>
+<hr/>
+<h2 id="electronics-and-cables" tabindex="-1"><span class="docs-number">6</span> 电子与线缆</h2>
+<p>未定价零件（如下表 80 mm 现货 FPC）及可选替代项暂未计入基础总价。</p>
+<div aria-labelledby="electronics-and-cables" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th>零件</th>
-<th>规格</th>
-<th style="text-align: right;">数量</th>
-<th style="text-align: right;">单价</th>
-<th style="text-align: right;">小计</th>
-<th scope="col">中国购买链接</th>
-<th scope="col">国际购买链接</th>
+<th class="bom-col-part" scope="col">零件</th>
+<th class="bom-col-spec" scope="col">规格</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">数量</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">单价</th>
+<th class="bom-col-line-cny" scope="col" style="text-align: right;">小计</th>
+<th class="bom-col-cn-link" scope="col">中国购买链接</th>
+<th class="bom-col-intl-link" scope="col">国际购买链接</th><th class="bom-col-notes" scope="col">采购说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>定制编码器板</td>
-<td>encoder_1_2_3 板：5 个 encoder1、5 个 encoder2、6 个 encoder3，0.8 mm 二层板，PCB 加双面 SMT（嘉立创供料），订单 Y44</td>
-<td style="text-align: right;">1 板</td>
-<td style="text-align: right;">¥723.712</td>
-<td style="text-align: right;">¥723.71</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://cart.jlcpcb.com/quote">嘉立创国际站（JLCPCB）</a> · 上传 Gerber、BOM 和贴装坐标文件；按本行指定面贴装，确认代采料。</td>
+<td class="bom-col-part">定制编码器板</td>
+<td class="bom-col-spec">encoder_1_2_3 板：5 个 encoder1、5 个 encoder2、6 个 encoder3，0.8 mm 二层板，PCB 加双面 SMT（嘉立创供料），订单 Y44</td>
+<td class="bom-col-qty" style="text-align: right;">1 板</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥723.712</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥723.71</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td><td class="bom-col-notes">嘉立创未付款估算（2026-12-08）；含制板与双面贴片。</td>
 </tr>
 <tr>
-<td>定制手掌主板</td>
-<td>四层 1.60 mm，PCB 加双面 SMT（嘉立创供料），含公开库存 DF53 连接器，报价 Y48</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥232.86</td>
-<td style="text-align: right;">¥232.86</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://cart.jlcpcb.com/quote">嘉立创国际站（JLCPCB）</a> · 上传 Gerber、BOM 和贴装坐标文件；按本行指定面贴装，确认代采料。</td>
+<td class="bom-col-part">定制手掌主板</td>
+<td class="bom-col-spec">四层 1.60 mm，PCB 加双面 SMT（嘉立创供料），含公开库存 DF53 连接器，报价 Y48</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥232.86</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥232.86</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td><td class="bom-col-notes">含 DF53 连接器（¥2.03/个）；不含通孔连接器。</td>
 </tr>
 <tr>
-<td>定制电机控制板</td>
-<td>四层 1.60 mm，PCB 加顶面 SMT（嘉立创供料），订单 Y49</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥238.226</td>
-<td style="text-align: right;">¥238.23</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://cart.jlcpcb.com/quote">嘉立创国际站（JLCPCB）</a> · 上传 Gerber、BOM 和贴装坐标文件；按本行指定面贴装，确认代采料。</td>
+<td class="bom-col-part">定制电机控制板</td>
+<td class="bom-col-spec">四层 1.60 mm，PCB 加顶面 SMT（嘉立创供料），订单 Y49</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥238.226</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥238.23</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td><td class="bom-col-notes">估算（2026-12-08）；含制板与顶面贴片。</td>
 </tr>
 <tr>
-<td>定制 12 V 电源板</td>
-<td>四层 1.60 mm，PCB 加顶面 SMT（嘉立创供料），订单 Y47</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥168.332</td>
-<td style="text-align: right;">¥168.33</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://cart.jlcpcb.com/quote">嘉立创国际站（JLCPCB）</a> · 上传 Gerber、BOM 和贴装坐标文件；按本行指定面贴装，确认代采料。</td>
+<td class="bom-col-part">定制 12 V 电源板</td>
+<td class="bom-col-spec">四层 1.60 mm，PCB 加顶面 SMT（嘉立创供料），订单 Y47</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥168.332</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥168.33</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td><td class="bom-col-notes">估算（2026-12-08）；含制板与顶面贴片。</td>
 </tr>
 <tr>
-<td>定制 FPC，编码器 1 到 2</td>
-<td>二层软板，52 × 16 mm，0.12 mm 基材加 0.20 mm PI 补强（触点处 0.32 mm），裸板，订单 Y50</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">¥10.205</td>
-<td style="text-align: right;">¥61.23</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://cart.jlcpcb.com/quote">嘉立创国际站（JLCPCB）</a> · 上传 Gerber；确认 0.12 mm 基材、0.20 mm PI 补强和触点处 0.32 mm。</td>
+<td class="bom-col-part">定制 FPC，编码器 1 到 2</td>
+<td class="bom-col-spec">二层软板，52 × 16 mm，0.12 mm 基材加 0.20 mm PI 补强（触点处 0.32 mm），裸板，订单 Y50</td>
+<td class="bom-col-qty" style="text-align: right;">6</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥10.205</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥61.23</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td><td class="bom-col-notes">估算（2026-12-08）；裸软板。</td>
 </tr>
 <tr>
-<td>定制 FPC，编码器 2 到 3</td>
-<td>二层软板，52.4 × 16 mm，0.12 mm 基材加 0.20 mm PI 补强（触点处 0.32 mm），裸板，订单 Y51</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">¥10.21133</td>
-<td style="text-align: right;">¥61.27</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://cart.jlcpcb.com/quote">嘉立创国际站（JLCPCB）</a> · 上传 Gerber；确认 0.12 mm 基材、0.20 mm PI 补强和触点处 0.32 mm。</td>
+<td class="bom-col-part">定制 FPC，编码器 2 到 3</td>
+<td class="bom-col-spec">二层软板，52.4 × 16 mm，0.12 mm 基材加 0.20 mm PI 补强（触点处 0.32 mm），裸板，订单 Y51</td>
+<td class="bom-col-qty" style="text-align: right;">6</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥10.21133</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥61.27</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">嘉立创</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td><td class="bom-col-notes">估算（2026-12-08）；裸软板。</td>
 </tr>
 <tr>
-<td>FPC 线</td>
-<td>0.5 mm 间距，6 针，反向，100 mm（JS05B-06P-100-3-4，C5151974；大拇指 encoder3 → CMC 编码器、CMC 编码器 → 手背主板）</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">¥0.338</td>
-<td style="text-align: right;">¥0.68</td>
-<td><a href="https://item.szlcsc.com/5778440.html">立创商城</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C5151974.html">立创商城国际站（100 mm）</a></td>
+<td class="bom-col-part">FPC 线</td>
+<td class="bom-col-spec">0.5 mm 间距，6 针，反向，100 mm（JS05B-06P-100-3-4，C5151974；大拇指 encoder3 → CMC 编码器、CMC 编码器 → 手背主板）</td>
+<td class="bom-col-qty" style="text-align: right;">2</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.338</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥0.68</td>
+<td class="bom-col-cn-link"><a href="https://item.szlcsc.com/5778440.html">立创商城</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/product-detail/C5151974.html">LCSC Global</a></td><td class="bom-col-notes">—</td>
 </tr>
 <tr>
-<td>FPC 线</td>
-<td>0.5 mm 间距，6 针，反向，80 mm（JS05B-06P-80-3-4；四根普通手指 encoder3 → 手背主板）</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td><a href="https://item.szlcsc.com/6218818.html">立创商城</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">立创商城国际站搜索（JS05B-06P-80-3-4）</a> · 下单前核对 80 mm 反向规格与库存</td>
+<td class="bom-col-part">FPC 线</td>
+<td class="bom-col-spec">0.5 mm 间距，6 针，反向，80 mm（JS05B-06P-80-3-4；四根普通手指 encoder3 → 手背主板）</td>
+<td class="bom-col-qty" style="text-align: right;">4</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://item.szlcsc.com/6218818.html">立创商城</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search</a></td><td class="bom-col-notes">⚠ 国际链接不完美：仅有立创搜索页；确认尾缀 -3-4（搜索也会出现 -4-8）。</td>
 </tr>
 <tr>
-<td>FPC 线（可选全标准替代）</td>
-<td>0.5 mm 间距，6 针，反向，80 mm（JS05B-06P-80-3-4）— 用于替代上方两款定制软板（每指 2 根；全标准方案整手合计 14 根 80 mm + 2 根 100 mm；不计入基础总价）</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td><a href="https://item.szlcsc.com/6218818.html">立创商城</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">立创商城国际站搜索（JS05B-06P-80-3-4）</a> · 下单前核对 80 mm 反向规格与库存</td>
+<td class="bom-col-part">FPC 线（可选全标准替代）</td>
+<td class="bom-col-spec">0.5 mm 间距，6 针，反向，80 mm（JS05B-06P-80-3-4）</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://item.szlcsc.com/6218818.html">立创商城</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search</a></td><td class="bom-col-notes">⚠ 国际链接不完美：仅有立创搜索页。全标准整手用 14 × 80 mm + 2 × 100 mm；单价待定，未计入总价。</td>
 </tr>
 <tr>
-<td>XT30（2+2）线</td>
-<td>母对母，直头，100 mm</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥9.00</td>
-<td style="text-align: right;">¥9.00</td>
-<td><a href="https://item.taobao.com/item.htm?id=984890751766&amp;skuId=5949286749526">淘宝</a></td>
-<td class="bom-purchase-link">定制／询价：<a href="https://www.telewiretech.com/products/amass-xt302-2-f-dual-end-4-pin-power-extension-custom-cable-assembly">TeleWire</a> / <a href="https://www.lcsc.com/product-detail/C19268028.html">立创商城（仅接头）</a> · 询 100 mm 双直母头，附核对过的线序；确认能否订样。<a href="https://www.foxtechrobotics.com/cables-for-damiao-motor.html">FOXTECH（200 mm）</a>仅在空间允许时备选，先核对端子和线序。</td>
+<td class="bom-col-part">XT30（2+2）线（自行焊接）</td>
+<td class="bom-col-spec">自行焊接，1.3 m，两端直头母座：2 个 XT30(2+2)-F 连接器、2 根 18AWG 电源线和 2 根 26AWG 信号线</td>
+<td class="bom-col-qty" style="text-align: right;">1 套</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://www.taobao.com/list/item/635044800920.htm">端子</a> / <a href="https://www.taobao.com/list/item/523119058668.htm">18AWG 线</a> / <a href="https://www.taobao.com/list/item/751771780588.htm">26AWG 线</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/product-detail/C19268028.html">LCSC connectors</a> / <a href="https://www.amazon.com/dp/B07G744V5Z">Amazon 18AWG wire</a> / <a href="https://www.amazon.com/dp/B0DWJVZF7G">Amazon 26AWG wire</a></td><td class="bom-col-notes">未找到 1.3 m 成品线。四根线各裁 1.3 m，两端焊接 XT30(2+2)-F 连接器；核对线序。</td>
 </tr>
 <tr>
-<td>电源</td>
-<td>明纬 GST60A12-P1J，12 V 5 A（60 W）</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥65.00</td>
-<td style="text-align: right;">¥65.00</td>
-<td><a href="https://item.taobao.com/item.htm?id=823519461234">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712">DigiKey</a> · 交流电源线另购</td>
+<td class="bom-col-part">电源</td>
+<td class="bom-col-spec">明纬 GST60A12-P1J，12 V 5 A（60 W）</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥65.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥65.00</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=823519461234">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712">DigiKey</a></td><td class="bom-col-notes">交流电源线另购。</td>
 </tr>
 <tr>
-<td>电源转接线</td>
-<td>XT60 母转 5.5 × 2.1 mm 母，≤100 W</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥8.80</td>
-<td style="text-align: right;">¥8.80</td>
-<td><a href="https://item.taobao.com/item.htm?id=816832741061&amp;skuId=5515702952930">淘宝</a></td>
-<td class="bom-purchase-link">待核对：<a href="https://www.amazon.ie/dp/B0BPKK94LZ">Amazon 爱尔兰</a> · 选 XT60 母转 5.5 × 2.1 mm 母；确认极性及能否用于 12 V / 5 A</td>
+<td class="bom-col-part">电源转接线</td>
+<td class="bom-col-spec">XT60 母转 5.5 × 2.1 mm 母，≤100 W</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥8.80</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥8.80</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=816832741061&amp;skuId=5515702952930">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.ie/dp/B0BPKK94LZ">Amazon IE</a></td><td class="bom-col-notes">核对极性和 12 V / 5 A 额定值。</td>
 </tr>
 <tr>
-<td>微雪立体 USB 相机</td>
-<td>AR0144</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥373.00</td>
-<td style="text-align: right;">¥373.00</td>
-<td><a href="https://detail.tmall.com/item.htm?id=1001500213614&amp;skuId=6154478323117">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://www.waveshare.com/ar0144-stereo-usb-camera-a.htm">微雪国际站（AR0144 Stereo USB Camera A）</a></td>
+<td class="bom-col-part">微雪立体 USB 相机</td>
+<td class="bom-col-spec">AR0144</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥373.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥373.00</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=1001500213614&amp;skuId=6154478323117">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.waveshare.com/ar0144-stereo-usb-camera-a.htm">Waveshare</a></td><td class="bom-col-notes">—</td>
 </tr>
 <tr>
-<td>USB-C 相机线</td>
-<td>USB-C 转 USB-C，2 m（绿联，PD100W 5A）</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥35.90</td>
-<td style="text-align: right;">¥35.90</td>
-<td><a href="https://item.taobao.com/item.htm?id=625607351996">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.amazon.com/dp/B08D6NCQ1Z">Amazon（绿联两条装）</a> · 2 m、100 W，支持 USB 2.0 数据传输</td>
+<td class="bom-col-part">USB-C 相机线</td>
+<td class="bom-col-spec">USB-C 转 USB-C，2 m（绿联，PD100W 5A）</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥35.90</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥35.90</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=625607351996">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B08D6NCQ1Z">Amazon</a></td><td class="bom-col-notes">两条装；核对是否支持 USB 2.0 数据。</td>
 </tr>
 <tr>
-<td>微雪开发板</td>
-<td>ESP32-S3-Nano-M</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥55.08</td>
-<td style="text-align: right;">¥55.08</td>
-<td><a href="https://item.taobao.com/item.htm?id=766577536319&amp;skuId=5266252696567">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.waveshare.com/esp32-s3-nano.htm">微雪国际站</a> · 选 ESP32-S3-Nano-M（已焊排针）</td>
+<td class="bom-col-part">微雪开发板</td>
+<td class="bom-col-spec">ESP32-S3-Nano-M</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥55.08</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥55.08</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=766577536319&amp;skuId=5266252696567">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.waveshare.com/esp32-s3-nano.htm">Waveshare</a></td><td class="bom-col-notes">选已焊排针版本。</td>
 </tr>
 <tr>
-<td>微雪开发板</td>
-<td>ESP32-P4-Pico-M</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥77.00</td>
-<td style="text-align: right;">¥77.00</td>
-<td><a href="https://item.taobao.com/item.htm?id=964219364318&amp;skuId=6065820042696">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://www.waveshare.com/esp32-p4-pico.htm">微雪国际站</a> / <a href="https://www.amazon.ca/dp/B0FLV8VMZZ">Amazon 加拿大</a> · 选已焊排针的单板版</td>
+<td class="bom-col-part">微雪开发板</td>
+<td class="bom-col-spec">ESP32-P4-Pico-M</td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥77.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥77.00</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=964219364318&amp;skuId=6065820042696">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.waveshare.com/esp32-p4-pico.htm">Waveshare</a></td><td class="bom-col-notes">选已焊排针版本。</td>
 </tr>
 <tr>
-<td>定制 FEETECH 舵机线</td>
-<td>SCS/STS 系列，3 针 5264 端子，400 mm，黑/白/红</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥3.20</td>
-<td style="text-align: right;">¥86.40</td>
-<td><a href="https://item.taobao.com/item.htm?id=769633088382&amp;skuId=6122032004360">淘宝</a></td>
-<td class="bom-purchase-link"><a href="https://armdojo.com/products/feetech-servo-cable-set-3-pin-5264">ArmDojo</a> · 选 40 cm；使用前确认线序</td>
+<td class="bom-col-part">定制 FEETECH 舵机线</td>
+<td class="bom-col-spec">SCS/STS 系列，3 针 5264 端子，400 mm，黑/白/红</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥3.20</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥86.40</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=769633088382&amp;skuId=6122032004360">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/stores/FEETECH/page/28F17088-C849-4C2B-A199-8B70C46EB231">FEETECH Amazon store</a></td><td class="bom-col-notes">⚠ 国际链接不完美：仅有 FEETECH 官方店铺，非 400 mm 具体商品页。</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <aside class="docs-note"><p>定制 PCB 和 FPC 的报价截图（「Full-size quote」）在英文版同一节里，点开可以看整张报价单。</p>
-</aside>
-
-      <hr>
-
-
-      <h2 id="structure-print-and-skinning" tabindex="-1"><span class="docs-number">7</span> 结构、打印与蒙皮</h2>
-
-      <div class="docs-table-wrap" role="region" aria-labelledby="structure-print-and-skinning" tabindex="0"><table class="docs-table bom-table">
+<hr/>
+<h2 id="structure-print-and-skinning" tabindex="-1"><span class="docs-number">7</span> 结构、打印与蒙皮</h2>
+<div aria-labelledby="structure-print-and-skinning" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th>零件</th>
-<th>规格</th>
-<th style="text-align: right;">数量</th>
-<th style="text-align: right;">单价</th>
-<th style="text-align: right;">小计</th>
-<th scope="col">中国购买链接</th>
-<th scope="col">国际购买链接</th>
+<th class="bom-col-part" scope="col">零件</th>
+<th class="bom-col-spec" scope="col">规格</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">数量</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">单价</th>
+<th class="bom-col-line-cny" scope="col" style="text-align: right;">小计</th>
+<th class="bom-col-cn-link" scope="col">中国购买链接</th>
+<th class="bom-col-intl-link" scope="col">国际购买链接</th><th class="bom-col-notes" scope="col">采购说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>3D 打印耗材</td>
-<td>Bambu PLA Basic</td>
-<td style="text-align: right;">1 kg</td>
-<td style="text-align: right;">¥41.66667</td>
-<td style="text-align: right;">¥41.67</td>
-<td><a href="https://detail.tmall.com/item.htm?id=925814115885">天猫</a></td>
-<td class="bom-purchase-link"><a href="https://us.store.bambulab.com/products/pla-basic-filament">拓竹美国站</a> / <a href="https://asia.store.bambulab.com/products/pla-basic-filament">拓竹亚洲站</a> · 选 1 kg</td>
+<td class="bom-col-part">3D 打印耗材</td>
+<td class="bom-col-spec">Bambu PLA Basic</td>
+<td class="bom-col-qty" style="text-align: right;">1 kg</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥41.66667</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥41.67</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=925814115885">天猫</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://us.store.bambulab.com/products/pla-basic-filament">Bambu Lab US</a> / <a href="https://asia.store.bambulab.com/products/pla-basic-filament">Bambu Lab Asia</a></td><td class="bom-col-notes">—</td>
 </tr>
 <tr>
-<td>硅胶蒙皮</td>
-<td>柔软的浇注硅胶（原报价为食品级 Shore A 0）</td>
-<td style="text-align: right;">1 kg</td>
-<td style="text-align: right;">¥39.00</td>
-<td style="text-align: right;">¥39.00</td>
-<td><a href="https://item.taobao.com/item.htm?id=613385506355">淘宝</a></td>
-<td class="bom-purchase-link">替代：<a href="https://www.reynoldsam.com/product/ecoflex">Reynolds Advanced Materials（Ecoflex 00-20）</a> · 选 Shore 00-20 双组分浇注硅胶；包装重量可能与 1 kg 用量不同。</td>
+<td class="bom-col-part">硅胶蒙皮</td>
+<td class="bom-col-spec">柔软的浇注硅胶（原报价为食品级 Shore A 0）</td>
+<td class="bom-col-qty" style="text-align: right;">1 kg</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥39.00</td>
+<td class="bom-col-line-cny" style="text-align: right;">¥39.00</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=613385506355">淘宝</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.reynoldsam.com/product/ecoflex">Reynolds (Ecoflex)</a></td><td class="bom-col-notes">替代为 Ecoflex 00-20；包装重量可能不同。</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <hr>
-
-
-      <h2 id="sec-8" tabindex="-1"><span class="docs-number">8</span> 采购说明</h2>
-
-      <p>下单前把这几条看完，能省掉不少返工。</p>
-
-
-      <ul>
-<li><strong>舵机价格是参考价。</strong> ST-3215-C018 的 ¥110 来自 RoboWiki 频道（2026-11-11），不是核对过的淘宝成交价。</li>
-<li><strong>AR0144 相机。</strong> 微雪国际站列有 AR0144 Stereo USB Camera (A)；表中保留原中国渠道的预算价。</li>
-<li><strong>腱绳按一种价算。</strong> Dyneema 按 ¥0.95/m 估，四种颜色同价。实际价格看颜色搭配。</li>
-<li><strong>拉簧和导套是定制报价</strong>，不是现货价。</li>
-<li><strong>嘉立创的价是估算。</strong> 2026-12-08 的报价，未下单，已摊到单只手。硬板含制板和报价里的 SMT；手掌板另外加了公开库存 DF53 连接器，每个 ¥2.03。通孔连接器不算在内。两块定制 FPC 是裸板价。</li>
-<li><strong>编码器 FPC 方案：</strong> 非定制现货线仅需 80 mm 和 100 mm（不需要 50 mm）。基础方案为定制软板配 4 根 80 mm（四根普通手指 encoder3 → 手背主板）和 2 根 100 mm（大拇指 MCP → CMC 与 CMC → 手背主板），80 mm 单价待补暂未计入基础总价；若选择全标准 FPC 方案替代定制软板，另增 10 根 80 mm 即可（整手合计 14 根 80 mm + 2 根 100 mm）。</li>
-</ul>
-
-      <footer class="docs-article-footer"><a href="../doc.html">← 全部文档</a></footer>
-    </article>
-  </main>
+<hr/>
+<footer class="docs-article-footer"><a href="../doc.html">← 全部文档</a></footer>
+</article>
+</main>
 </body>
 </html>

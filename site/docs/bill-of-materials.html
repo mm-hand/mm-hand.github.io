@@ -1,85 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050509">
-  <meta name="description" content="Parts, costs, specifications, and purchase links for MM-Hand.">
-  <title>Bill of Materials | MM-Hand</title>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=site-i18n-modular-exploded">
-  <link rel="stylesheet" href="../assets/css/docs.css?v=site-i18n-bom">
-  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../assets/js/docs.js?v=site-i18n" defer></script>
-  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/docs/bill-of-materials.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/docs/bill-of-materials.html">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#050509" name="theme-color"/>
+<meta content="Parts, costs, specifications, and purchase links for MM-Hand." name="description"/>
+<title>Bill of Materials | MM-Hand</title>
+<link href="../assets/css/styles.css?v=site-i18n-modular-exploded" rel="stylesheet"/>
+<link href="../assets/css/docs.css?v=site-i18n-bom-notes" rel="stylesheet"/>
+<script defer="" src="../assets/js/main-v3.js?v=site-i18n"></script>
+<script defer="" src="../assets/js/docs.js?v=site-i18n"></script>
+<link href="https://mm-hand.github.io/docs/bill-of-materials.html" hreflang="en" rel="alternate"/>
+<link href="https://mm-hand.github.io/zh/docs/bill-of-materials.html" hreflang="zh-CN" rel="alternate"/>
 </head>
 <body class="docs-page">
-  <a class="docs-skip-link" href="#guide">Skip to document</a>
-  <header class="site-header">
-    <nav class="site-nav site-shell" aria-label="Main navigation">
-      <div class="site-brands">
-        <a class="site-logo" href="https://mmlab.hk/" aria-label="HKU MMLab homepage">
-          <img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB">
-        </a>
-        <a class="site-logo" href="https://www.slai.edu.cn/en" hreflang="en" aria-label="Shenzhen Loop Area Institute English homepage">
-          <img class="site-logo-image" src="../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute">
-        </a>
-      </div>
-      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <div class="nav-links" data-nav-links>
-        <a href="../">MM-Hand</a>
-        <a class="active" href="../doc.html">Docs</a>
-        <a href="../#contact">Contact</a>
-        <a href="../order.html">Order</a>
-        <a href="../team.html">Team</a>
-        <a class="nav-language" href="../zh/docs/bill-of-materials.html" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="site-shell docs-layout">
-    <details class="docs-toc">
-      <summary>On this page</summary>
-      <nav aria-label="On this page">
-          <ol role="list">
-            <li><a href="#cost-breakdown"><span class="docs-number">1</span> <span>Cost breakdown</span></a></li>
-            <li><a href="#fasteners-and-pins"><span class="docs-number">2</span> <span>Fasteners and Pins</span></a></li>
-            <li><a href="#bearings-and-tendon-hardware"><span class="docs-number">3</span> <span>Bearings and Tendon Hardware</span></a></li>
-            <li><a href="#actuation-and-tactile-sensors"><span class="docs-number">4</span> <span>Actuation and Tactile Sensors</span></a></li>
-            <li><a href="#return-springs"><span class="docs-number">5</span> <span>Return Springs</span></a></li>
-            <li><a href="#electronics-and-cables"><span class="docs-number">6</span> <span>Electronics and Cables</span></a></li>
-            <li><a href="#structure-print-and-skinning"><span class="docs-number">7</span> <span>Structure, Print and Skinning</span></a></li>
-          </ol>
-      </nav>
-    </details>
-
-    <article class="docs-article" aria-labelledby="guide">
-      <header>
-      <a class="docs-back" href="../doc.html">← All docs</a>
-        <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Bill of Materials</span></h1>
-      </header>
-
-      <p><strong>Estimated base cost per hand: CNY 9,259.30 / USD 1,388.06.</strong></p>
-
-      <p>Budget based on recorded listings and quotes; 1 CNY = 0.14991 USD (2026-12-04). Pack and batch prices are prorated. Line totals use unrounded unit prices, then round to cents; subtotals and the grand total sum the displayed line totals in each currency. See the <a href="assembly-guide.html">Assembly Guide</a>.</p>
-
-      <aside class="docs-note"><p><strong>All prices in the tables are China purchase prices.</strong> Unit prices and line totals are in CNY from Chinese suppliers (Tmall, Taobao, JLCPCB, LCSC). The USD column converts them at the rate above for budgeting only; it is not a quote for buying outside China.</p></aside>
-
-      <p><strong>International sourcing:</strong> The purchase column lists product pages, alternatives, and custom or quote-only parts. “Verify fit/spec” flags candidates that are not confirmed drop-in replacements. Stock, minimum order quantities, shipping and taxes depend on your destination; the table prices are unchanged China-based estimates.</p>
-
-      <h2 id="cost-breakdown" tabindex="-1"><span class="docs-number">1</span> Cost breakdown</h2>
-
-      <p><img src="../assets/docs/bom/images/cost-breakdown.png?v=c19b14f0" width="720" alt="MM-Hand base cost for one hand" height="450" loading="lazy" decoding="async"></p>
-
-      <p>The chart and table show the same categories, ordered by share of the one-hand base cost.</p>
-
-      <div class="docs-table-wrap"><table class="docs-table">
+<a class="docs-skip-link" href="#guide">Skip to document</a>
+<header class="site-header">
+<nav aria-label="Main navigation" class="site-nav site-shell">
+<div class="site-brands">
+<a aria-label="HKU MMLab homepage" class="site-logo" href="https://mmlab.hk/">
+<img alt="HKU MMLAB" class="site-logo-image" height="636" src="../assets/images/mmlab-logo-white.png" width="2138"/>
+</a>
+<a aria-label="Shenzhen Loop Area Institute English homepage" class="site-logo" href="https://www.slai.edu.cn/en" hreflang="en">
+<img alt="Shenzhen Loop Area Institute" class="site-logo-image" height="42" src="../assets/images/slai-logo-en-white.svg" width="174"/>
+</a>
+</div>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle" data-menu-toggle="" type="button"><span></span><span></span></button>
+<div class="nav-links" data-nav-links="">
+<a href="../">MM-Hand</a>
+<a class="active" href="../doc.html">Docs</a>
+<a href="../#contact">Contact</a>
+<a href="../order.html">Order</a>
+<a href="../team.html">Team</a>
+<a class="nav-language" data-lang-switch="" href="../zh/docs/bill-of-materials.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+</div>
+</nav>
+</header>
+<main class="site-shell docs-layout">
+<details class="docs-toc">
+<summary>On this page</summary>
+<nav aria-label="On this page">
+<ol role="list">
+<li><a href="#cost-breakdown"><span class="docs-number">1</span> <span>Cost breakdown</span></a></li>
+<li><a href="#fasteners-and-pins"><span class="docs-number">2</span> <span>Fasteners and Pins</span></a></li>
+<li><a href="#bearings-and-tendon-hardware"><span class="docs-number">3</span> <span>Bearings and Tendon Hardware</span></a></li>
+<li><a href="#actuation-and-tactile-sensors"><span class="docs-number">4</span> <span>Actuation and Tactile Sensors</span></a></li>
+<li><a href="#return-springs"><span class="docs-number">5</span> <span>Return Springs</span></a></li>
+<li><a href="#electronics-and-cables"><span class="docs-number">6</span> <span>Electronics and Cables</span></a></li>
+<li><a href="#structure-print-and-skinning"><span class="docs-number">7</span> <span>Structure, Print and Skinning</span></a></li>
+</ol>
+</nav>
+</details>
+<article aria-labelledby="guide" class="docs-article">
+<header>
+<a class="docs-back" href="../doc.html">← All docs</a>
+<h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Bill of Materials</span></h1>
+</header>
+<p>Estimated base cost per hand: CNY 9,224.91 / USD 1,382.90.</p><p>All table prices are China purchase prices in CNY. USD is shown for budgeting only, at 1 CNY = 0.14991 USD (2026-12-04).</p><aside class="docs-note"><p><strong>International purchase links are similar alternatives we found; they have not been verified.</strong> Check specifications, stock, shipping and taxes before ordering.</p></aside><h2 id="cost-breakdown" tabindex="-1"><span class="docs-number">1</span> Cost breakdown</h2>
+<p><img alt="MM-Hand base cost for one hand" decoding="async" height="450" loading="lazy" src="../assets/docs/bom/images/cost-breakdown.png?v=115722f6" width="720"/></p>
+<div class="docs-table-wrap"><table class="docs-table">
 <thead>
 <tr>
 <th scope="col">Category</th>
-<th style="text-align: right;" scope="col">Cost (CNY)</th>
-<th style="text-align: right;" scope="col">Cost (USD)</th>
-<th style="text-align: right;" scope="col">Share</th>
+<th scope="col" style="text-align: right;">Cost (CNY)</th>
+<th scope="col" style="text-align: right;">Cost (USD)</th>
+<th scope="col" style="text-align: right;">Share</th>
 </tr>
 </thead>
 <tbody>
@@ -87,18 +73,18 @@
 <td>Tactile Sensors</td>
 <td style="text-align: right;">¥3,435.00</td>
 <td style="text-align: right;">$514.94</td>
-<td style="text-align: right;">37.1%</td>
+<td style="text-align: right;">37.2%</td>
 </tr>
 <tr>
 <td>Actuation</td>
-<td style="text-align: right;">¥3,202.20</td>
-<td style="text-align: right;">$480.04</td>
-<td style="text-align: right;">34.6%</td>
+<td style="text-align: right;">¥3,172.50</td>
+<td style="text-align: right;">$475.59</td>
+<td style="text-align: right;">34.4%</td>
 </tr>
 <tr>
 <td>Electronics and Cables</td>
-<td style="text-align: right;">¥2,196.49</td>
-<td style="text-align: right;">$329.26</td>
+<td style="text-align: right;">¥2,187.49</td>
+<td style="text-align: right;">$327.91</td>
 <td style="text-align: right;">23.7%</td>
 </tr>
 <tr>
@@ -121,812 +107,758 @@
 </tr>
 <tr>
 <td>Fasteners and Pins</td>
-<td style="text-align: right;">¥6.50</td>
-<td style="text-align: right;">$0.99</td>
+<td style="text-align: right;">¥10.81</td>
+<td style="text-align: right;">$1.63</td>
 <td style="text-align: right;">0.1%</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>¥9,259.30</strong></td>
-<td style="text-align: right;"><strong>$1,388.06</strong></td>
+<td style="text-align: right;"><strong>¥9,224.91</strong></td>
+<td style="text-align: right;"><strong>$1,382.90</strong></td>
 <td style="text-align: right;"><strong>100%</strong></td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <h2 id="fasteners-and-pins" tabindex="-1"><span class="docs-number">2</span> Fasteners and Pins</h2>
-
-      <p>The base cost excludes unpriced parts.</p>
-
-      <p class="bom-scroll-hint">On narrower screens, scroll the tables sideways to see all columns.</p>
-
-      <div class="docs-table-wrap" role="region" aria-label="Fasteners and Pins table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
+<h2 id="fasteners-and-pins" tabindex="-1"><span class="docs-number">2</span> Fasteners and Pins</h2>
+<p>The base cost excludes unpriced parts.</p>
+<p class="bom-scroll-hint">On narrower screens, scroll the tables sideways to see all columns.</p>
+<div aria-label="Fasteners and Pins table (scroll horizontally for more columns)" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th scope="col">Part</th>
-<th scope="col">Specification</th>
-<th style="text-align: center;" scope="col">Photo</th>
-<th style="text-align: right;" scope="col">Qty. for One Hand</th>
-<th style="text-align: right;" scope="col">Unit Price (CNY)</th>
-<th style="text-align: right;" scope="col">Unit Price (USD)</th>
-<th scope="col">China Purchase Link</th>
-<th scope="col">International Purchase Link</th>
-<th style="text-align: right;" scope="col">Line Total (CNY)</th>
-<th style="text-align: right;" scope="col">Line Total (USD)</th>
+<th class="bom-col-part" scope="col">Part</th>
+<th class="bom-col-spec" scope="col">Specification</th>
+<th class="bom-col-photo" scope="col" style="text-align: center;">Photo</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">Qty. for One Hand</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">Unit Price (CNY)</th>
+<th class="bom-col-unit-usd" scope="col" style="text-align: right;">Unit Price (USD)</th>
+<th class="bom-col-cn-link" scope="col">China Purchase Link</th>
+<th class="bom-col-intl-link" scope="col">International Purchase Link</th>
+<th class="bom-col-notes" scope="col">Purchasing notes</th><th class="bom-col-line-cny" scope="col" style="text-align: right;">Line Total (CNY)</th>
+<th class="bom-col-line-usd" scope="col" style="text-align: right;">Line Total (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">Heat-set insert</th>
-<td>M2 × 3 × 3 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-01.png" width="64" alt="Heat-set insert M2 × 3 × 3 mm" height="52" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">¥0.07 / pc</td>
-<td style="text-align: right;">$0.01049 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=6117739497526">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C51938845.html">LCSC Global</a> / <a href="https://www.amazon.com/dp/B0CTCQWVYY">Amazon</a> / <a href="https://es.aliexpress.com/item/1005008666672949.html">AliExpress</a> · Select 3 mm length and 3 mm OD</td>
-<td style="text-align: right;">¥1.05</td>
-<td style="text-align: right;">$0.16</td>
+<th class="bom-col-part" scope="row">Heat-set insert</th>
+<td class="bom-col-spec">M2 × 3 × 3 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Heat-set insert M2 × 3 × 3 mm" decoding="async" height="52" loading="lazy" src="../assets/docs/bom/images/item-01.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">15</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.07 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.01049 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=6117739497526">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0CTCQWVYY">Amazon</a></td>
+<td class="bom-col-notes">Order 3 mm length × 3 mm OD.</td><td class="bom-col-line-cny" style="text-align: right;">¥1.05</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.16</td>
 </tr>
 <tr>
-<th scope="row">Heat-set insert</th>
-<td>M1.6 × 3 × 2.5 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-02.png" width="64" alt="Heat-set insert M1.6 × 3 × 2.5 mm" height="53" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">¥0.055 / pc</td>
-<td style="text-align: right;">$0.00825 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=5140415221221">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C51938937.html">LCSC Global</a> / <a href="https://es.aliexpress.com/item/1005008318533389.html">AliExpress</a> · Select M1.6, 3 mm length and 2.5 mm OD</td>
-<td style="text-align: right;">¥1.38</td>
-<td style="text-align: right;">$0.21</td>
+<th class="bom-col-part" scope="row">Heat-set insert</th>
+<td class="bom-col-spec">M1.6 × 3 × 2.5 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Heat-set insert M1.6 × 3 × 2.5 mm" decoding="async" height="53" loading="lazy" src="../assets/docs/bom/images/item-02.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">25</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.055 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00825 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=745081510888&amp;skuId=5140415221221">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/product-detail/C51938937.html">LCSC Global</a></td>
+<td class="bom-col-notes">Order M1.6, 3 mm length × 2.5 mm OD.</td><td class="bom-col-line-cny" style="text-align: right;">¥1.38</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.21</td>
 </tr>
 <tr>
-<th scope="row">Hex nut</th>
-<td>M2</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-03.png" width="64" alt="Hex nut M2" height="55" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥0.06 / pc</td>
-<td style="text-align: right;">$0.00899 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=549640610734&amp;skuId=3507734575864">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.amazon.ca/dp/B0FMRGHP8T">Amazon Canada</a></td>
-<td style="text-align: right;">¥1.62</td>
-<td style="text-align: right;">$0.24</td>
+<th class="bom-col-part" scope="row">Hex nut</th>
+<td class="bom-col-spec">M2</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Hex nut M2" decoding="async" height="55" loading="lazy" src="../assets/docs/bom/images/item-03.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.06 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00899 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=549640610734&amp;skuId=3507734575864">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FMRGHP8T">Amazon</a></td>
+<td class="bom-col-notes">—</td><td class="bom-col-line-cny" style="text-align: right;">¥1.62</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.24</td>
 </tr>
 <tr>
-<th scope="row">Winch tendon anchor nut</th>
-<td>M2.5 (1 per winch)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Winch tendon anchor nut</th>
+<td class="bom-col-spec">M2.5 (1 per winch)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-unit-usd" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://www.taobao.com/list/item/SytWM2k2eU8rcm9JbGdaVEJDYjJNZz09.htm">Guwanji on Taobao</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07H3WGLJN">Amazon</a></td>
+<td class="bom-col-notes">Confirm M2.5 fit; the listing is a general-purpose hex nut.</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">Screw</th>
-<td>M2 × 10 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-04.png" width="64" alt="Screw M2 × 10 mm" height="57" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">¥0.04 / pc</td>
-<td style="text-align: right;">$0.006 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=671590959819&amp;skuId=5199969587473">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.daraz.com.bd/products/400-2-3-304-i361385721.html">Daraz Bangladesh</a> · 10 mm Phillips wafer-head screws in kit; verify Ø4 × 0.8 mm head clearance</td>
-<td style="text-align: right;">¥0.92</td>
-<td style="text-align: right;">$0.14</td>
+<th class="bom-col-part" scope="row">Screw</th>
+<td class="bom-col-spec">M2 × 10 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Screw M2 × 10 mm" decoding="async" height="57" loading="lazy" src="../assets/docs/bom/images/item-04.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">23</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0205 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00307 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6093104378375">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B07LGWJ9LJ">Amazon</a></td>
+<td class="bom-col-notes">¥4.10 per 200 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.47</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.07</td>
 </tr>
 <tr>
-<th scope="row">Screw</th>
-<td>M2 × 12 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-05.png" width="64" alt="Screw M2 × 12 mm" height="57" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥0.044 / pc</td>
-<td style="text-align: right;">$0.0066 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=671590959819&amp;skuId=5199969587474">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.daraz.com.bd/products/400-2-3-304-i361385721.html">Daraz Bangladesh</a> · 12 mm Phillips wafer-head screws in kit; verify Ø4 × 0.8 mm head clearance</td>
-<td style="text-align: right;">¥0.44</td>
-<td style="text-align: right;">$0.07</td>
+<th class="bom-col-part" scope="row">Screw</th>
+<td class="bom-col-spec">M2 × 12 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Screw M2 × 12 mm" decoding="async" height="57" loading="lazy" src="../assets/docs/bom/images/item-05.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0205 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00307 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6093104378386">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B07YS97V1N">Amazon</a></td>
+<td class="bom-col-notes">¥4.10 per 200 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.21</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.03</td>
 </tr>
 <tr>
-<th scope="row">Screw</th>
-<td>M2 × 8 mm</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Screw</th>
+<td class="bom-col-spec">M2 × 8 mm</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">20</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.017 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00255 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6306749023396">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07M6RTWCC">Amazon</a></td>
+<td class="bom-col-notes">¥3.40 per 200 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.34</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.05</td>
 </tr>
 <tr>
-<th scope="row">Servo mounting screw</th>
-<td>M2 × 16 mm</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">108</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Servo mounting screw</th>
+<td class="bom-col-spec">M2 × 16 mm</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">108</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0234 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00351 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=4407648573032">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07YCBLK2S">Amazon</a></td>
+<td class="bom-col-notes">¥2.34 per 100 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥2.53</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.38</td>
 </tr>
 <tr>
-<th scope="row">Finger-to-palm mounting screw</th>
-<td>M2 × 22 mm</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Finger-to-palm mounting screw</th>
+<td class="bom-col-spec">M2 × 22 mm</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">8</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0516 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00774 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6093104378365">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B07YS91YDM">Amazon</a></td>
+<td class="bom-col-notes">¥5.16 per 100 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.41</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.06</td>
 </tr>
 <tr>
-<th scope="row">Encoder mounting screw</th>
-<td>M1.6 × 5 mm (5 per finger)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Encoder mounting screw</th>
+<td class="bom-col-spec">M1.6 × 5 mm (5 per finger)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">25</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0331 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00496 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=3194843893692">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SDMF13">Amazon</a></td>
+<td class="bom-col-notes">¥3.31 per 100 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.83</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.12</td>
 </tr>
 <tr>
-<th scope="row">Tactile fingertip sensor screw</th>
-<td>M1.4 × 6 mm (2 per finger)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Tactile fingertip sensor screw</th>
+<td class="bom-col-spec">M1.4 × 6 mm (2 per finger)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0243 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00364 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=3194843893690">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SHSZ4T">Amazon</a></td>
+<td class="bom-col-notes">¥2.43 per 100 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.24</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.04</td>
 </tr>
 <tr>
-<th scope="row">Tactile finger-pad sensor screw</th>
-<td>M1.4 × 10 mm (4 per finger)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Tactile finger-pad sensor screw</th>
+<td class="bom-col-spec">M1.4 × 10 mm (4 per finger)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">20</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0322 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00483 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=3204331712588">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SCH44X">Amazon</a></td>
+<td class="bom-col-notes">¥3.22 per 100 pcs after store discount; pan head.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.64</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.10</td>
 </tr>
 <tr>
-<th scope="row">Return spring screw (head Ø6 mm)</th>
-<td>M2 × 5 mm, head6 (2 per finger; Figure 62 positions 2 &amp; 3)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Return spring screw (head Ø6 mm)</th>
+<td class="bom-col-spec">M2 × 5 mm, head6 (2 per finger; Figure 63 positions 2 &amp; 3)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-unit-usd" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://pcdetail.taobao.com/RHo0RC9GUUYwdlZNM2xHMlowRTB6Zz09.html">Mushroom-head screws on Taobao</a></td>
+<td class="bom-col-intl-link"><a href="https://accu-components.com/us/large-slotted-pan-head-screws/611747-SFPL-M2-5-A1">Accu</a></td>
+<td class="bom-col-notes">Slotted, not Phillips; head Ø6 mm.</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">Return spring screw (head Ø5 mm)</th>
-<td>M2 × 5 mm, head5 (1 per finger; Figure 62 position 1)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Return spring screw (head Ø5 mm)</th>
+<td class="bom-col-spec">M2 × 5 mm, head5 (1 per finger; Figure 63 position 1)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-unit-usd" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://pcdetail.taobao.com/RHo0RC9GUUYwdlZNM2xHMlowRTB6Zz09.html">Mushroom-head screws on Taobao</a></td>
+<td class="bom-col-intl-link"><a href="https://www.aliexpress.com/item/1005004501537826.html">AliExpress</a></td>
+<td class="bom-col-notes">Confirm M2 × 5 mm and a Ø5 mm head.</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">Tactile sensor locating screw (spare)</th>
-<td>M1.4 × 12 mm (spare for locating tight finger-pad holes)</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">As needed</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>Pending</td>
-<td>Pending</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">Tactile sensor locating screw (spare)</th>
+<td class="bom-col-spec">M1.4 × 12 mm (spare for locating tight finger-pad holes)</td>
+<td class="bom-col-photo" style="text-align: center;">—</td>
+<td class="bom-col-qty" style="text-align: right;">As needed</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0236 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00354 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=535442106403&amp;skuId=6091097682769">Tmall</a></td>
+<td class="bom-col-intl-link"><a href="https://www.amazon.com/dp/B0C1SGTJNX">Amazon</a></td>
+<td class="bom-col-notes">¥4.72 per 200 pcs after store discount; spare, not in total.</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">Dowel pin</th>
-<td>Ø1 × 8 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-06.png" width="64" alt="Dowel pin Ø1 × 8 mm" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">¥0.0315 / pc</td>
-<td style="text-align: right;">$0.00472 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096021">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> / <a href="https://www.amazon.com/dp/B0FJBWY7S4">Amazon</a> · Select Ø1 × 8 mm; verify fit before bulk purchase</td>
-<td style="text-align: right;">¥0.47</td>
-<td style="text-align: right;">$0.07</td>
+<th class="bom-col-part" scope="row">Dowel pin</th>
+<td class="bom-col-spec">Ø1 × 8 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Dowel pin Ø1 × 8 mm" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-06.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">15</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0315 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00472 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096021">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FJBWY7S4">Amazon</a></td>
+<td class="bom-col-notes">—</td><td class="bom-col-line-cny" style="text-align: right;">¥0.47</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.07</td>
 </tr>
 <tr>
-<th scope="row">Dowel pin</th>
-<td>Ø1 × 10 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-07.png" width="64" alt="Dowel pin Ø1 × 10 mm" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥0.032 / pc</td>
-<td style="text-align: right;">$0.0048 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096023">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> / <a href="https://www.amazon.com/dp/B0BC8WXG7V">Amazon</a> · Select Ø1 × 10 mm; verify fit before bulk purchase</td>
-<td style="text-align: right;">¥0.32</td>
-<td style="text-align: right;">$0.05</td>
+<th class="bom-col-part" scope="row">Dowel pin</th>
+<td class="bom-col-spec">Ø1 × 10 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Dowel pin Ø1 × 10 mm" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/item-07.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.032 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.0048 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096023">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0BC8WXG7V">Amazon</a></td>
+<td class="bom-col-notes">—</td><td class="bom-col-line-cny" style="text-align: right;">¥0.32</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.05</td>
 </tr>
 <tr>
-<th scope="row">Dowel pin</th>
-<td>Ø1 × 14 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-08.png" width="64" alt="Dowel pin Ø1 × 14 mm" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥0.035 / pc</td>
-<td style="text-align: right;">$0.00525 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096118">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> · Select Ø1 × 14 mm; verify fit before bulk purchase</td>
-<td style="text-align: right;">¥0.18</td>
-<td style="text-align: right;">$0.03</td>
+<th class="bom-col-part" scope="row">Dowel pin</th>
+<td class="bom-col-spec">Ø1 × 14 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Dowel pin Ø1 × 14 mm" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-08.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.035 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00525 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=522002486638&amp;skuId=6040665096118">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.aliexpress.com/item/1005004143852668.html">AliExpress</a> / <a href="https://www.amazon.co.jp/dp/B0FNM8WTC1">Amazon Japan</a></td>
+<td class="bom-col-notes">Confirm Ø1 × 14 mm and head shape.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.18</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.03</td>
 </tr>
 <tr>
-<th scope="row">Dowel pin</th>
-<td>Ø2 × 4 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-09.png" width="64" alt="Dowel pin Ø2 × 4 mm" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥0.0242 / pc</td>
-<td style="text-align: right;">$0.00363 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=682759723938&amp;skuId=5058337319823">Tmall</a></td>
-<td class="bom-purchase-link">Verify fit/spec: <a href="https://www.amazon.co.uk/dp/B0BC8SJC8H">Amazon UK</a> / <a href="https://www.trfastenings.com/Products/Catalogue/Other-Hardware/Pins-and-Keys/Pins/Parallel-Dowel/ISO2338-h8-Tolerance/TR00033917-399">TR Fastenings (h8, A1 stainless; enquiry)</a> · Confirm diameter 0/−0.02 mm and length ±0.05 mm before ordering</td>
-<td style="text-align: right;">¥0.12</td>
-<td style="text-align: right;">$0.02</td>
+<th class="bom-col-part" scope="row">Dowel pin</th>
+<td class="bom-col-spec">Ø2 × 4 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Dowel pin Ø2 × 4 mm" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/item-09.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.0242 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.00363 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=682759723938&amp;skuId=5058337319823">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FJBMLJZW">Amazon</a></td>
+<td class="bom-col-notes">Confirm diameter 0/−0.02 mm and length ±0.05 mm.</td><td class="bom-col-line-cny" style="text-align: right;">¥0.12</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.02</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <h2 id="bearings-and-tendon-hardware" tabindex="-1"><span class="docs-number">3</span> Bearings and Tendon Hardware</h2>
-
-      <div class="docs-table-wrap" role="region" aria-label="Bearings and Tendon Hardware table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
+<h2 id="bearings-and-tendon-hardware" tabindex="-1"><span class="docs-number">3</span> Bearings and Tendon Hardware</h2>
+<div aria-label="Bearings and Tendon Hardware table (scroll horizontally for more columns)" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th scope="col">Part</th>
-<th scope="col">Specification</th>
-<th style="text-align: center;" scope="col">Photo</th>
-<th style="text-align: right;" scope="col">Qty. for One Hand</th>
-<th style="text-align: right;" scope="col">Unit Price (CNY)</th>
-<th style="text-align: right;" scope="col">Unit Price (USD)</th>
-<th scope="col">China Purchase Link</th>
-<th scope="col">International Purchase Link</th>
-<th style="text-align: right;" scope="col">Line Total (CNY)</th>
-<th style="text-align: right;" scope="col">Line Total (USD)</th>
+<th class="bom-col-part" scope="col">Part</th>
+<th class="bom-col-spec" scope="col">Specification</th>
+<th class="bom-col-photo" scope="col" style="text-align: center;">Photo</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">Qty. for One Hand</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">Unit Price (CNY)</th>
+<th class="bom-col-unit-usd" scope="col" style="text-align: right;">Unit Price (USD)</th>
+<th class="bom-col-cn-link" scope="col">China Purchase Link</th>
+<th class="bom-col-intl-link" scope="col">International Purchase Link</th>
+<th class="bom-col-notes" scope="col">Purchasing notes</th><th class="bom-col-line-cny" scope="col" style="text-align: right;">Line Total (CNY)</th>
+<th class="bom-col-line-usd" scope="col" style="text-align: right;">Line Total (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">Finger bearing</th>
-<td>B676ZZ, 6 × 10 × 3 mm (bore × OD × width)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-10.png" width="64" alt="Finger bearing B676ZZ, 6 × 10 × 3 mm (bore × OD × width)" height="55" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">¥0.80 / pc</td>
-<td style="text-align: right;">$0.11993 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=891788413974&amp;skuId=5739441801261">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://fr.misumi-ec.com/vona2/detail/110300107560/?HissuCode=B676ZZ">MISUMI Europe (B676ZZ)</a> · Business account may be required</td>
-<td style="text-align: right;">¥32.00</td>
-<td style="text-align: right;">$4.80</td>
+<th class="bom-col-part" scope="row">Finger bearing</th>
+<td class="bom-col-spec">B676ZZ, 6 × 10 × 3 mm (bore × OD × width)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Finger bearing B676ZZ, 6 × 10 × 3 mm (bore × OD × width)" decoding="async" height="55" loading="lazy" src="../assets/docs/bom/images/item-10.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">40</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.80 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.11993 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=891788413974&amp;skuId=5739441801261">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0GWXMQVG9">Amazon</a></td>
+<td class="bom-col-notes">Listing is MR106ZZ, also 6 × 10 × 3 mm; confirm before ordering.</td><td class="bom-col-line-cny" style="text-align: right;">¥32.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$4.80</td>
 </tr>
 <tr>
-<th scope="row">Flanged bearing</th>
-<td>F6703, 17 × 23 × 4 mm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-11.png" width="64" alt="Flanged bearing F6703, 17 × 23 × 4 mm" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">¥3.60 / pc</td>
-<td style="text-align: right;">$0.53968 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=806512198040&amp;skuId=5654287559921">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.skdin.com/products/productid-F6703ZZ">SKDIN (F6703ZZ)</a> · Flange Ø24.5 × 0.8 mm</td>
-<td style="text-align: right;">¥7.20</td>
-<td style="text-align: right;">$1.08</td>
+<th class="bom-col-part" scope="row">Flanged bearing</th>
+<td class="bom-col-spec">F6703, 17 × 23 × 4 mm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Flanged bearing F6703, 17 × 23 × 4 mm" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-11.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">2</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥3.60 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.53968 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=806512198040&amp;skuId=5654287559921">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.mcmaster.com/4390N172/">McMaster-Carr</a></td>
+<td class="bom-col-notes">Flange Ø24.5 × 0.8 mm.</td><td class="bom-col-line-cny" style="text-align: right;">¥7.20</td>
+<td class="bom-col-line-usd" style="text-align: right;">$1.08</td>
 </tr>
 <tr>
-<th scope="row">Magnet</th>
-<td>Ø4 × 1 mm, diametrically magnetized (original build: N52)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-12.png" width="64" alt="Magnet N52, radially magnetized, 4 × 1 mm" height="62" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">¥0.60 / pc</td>
-<td style="text-align: right;">$0.08995 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=814577964499&amp;skuId=6161621729019">Taobao</a></td>
-<td class="bom-purchase-link">Alternative: <a href="https://www.buyneomagnets.com/p/4mm-x-1mm-diametrically-magnetized-disc-magnet-neodymium-round-magnets-n35-rare-earth-radial-magnets-100-pack/">BuyNeoMagnets (N35)</a> · Ø4 × 1 mm, diametrically magnetized. Weaker grade than N52; verify joint encoder readings on a sample.</td>
-<td style="text-align: right;">¥12.60</td>
-<td style="text-align: right;">$1.89</td>
+<th class="bom-col-part" scope="row">Magnet</th>
+<td class="bom-col-spec">Ø4 × 1 mm, diametrically magnetized (original build: N52)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Magnet N52, radially magnetized, 4 × 1 mm" decoding="async" height="62" loading="lazy" src="../assets/docs/bom/images/item-12.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">21</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.60 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.08995 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=814577964499&amp;skuId=6161621729019">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.aliexpress.com/item/33023230121.html">AliExpress</a></td>
+<td class="bom-col-notes">Select diametric magnetization; a lower grade may change encoder readings.</td><td class="bom-col-line-cny" style="text-align: right;">¥12.60</td>
+<td class="bom-col-line-usd" style="text-align: right;">$1.89</td>
 </tr>
 <tr>
-<th scope="row">Dyneema tendon</th>
-<td>Ø1 mm, blue, yellow, red, and white; 27 lengths of 160 cm</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-13.png" width="64" alt="Dyneema tendon Ø1 mm, blue, yellow, red, and white; 27 lengths of 160 cm" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">43.2 m</td>
-<td style="text-align: right;">¥0.95 / m</td>
-<td style="text-align: right;">$0.14241 / m</td>
-<td><a href="https://item.taobao.com/item.htm?id=992763971510&amp;skuId=6135197782439">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.schnurhaus.shop/en/c/cord-rope/1mm">Schnurhaus (LIROS D-Pro)</a> · Select the four colors in 1 mm Dyneema SK78; cut to length</td>
-<td style="text-align: right;">¥41.04</td>
-<td style="text-align: right;">$6.15</td>
+<th class="bom-col-part" scope="row">Dyneema tendon</th>
+<td class="bom-col-spec">Ø1 mm, blue, yellow, red, and white; 27 lengths of 160 cm</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Dyneema tendon Ø1 mm, blue, yellow, red, and white; 27 lengths of 160 cm" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/item-13.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">43.2 m</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.95 / m</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.14241 / m</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=992763971510&amp;skuId=6135197782439">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.liros.com/catalog/de/d-pro-1mm-p871/">LIROS D-Pro</a></td>
+<td class="bom-col-notes">Budgeted at ¥0.95/m; confirm the four-colour mix.</td><td class="bom-col-line-cny" style="text-align: right;">¥41.04</td>
+<td class="bom-col-line-usd" style="text-align: right;">$6.15</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <h2 id="actuation-and-tactile-sensors" tabindex="-1"><span class="docs-number">4</span> Actuation and Tactile Sensors</h2>
-
-      <div class="docs-table-wrap" role="region" aria-label="Actuation and Tactile Sensors table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
+<h2 id="actuation-and-tactile-sensors" tabindex="-1"><span class="docs-number">4</span> Actuation and Tactile Sensors</h2>
+<div aria-label="Actuation and Tactile Sensors table (scroll horizontally for more columns)" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th scope="col">Part</th>
-<th scope="col">Specification</th>
-<th style="text-align: center;" scope="col">Photo</th>
-<th style="text-align: right;" scope="col">Qty. for One Hand</th>
-<th style="text-align: right;" scope="col">Unit Price (CNY)</th>
-<th style="text-align: right;" scope="col">Unit Price (USD)</th>
-<th scope="col">China Purchase Link</th>
-<th scope="col">International Purchase Link</th>
-<th style="text-align: right;" scope="col">Line Total (CNY)</th>
-<th style="text-align: right;" scope="col">Line Total (USD)</th>
+<th class="bom-col-part" scope="col">Part</th>
+<th class="bom-col-spec" scope="col">Specification</th>
+<th class="bom-col-photo" scope="col" style="text-align: center;">Photo</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">Qty. for One Hand</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">Unit Price (CNY)</th>
+<th class="bom-col-unit-usd" scope="col" style="text-align: right;">Unit Price (USD)</th>
+<th class="bom-col-cn-link" scope="col">China Purchase Link</th>
+<th class="bom-col-intl-link" scope="col">International Purchase Link</th>
+<th class="bom-col-notes" scope="col">Purchasing notes</th><th class="bom-col-line-cny" scope="col" style="text-align: right;">Line Total (CNY)</th>
+<th class="bom-col-line-usd" scope="col" style="text-align: right;">Line Total (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">FEETECH servo</th>
-<td>STS3215-12V (ST-3215-C018, 1:345 gear ratio)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-servo-c018.png" width="64" alt="FEETECH servo STS3215-12V (ST-3215-C018, 1:345 gear ratio)" height="43" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥110.00 / pc</td>
-<td style="text-align: right;">$16.4901 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=615340872015&amp;skuId=5415390069138">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.alibaba.com/suppliersubdomainalibabacom/product-detail/_1601216757543.html">FEETECH on Alibaba</a> / <a href="https://armdojo.com/products/feetech-sts3215-serial-bus-servo">ArmDojo</a> · Select C018, 12 V, 1:345</td>
-<td style="text-align: right;">¥2,970.00</td>
-<td style="text-align: right;">$445.23</td>
+<th class="bom-col-part" scope="row">FEETECH servo</th>
+<td class="bom-col-spec">STS3215-12V (ST-3215-C018, 1:345 gear ratio)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="FEETECH servo STS3215-12V (ST-3215-C018, 1:345 gear ratio)" decoding="async" height="43" loading="lazy" src="../assets/docs/bom/images/photo-servo-c018.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥110.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$16.4901 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=615340872015&amp;skuId=5415390069138">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B0FMY17QRT">Amazon</a></td>
+<td class="bom-col-notes">¥110 is a reference price, not a verified checkout price.</td><td class="bom-col-line-cny" style="text-align: right;">¥2,970.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$445.23</td>
 </tr>
 <tr>
-<th scope="row">Servo winch pulley</th>
-<td>1/10 RC 25T winch wheel</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-15.png" width="64" alt="Servo winch pulley 1/10 RC 25T winch wheel" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥7.50 / pc</td>
-<td style="text-align: right;">$1.12433 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=993816010271">Taobao</a></td>
-<td class="bom-purchase-link">Verify fit/spec: <a href="https://www.amazon.com/dp/B09LD1NN51">Amazon (CrazyHobby)</a> · Verify spline seating, drum dimensions and tendon anchor against the hub</td>
-<td style="text-align: right;">¥202.50</td>
-<td style="text-align: right;">$30.36</td>
+<th class="bom-col-part" scope="row">Servo winch pulley</th>
+<td class="bom-col-spec">1/10 RC 25T winch wheel</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Servo winch pulley 1/10 RC 25T winch wheel" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-15.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥7.50 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$1.12433 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=993816010271">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B09LD1NN51">Amazon</a></td>
+<td class="bom-col-notes">Check spline seating, drum dimensions and tendon anchor.</td><td class="bom-col-line-cny" style="text-align: right;">¥202.50</td>
+<td class="bom-col-line-usd" style="text-align: right;">$30.36</td>
+</tr>
+<tr><th class="bom-col-part">Winch retaining screw</th><td class="bom-col-spec">M3-head Phillips screw supplied with the FEETECH servo, used to fasten the metal winch to the servo</td><td class="bom-col-photo">—</td><td class="bom-col-qty">27 (1 per winch)</td><td class="bom-col-unit-cny">—</td><td class="bom-col-unit-usd">—</td><td class="bom-col-cn-link">Included with FEETECH servo</td><td class="bom-col-intl-link">Included with FEETECH servo</td><td class="bom-col-notes">—</td><td class="bom-col-line-cny">—</td><td class="bom-col-line-usd">—</td></tr>
+<tr>
+<th class="bom-col-part" scope="row">PaXini finger-pad tactile sensor</th>
+<td class="bom-col-spec">S1610 (PX6AX-GEN4-IP-S1610-Elite)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="PaXini finger-pad tactile sensor S1610 (PX6AX-GEN4-IP-S1610-Elite)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-paxini-s1610.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥199.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$29.83209 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565682">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://paxini.com/en/ax/gen4">PaXini GEN4</a> / <a href="https://paxini.com/us/">PaXini Global Sales</a></td>
+<td class="bom-col-notes">Quote/inquiry only; request this exact model.</td><td class="bom-col-line-cny" style="text-align: right;">¥1,990.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$298.32</td>
 </tr>
 <tr>
-<th scope="row">Winch retaining screw</th>
-<td>M3-head Phillips screw supplied with the FEETECH servo, used to fasten the metal winch to the servo</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: right;">27 (1 per winch)</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td colspan="2">Included with the FEETECH servo</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">PaXini fingertip tactile sensor</th>
+<td class="bom-col-spec">S2015 (PX6AX-GEN4-DP-S2015-Elite)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="PaXini fingertip tactile sensor S2015 (PX6AX-GEN4-DP-S2015-Elite)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-paxini-s2015.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥199.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$29.83209 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565680">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://paxini.com/en/ax/gen4">PaXini GEN4</a> / <a href="https://paxini.com/us/">PaXini Global Sales</a></td>
+<td class="bom-col-notes">Quote/inquiry only; request this exact model.</td><td class="bom-col-line-cny" style="text-align: right;">¥995.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$149.16</td>
 </tr>
 <tr>
-<th scope="row">Servo horn</th>
-<td>25T metal round horn (silver)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-servo-horn.png" width="64" alt="Servo horn 25T metal round horn (silver)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥1.10 / pc</td>
-<td style="text-align: right;">$0.1649 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=608455077901">Taobao</a></td>
-<td class="bom-purchase-link">Verify fit/spec: <a href="https://www.amazon.com/dp/B07NRXQ5ZF">Amazon (uxcell)</a> · Silver 25T round horn; sample-check the four-hole mount and spline fit</td>
-<td style="text-align: right;">¥29.70</td>
-<td style="text-align: right;">$4.45</td>
+<th class="bom-col-part" scope="row">Sensor wiring harness</th>
+<td class="bom-col-spec">DF53, 180 mm cable length</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Sensor wiring harness DF53, 180 mm cable length" decoding="async" height="65" loading="lazy" src="../assets/docs/bom/images/item-18.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">15</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥18.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$2.69838 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=965246600488&amp;skuId=6243521550640">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini Mall</a></td>
+<td class="bom-col-notes">Select DF53–DF53, 180 mm; confirm delivery.</td><td class="bom-col-line-cny" style="text-align: right;">¥270.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$40.48</td>
 </tr>
 <tr>
-<th scope="row">PaXini finger-pad tactile sensor</th>
-<td>S1610 (PX6AX-GEN4-IP-S1610-Elite)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-paxini-s1610.png" width="64" alt="PaXini finger-pad tactile sensor S1610 (PX6AX-GEN4-IP-S1610-Elite)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥199.00 / pc</td>
-<td style="text-align: right;">$29.83209 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565682">Tmall</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://paxini.com/en/ax/gen4">PaXini official GEN4 catalog</a> / <a href="https://paxini.com/us/">Global Sales</a> · Request PX6AX-GEN4-IP-S1610-Elite</td>
-<td style="text-align: right;">¥1,990.00</td>
-<td style="text-align: right;">$298.32</td>
-</tr>
-<tr>
-<th scope="row">PaXini fingertip tactile sensor</th>
-<td>S2015 (PX6AX-GEN4-DP-S2015-Elite)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-paxini-s2015.png" width="64" alt="PaXini fingertip tactile sensor S2015 (PX6AX-GEN4-DP-S2015-Elite)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥199.00 / pc</td>
-<td style="text-align: right;">$29.83209 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=1073245263353&amp;skuId=6127101565680">Tmall</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://paxini.com/en/ax/gen4">PaXini official GEN4 catalog</a> / <a href="https://paxini.com/us/">Global Sales</a> · Request PX6AX-GEN4-DP-S2015-Elite</td>
-<td style="text-align: right;">¥995.00</td>
-<td style="text-align: right;">$149.16</td>
-</tr>
-<tr>
-<th scope="row">Sensor wiring harness</th>
-<td>DF53, 180 mm cable length</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-18.png" width="64" alt="Sensor wiring harness DF53, 180 mm cable length" height="65" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">¥18.00 / pc</td>
-<td style="text-align: right;">$2.69838 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=965246600488&amp;skuId=6243521550640">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini Mall (Chinese site)</a> · Select DF53–DF53, 180 mm. Check shipping at checkout.</td>
-<td style="text-align: right;">¥270.00</td>
-<td style="text-align: right;">$40.48</td>
-</tr>
-<tr>
-<th scope="row">Sensor wiring harness</th>
-<td>DF53, 90 mm cable length</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-harness-90mm.png" width="64" alt="Sensor wiring harness DF53, 90 mm cable length" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">¥18.00 / pc</td>
-<td style="text-align: right;">$2.69838 / pc</td>
-<td><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini mall</a></td>
-<td class="bom-purchase-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini Mall (Chinese site)</a> · Confirm the 90 mm option before ordering; do not substitute another length.</td>
-<td style="text-align: right;">¥180.00</td>
-<td style="text-align: right;">$26.98</td>
+<th class="bom-col-part" scope="row">Sensor wiring harness</th>
+<td class="bom-col-spec">DF53, 90 mm cable length</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Sensor wiring harness DF53, 90 mm cable length" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-harness-90mm.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥18.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$2.69838 / pc</td>
+<td class="bom-col-cn-link"><a href="https://mall.paxini.com/product/accessories/693a6f00929bffb3625ec7ff">PaXini mall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://paxini.com/us/">PaXini Global Sales</a></td>
+<td class="bom-col-notes">⚠ International link imperfect: inquire only; 90 mm is not a listed stock size.</td><td class="bom-col-line-cny" style="text-align: right;">¥180.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$26.98</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <h2 id="return-springs" tabindex="-1"><span class="docs-number">5</span> Return Springs</h2>
-
-      <div class="docs-table-wrap" role="region" aria-label="Return Springs table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
+<h2 id="return-springs" tabindex="-1"><span class="docs-number">5</span> Return Springs</h2>
+<div aria-label="Return Springs table (scroll horizontally for more columns)" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th scope="col">Part</th>
-<th scope="col">Specification</th>
-<th style="text-align: center;" scope="col">Photo</th>
-<th style="text-align: right;" scope="col">Qty. for One Hand</th>
-<th style="text-align: right;" scope="col">Unit Price (CNY)</th>
-<th style="text-align: right;" scope="col">Unit Price (USD)</th>
-<th scope="col">China Purchase Link</th>
-<th scope="col">International Purchase Link</th>
-<th style="text-align: right;" scope="col">Line Total (CNY)</th>
-<th style="text-align: right;" scope="col">Line Total (USD)</th>
+<th class="bom-col-part" scope="col">Part</th>
+<th class="bom-col-spec" scope="col">Specification</th>
+<th class="bom-col-photo" scope="col" style="text-align: center;">Photo</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">Qty. for One Hand</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">Unit Price (CNY)</th>
+<th class="bom-col-unit-usd" scope="col" style="text-align: right;">Unit Price (USD)</th>
+<th class="bom-col-cn-link" scope="col">China Purchase Link</th>
+<th class="bom-col-intl-link" scope="col">International Purchase Link</th>
+<th class="bom-col-notes" scope="col">Purchasing notes</th><th class="bom-col-line-cny" scope="col" style="text-align: right;">Line Total (CNY)</th>
+<th class="bom-col-line-usd" scope="col" style="text-align: right;">Line Total (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">Custom hook spring</th>
-<td>Spring steel, 0.6 × 6 × 28 mm (wire × OD × hooked length)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-hook-spring-28mm.png" width="64" alt="Custom hook spring Spring steel, 0.6 × 6 × 28 mm (wire × OD × hooked length)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥6.66 / pc</td>
-<td style="text-align: right;">$0.9984 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">Tmall</a></td>
-<td class="bom-purchase-link">Custom fabrication required</td>
-<td style="text-align: right;">¥33.30</td>
-<td style="text-align: right;">$4.99</td>
+<th class="bom-col-part" scope="row">Custom hook spring</th>
+<td class="bom-col-spec">Spring steel, 0.6 × 6 × 28 mm (wire × OD × hooked length)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom hook spring Spring steel, 0.6 × 6 × 28 mm (wire × OD × hooked length)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-hook-spring-28mm.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥6.66 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.9984 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.leespring.com/custom-quote-request">Lee Spring custom quote</a></td>
+<td class="bom-col-notes">Custom quote; confirm how the hooked length is measured.</td><td class="bom-col-line-cny" style="text-align: right;">¥33.30</td>
+<td class="bom-col-line-usd" style="text-align: right;">$4.99</td>
 </tr>
 <tr>
-<th scope="row">Custom hook spring</th>
-<td>Spring steel, 0.7 × 5 × 48 mm (wire × OD × hooked length)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-hook-spring-48mm.png" width="64" alt="Custom hook spring Spring steel, 0.7 × 5 × 48 mm (wire × OD × hooked length)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">¥6.66 / pc</td>
-<td style="text-align: right;">$0.9984 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">Tmall</a></td>
-<td class="bom-purchase-link">Custom fabrication required</td>
-<td style="text-align: right;">¥33.30</td>
-<td style="text-align: right;">$4.99</td>
+<th class="bom-col-part" scope="row">Custom hook spring</th>
+<td class="bom-col-spec">Spring steel, 0.7 × 5 × 48 mm (wire × OD × hooked length)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom hook spring Spring steel, 0.7 × 5 × 48 mm (wire × OD × hooked length)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-hook-spring-48mm.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">5</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥6.66 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.9984 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=907597105710&amp;skuId=5767819784721">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.leespring.com/custom-quote-request">Lee Spring custom quote</a></td>
+<td class="bom-col-notes">Custom quote; confirm how the hooked length is measured.</td><td class="bom-col-line-cny" style="text-align: right;">¥33.30</td>
+<td class="bom-col-line-usd" style="text-align: right;">$4.99</td>
 </tr>
 <tr>
-<th scope="row">Stainless spring guide tube</th>
-<td>0.6 mm wire × 3.5 mm OD × 1.2 m long</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-spring-guide-tube.png" width="64" alt="Stainless spring guide tube 0.6 mm wire × 3.5 mm OD × 1.2 m long" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥6.62963 / pc</td>
-<td style="text-align: right;">$0.99385 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=986973723131">Tmall</a></td>
-<td class="bom-purchase-link">Custom fabrication required</td>
-<td style="text-align: right;">¥179.00</td>
-<td style="text-align: right;">$26.83</td>
+<th class="bom-col-part" scope="row">Stainless spring guide tube</th>
+<td class="bom-col-spec">0.6 mm wire × 3.5 mm OD × 1.2 m long</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Stainless spring guide tube 0.6 mm wire × 3.5 mm OD × 1.2 m long" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-spring-guide-tube.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥6.62963 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.99385 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=986973723131">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link">Custom fabrication required</td>
+<td class="bom-col-notes">⚠ International link imperfect: no link; custom fabrication required.</td><td class="bom-col-line-cny" style="text-align: right;">¥179.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$26.83</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <aside class="docs-note">
-        <p><strong>What “hooked length” means:</strong> For custom extension springs (<code>wire × OD × hooked length</code>), hooked length is the <strong>overall unloaded (free) length including both end hooks</strong> — not the length of a single hook and not the coil body alone. When ordering custom springs, confirm with the manufacturer whether the quote measures inside-to-inside or outside-to-outside of the hooks.</p>
-      </aside>
-
-      <figure class="docs-figure"><img src="../assets/docs/bom/images/hooked-length-diagram.png?v=52048cdd" width="720" height="285" alt="Diagram explaining extension spring wire diameter, outer diameter, coil body length, and hooked length." loading="lazy" decoding="async"><figcaption>Hooked length (total unloaded length including both end hooks) compared with coil-body-only length.</figcaption></figure>
-
-      <h2 id="electronics-and-cables" tabindex="-1"><span class="docs-number">6</span> Electronics and Cables</h2>
-
-      <p>The base cost excludes unpriced parts (such as the 80 mm stock FPC below) and optional alternatives.</p>
-
-      <div class="docs-table-wrap" role="region" aria-label="Electronics and Cables table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
+<figure class="docs-figure"><img alt="Diagram explaining extension spring wire diameter, outer diameter, coil body length, and hooked length." decoding="async" height="285" loading="lazy" src="../assets/docs/bom/images/hooked-length-diagram.png?v=52048cdd" width="720"/><figcaption>Hooked length (total unloaded length including both end hooks) compared with coil-body-only length.</figcaption></figure>
+<h2 id="electronics-and-cables" tabindex="-1"><span class="docs-number">6</span> Electronics and Cables</h2>
+<p>The base cost excludes unpriced parts (such as the 80 mm stock FPC below) and optional alternatives.</p>
+<div aria-label="Electronics and Cables table (scroll horizontally for more columns)" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th scope="col">Part</th>
-<th scope="col">Specification</th>
-<th style="text-align: center;" scope="col">Photo</th>
-<th style="text-align: right;" scope="col">Qty. for One Hand</th>
-<th style="text-align: right;" scope="col">Unit Price (CNY)</th>
-<th style="text-align: right;" scope="col">Unit Price (USD)</th>
-<th scope="col">China Purchase Link</th>
-<th scope="col">International Purchase Link</th>
-<th style="text-align: right;" scope="col">Line Total (CNY)</th>
-<th style="text-align: right;" scope="col">Line Total (USD)</th>
+<th class="bom-col-part" scope="col">Part</th>
+<th class="bom-col-spec" scope="col">Specification</th>
+<th class="bom-col-photo" scope="col" style="text-align: center;">Photo</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">Qty. for One Hand</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">Unit Price (CNY)</th>
+<th class="bom-col-unit-usd" scope="col" style="text-align: right;">Unit Price (USD)</th>
+<th class="bom-col-cn-link" scope="col">China Purchase Link</th>
+<th class="bom-col-intl-link" scope="col">International Purchase Link</th>
+<th class="bom-col-notes" scope="col">Purchasing notes</th><th class="bom-col-line-cny" scope="col" style="text-align: right;">Line Total (CNY)</th>
+<th class="bom-col-line-usd" scope="col" style="text-align: right;">Line Total (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">Custom encoder panel</th>
-<td>encoder_1_2_3 panel with 5 × encoder1, 5 × encoder2 and 6 × encoder3 (0.8 mm, 2-layer), PCB plus double-sided SMT with JLC-supplied parts, JLC order Y44</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/pcb-encoder-panel.png" width="300" alt="Custom encoder panel encoder_1_2_3 panel with 5 × encoder1, 5 × encoder2 and 6 × encoder3 (0.8 mm, 2-layer), PCB plus double-sided SMT with JLC-supplied parts, JLC order Y44" height="269" loading="lazy" decoding="async"><br><a href="../assets/docs/bom/images/pcb-encoder-panel.png">Full-size quote</a></td>
-<td style="text-align: right;">1 panel</td>
-<td style="text-align: right;">¥723.712 / panel</td>
-<td style="text-align: right;">$108.49167 / panel</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://cart.jlcpcb.com/quote">JLCPCB (international)</a> · Upload Gerbers, BOM and placement files. Match the stated assembly side(s); confirm parts sourcing.</td>
-<td style="text-align: right;">¥723.71</td>
-<td style="text-align: right;">$108.49</td>
+<th class="bom-col-part" scope="row">Custom encoder panel</th>
+<td class="bom-col-spec">encoder_1_2_3 panel with 5 × encoder1, 5 × encoder2 and 6 × encoder3 (0.8 mm, 2-layer), PCB plus double-sided SMT with JLC-supplied parts, JLC order Y44</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom encoder panel encoder_1_2_3 panel with 5 × encoder1, 5 × encoder2 and 6 × encoder3 (0.8 mm, 2-layer), PCB plus double-sided SMT with JLC-supplied parts, JLC order Y44" decoding="async" height="269" loading="lazy" src="../assets/docs/bom/images/pcb-encoder-panel.png" width="300"/><br/><a href="../assets/docs/bom/images/pcb-encoder-panel.png">Full-size quote</a></td>
+<td class="bom-col-qty" style="text-align: right;">1 panel</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥723.712 / panel</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$108.49167 / panel</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td>
+<td class="bom-col-notes">Unpaid JLCPCB estimate (2026-12-08); PCB + double-sided SMT.</td><td class="bom-col-line-cny" style="text-align: right;">¥723.71</td>
+<td class="bom-col-line-usd" style="text-align: right;">$108.49</td>
 </tr>
 <tr>
-<th scope="row">Custom palm main board</th>
-<td>4-layer 1.60 mm, PCB plus double-sided SMT with JLC-supplied parts and public-stock DF53 connectors, JLC quote Y48</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/pcb-palm-board.png" width="300" alt="Custom palm main board 4-layer 1.60 mm, PCB plus double-sided SMT with JLC-supplied parts and public-stock DF53 connectors, JLC quote Y48" height="280" loading="lazy" decoding="async"><br><a href="../assets/docs/bom/images/pcb-palm-board.png">Full-size quote</a></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥232.86 / board</td>
-<td style="text-align: right;">$34.90804 / board</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://cart.jlcpcb.com/quote">JLCPCB (international)</a> · Upload Gerbers, BOM and placement files. Match the stated assembly side(s); confirm parts sourcing.</td>
-<td style="text-align: right;">¥232.86</td>
-<td style="text-align: right;">$34.91</td>
+<th class="bom-col-part" scope="row">Custom palm main board</th>
+<td class="bom-col-spec">4-layer 1.60 mm, PCB plus double-sided SMT with JLC-supplied parts and public-stock DF53 connectors, JLC quote Y48</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom palm main board 4-layer 1.60 mm, PCB plus double-sided SMT with JLC-supplied parts and public-stock DF53 connectors, JLC quote Y48" decoding="async" height="280" loading="lazy" src="../assets/docs/bom/images/pcb-palm-board.png" width="300"/><br/><a href="../assets/docs/bom/images/pcb-palm-board.png">Full-size quote</a></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥232.86 / board</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$34.90804 / board</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td>
+<td class="bom-col-notes">Includes DF53 connectors (¥2.03 each); excludes through-hole connectors.</td><td class="bom-col-line-cny" style="text-align: right;">¥232.86</td>
+<td class="bom-col-line-usd" style="text-align: right;">$34.91</td>
 </tr>
 <tr>
-<th scope="row">Custom motor control board</th>
-<td>4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y49</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/pcb-motor-control.png" width="300" alt="Custom motor control board 4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y49" height="269" loading="lazy" decoding="async"><br><a href="../assets/docs/bom/images/pcb-motor-control.png">Full-size quote</a></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥238.226 / board</td>
-<td style="text-align: right;">$35.71246 / board</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://cart.jlcpcb.com/quote">JLCPCB (international)</a> · Upload Gerbers, BOM and placement files. Match the stated assembly side(s); confirm parts sourcing.</td>
-<td style="text-align: right;">¥238.23</td>
-<td style="text-align: right;">$35.71</td>
+<th class="bom-col-part" scope="row">Custom motor control board</th>
+<td class="bom-col-spec">4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y49</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom motor control board 4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y49" decoding="async" height="269" loading="lazy" src="../assets/docs/bom/images/pcb-motor-control.png" width="300"/><br/><a href="../assets/docs/bom/images/pcb-motor-control.png">Full-size quote</a></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥238.226 / board</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$35.71246 / board</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td>
+<td class="bom-col-notes">Estimate (2026-12-08); PCB + top-side SMT.</td><td class="bom-col-line-cny" style="text-align: right;">¥238.23</td>
+<td class="bom-col-line-usd" style="text-align: right;">$35.71</td>
 </tr>
 <tr>
-<th scope="row">Custom 12 V power board</th>
-<td>4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y47</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/pcb-power-board.png" width="300" alt="Custom 12 V power board 4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y47" height="269" loading="lazy" decoding="async"><br><a href="../assets/docs/bom/images/pcb-power-board.png">Full-size quote</a></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥168.332 / board</td>
-<td style="text-align: right;">$25.23465 / board</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://cart.jlcpcb.com/quote">JLCPCB (international)</a> · Upload Gerbers, BOM and placement files. Match the stated assembly side(s); confirm parts sourcing.</td>
-<td style="text-align: right;">¥168.33</td>
-<td style="text-align: right;">$25.23</td>
+<th class="bom-col-part" scope="row">Custom 12 V power board</th>
+<td class="bom-col-spec">4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y47</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom 12 V power board 4-layer 1.60 mm, PCB plus top-side SMT with JLC-supplied parts, JLC order Y47" decoding="async" height="269" loading="lazy" src="../assets/docs/bom/images/pcb-power-board.png" width="300"/><br/><a href="../assets/docs/bom/images/pcb-power-board.png">Full-size quote</a></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥168.332 / board</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$25.23465 / board</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td>
+<td class="bom-col-notes">Estimate (2026-12-08); PCB + top-side SMT.</td><td class="bom-col-line-cny" style="text-align: right;">¥168.33</td>
+<td class="bom-col-line-usd" style="text-align: right;">$25.23</td>
 </tr>
 <tr>
-<th scope="row">Custom FPC, encoder 1 to 2</th>
-<td>2-layer flex, 52 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y50</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/fpc-encoder1-to-2.png" width="300" alt="Custom FPC, encoder 1 to 2 2-layer flex, 52 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y50" height="304" loading="lazy" decoding="async"><br><a href="../assets/docs/bom/images/fpc-encoder1-to-2.png">Full-size quote</a></td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">¥10.205 / pc</td>
-<td style="text-align: right;">$1.52983 / pc</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://cart.jlcpcb.com/quote">JLCPCB (international)</a> · Upload Gerbers. Confirm the 0.12 mm base, 0.20 mm PI stiffener and 0.32 mm contact thickness.</td>
-<td style="text-align: right;">¥61.23</td>
-<td style="text-align: right;">$9.18</td>
+<th class="bom-col-part" scope="row">Custom FPC, encoder 1 to 2</th>
+<td class="bom-col-spec">2-layer flex, 52 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y50</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom FPC, encoder 1 to 2 2-layer flex, 52 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y50" decoding="async" height="304" loading="lazy" src="../assets/docs/bom/images/fpc-encoder1-to-2.png" width="300"/><br/><a href="../assets/docs/bom/images/fpc-encoder1-to-2.png">Full-size quote</a></td>
+<td class="bom-col-qty" style="text-align: right;">6</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥10.205 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$1.52983 / pc</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td>
+<td class="bom-col-notes">Estimate (2026-12-08); bare flex board.</td><td class="bom-col-line-cny" style="text-align: right;">¥61.23</td>
+<td class="bom-col-line-usd" style="text-align: right;">$9.18</td>
 </tr>
 <tr>
-<th scope="row">Custom FPC, encoder 2 to 3</th>
-<td>2-layer flex, 52.4 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y51</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/fpc-encoder2-to-3.png" width="300" alt="Custom FPC, encoder 2 to 3 2-layer flex, 52.4 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y51" height="304" loading="lazy" decoding="async"><br><a href="../assets/docs/bom/images/fpc-encoder2-to-3.png">Full-size quote</a></td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">¥10.21133 / pc</td>
-<td style="text-align: right;">$1.53078 / pc</td>
-<td><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://cart.jlcpcb.com/quote">JLCPCB (international)</a> · Upload Gerbers. Confirm the 0.12 mm base, 0.20 mm PI stiffener and 0.32 mm contact thickness.</td>
-<td style="text-align: right;">¥61.27</td>
-<td style="text-align: right;">$9.18</td>
+<th class="bom-col-part" scope="row">Custom FPC, encoder 2 to 3</th>
+<td class="bom-col-spec">2-layer flex, 52.4 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y51</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom FPC, encoder 2 to 3 2-layer flex, 52.4 × 16 mm, 0.12 mm base plus 0.20 mm PI stiffener (0.32 mm at the contacts), bare board, JLC order Y51" decoding="async" height="304" loading="lazy" src="../assets/docs/bom/images/fpc-encoder2-to-3.png" width="300"/><br/><a href="../assets/docs/bom/images/fpc-encoder2-to-3.png">Full-size quote</a></td>
+<td class="bom-col-qty" style="text-align: right;">6</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥10.21133 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$1.53078 / pc</td>
+<td class="bom-col-cn-link"><a href="https://www.jlc.com/newOrder/#/pcb/pcbOrderList">JLCPCB (嘉立创)</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://cart.jlcpcb.com/quote">JLCPCB quote</a></td>
+<td class="bom-col-notes">Estimate (2026-12-08); bare flex board.</td><td class="bom-col-line-cny" style="text-align: right;">¥61.27</td>
+<td class="bom-col-line-usd" style="text-align: right;">$9.18</td>
 </tr>
 <tr>
-<th scope="row">FPC cable</th>
-<td>0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974; thumb MCP encoder3 → CMC encoder3 and CMC encoder3 → palm main board)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">¥0.338 / pc</td>
-<td style="text-align: right;">$0.05067 / pc</td>
-<td><a href="https://item.szlcsc.com/5778440.html">LCSC</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/product-detail/C5151974.html">LCSC Global (100 mm)</a></td>
-<td style="text-align: right;">¥0.68</td>
-<td style="text-align: right;">$0.10</td>
+<th class="bom-col-part" scope="row">FPC cable</th>
+<td class="bom-col-spec">0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974; thumb MCP encoder3 → CMC encoder3 and CMC encoder3 → palm main board)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 100 mm (JS05B-06P-100-3-4, C5151974)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">2</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥0.338 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.05067 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.szlcsc.com/5778440.html">LCSC</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/product-detail/C5151974.html">LCSC Global</a></td>
+<td class="bom-col-notes">—</td><td class="bom-col-line-cny" style="text-align: right;">¥0.68</td>
+<td class="bom-col-line-usd" style="text-align: right;">$0.10</td>
 </tr>
 <tr>
-<th scope="row">FPC cable</th>
-<td>0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4; four standard fingers' encoder3 → palm main board)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td><a href="https://item.szlcsc.com/6218818.html">LCSC</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search (JS05B-06P-80-3-4)</a> · Verify 80 mm reverse spec and stock</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">FPC cable</th>
+<td class="bom-col-spec">0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4; four standard fingers' encoder3 → palm main board)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">4</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-unit-usd" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://item.szlcsc.com/6218818.html">LCSC</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search</a></td>
+<td class="bom-col-notes">⚠ International link imperfect: LCSC search only; confirm suffix -3-4 (it also returns -4-8).</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">FPC cable (optional all-stock alternative)</th>
-<td>0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4) — optional stock-cable alternative replacing the custom flex PCBs above (2 per finger; 14 × 80 mm + 2 × 100 mm total for an all-stock build; not included in the base total)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64" alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 80 mm optional stock-cable alternative" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td><a href="https://item.szlcsc.com/6218818.html">LCSC</a></td>
-<td class="bom-purchase-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search (JS05B-06P-80-3-4)</a> · Verify 80 mm reverse spec and stock</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<th class="bom-col-part" scope="row">FPC cable (optional all-stock alternative)</th>
+<td class="bom-col-spec">0.5 mm pitch, 6-pin, reverse, 80 mm (JS05B-06P-80-3-4)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="FPC cable 0.5 mm pitch, 6-pin, reverse, 80 mm optional stock-cable alternative" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-fpc-100mm.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">10</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-unit-usd" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://item.szlcsc.com/6218818.html">LCSC</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/search?q=JS05B-06P-80-3-4">LCSC Global search</a></td>
+<td class="bom-col-notes">⚠ International link imperfect: LCSC search only. All-stock build uses 14 × 80 mm + 2 × 100 mm; price pending, excluded from total.</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">XT30 (2+2) cable</th>
-<td>Female-to-female, straight connectors, 100 mm long</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-24.png" width="64" alt="XT30 (2+2) cable Female-to-female, straight connectors, 100 mm long" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥9.00 / pc</td>
-<td style="text-align: right;">$1.34919 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=984890751766&amp;skuId=5949286749526">Taobao</a></td>
-<td class="bom-purchase-link">Quote / inquiry: <a href="https://www.telewiretech.com/products/amass-xt302-2-f-dual-end-4-pin-power-extension-custom-cable-assembly">TeleWire</a> / <a href="https://www.lcsc.com/product-detail/C19268028.html">LCSC plugs only</a> · Request 100 mm, two straight female ends and a verified wiring map; ask about samples. <a href="https://www.foxtechrobotics.com/cables-for-damiao-motor.html">FOXTECH (200 mm)</a> only if the extra length fits; confirm contacts and pinout.</td>
-<td style="text-align: right;">¥9.00</td>
-<td style="text-align: right;">$1.35</td>
+<th class="bom-col-part" scope="row">XT30 (2+2) cable (DIY)</th>
+<td class="bom-col-spec">DIY, 1.3 m, female-to-female straight: 2 × XT30(2+2)-F connectors, 2 × 18AWG power wires and 2 × 26AWG signal wires</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="DIY XT30 (2+2) cable, 1.3 m, with two female connectors and four wires" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-24.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1 set</td>
+<td class="bom-col-unit-cny" style="text-align: right;">—</td>
+<td class="bom-col-unit-usd" style="text-align: right;">—</td>
+<td class="bom-col-cn-link"><a href="https://www.taobao.com/list/item/635044800920.htm">Connectors</a> / <a href="https://www.taobao.com/list/item/523119058668.htm">18AWG wire</a> / <a href="https://www.taobao.com/list/item/751771780588.htm">26AWG wire</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.lcsc.com/product-detail/C19268028.html">LCSC connectors</a> / <a href="https://www.amazon.com/dp/B07G744V5Z">Amazon 18AWG wire</a> / <a href="https://www.amazon.com/dp/B0DWJVZF7G">Amazon 26AWG wire</a></td>
+<td class="bom-col-notes">No 1.3 m finished cable found. Cut four wires to 1.3 m and solder two XT30(2+2)-F connectors; verify pinout.</td><td class="bom-col-line-cny" style="text-align: right;">—</td>
+<td class="bom-col-line-usd" style="text-align: right;">—</td>
 </tr>
 <tr>
-<th scope="row">Power supply</th>
-<td>MEAN WELL GST60A12-P1J, 12 V 5 A (60 W)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-psu-gst60a12.png" width="64" alt="Power supply MEAN WELL GST60A12-P1J, 12 V 5 A (60 W)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥65.00 / pc</td>
-<td style="text-align: right;">$9.74415 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=823519461234">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712">DigiKey</a> · AC cord sold separately</td>
-<td style="text-align: right;">¥65.00</td>
-<td style="text-align: right;">$9.74</td>
+<th class="bom-col-part" scope="row">Power supply</th>
+<td class="bom-col-spec">MEAN WELL GST60A12-P1J, 12 V 5 A (60 W)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Power supply MEAN WELL GST60A12-P1J, 12 V 5 A (60 W)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-psu-gst60a12.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥65.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$9.74415 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=823519461234">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712">DigiKey</a></td>
+<td class="bom-col-notes">AC cord sold separately.</td><td class="bom-col-line-cny" style="text-align: right;">¥65.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$9.74</td>
 </tr>
 <tr>
-<th scope="row">Power adapter cable</th>
-<td>XT60 female to 5.5 × 2.1 mm female, ≤100 W</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-power-adapter-cable.png" width="64" alt="Power adapter cable XT60 female to 5.5 × 2.1 mm female, ≤100 W" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥8.80 / pc</td>
-<td style="text-align: right;">$1.31921 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=816832741061&amp;skuId=5515702952930">Taobao</a></td>
-<td class="bom-purchase-link">Verify fit/spec: <a href="https://www.amazon.ie/dp/B0BPKK94LZ">Amazon Ireland</a> · Select 5.5 × 2.1 mm female-to-female; confirm polarity and rating for 12 V / 5 A use</td>
-<td style="text-align: right;">¥8.80</td>
-<td style="text-align: right;">$1.32</td>
+<th class="bom-col-part" scope="row">Power adapter cable</th>
+<td class="bom-col-spec">XT60 female to 5.5 × 2.1 mm female, ≤100 W</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Power adapter cable XT60 female to 5.5 × 2.1 mm female, ≤100 W" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-power-adapter-cable.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥8.80 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$1.31921 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=816832741061&amp;skuId=5515702952930">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.ie/dp/B0BPKK94LZ">Amazon IE</a></td>
+<td class="bom-col-notes">Confirm polarity and 12 V / 5 A rating.</td><td class="bom-col-line-cny" style="text-align: right;">¥8.80</td>
+<td class="bom-col-line-usd" style="text-align: right;">$1.32</td>
 </tr>
 <tr>
-<th scope="row">Waveshare stereo USB camera</th>
-<td>AR0144</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-26.png" width="64" alt="Waveshare stereo USB camera AR0144" height="52" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥373.00 / pc</td>
-<td style="text-align: right;">$55.91643 / pc</td>
-<td><a href="https://detail.tmall.com/item.htm?id=1001500213614&amp;skuId=6154478323117">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://www.waveshare.com/ar0144-stereo-usb-camera-a.htm">Waveshare (AR0144 Stereo USB Camera A)</a></td>
-<td style="text-align: right;">¥373.00</td>
-<td style="text-align: right;">$55.92</td>
+<th class="bom-col-part" scope="row">Waveshare stereo USB camera</th>
+<td class="bom-col-spec">AR0144</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Waveshare stereo USB camera AR0144" decoding="async" height="52" loading="lazy" src="../assets/docs/bom/images/item-26.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥373.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$55.91643 / pc</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=1001500213614&amp;skuId=6154478323117">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.waveshare.com/ar0144-stereo-usb-camera-a.htm">Waveshare</a></td>
+<td class="bom-col-notes">—</td><td class="bom-col-line-cny" style="text-align: right;">¥373.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$55.92</td>
 </tr>
 <tr>
-<th scope="row">USB-C camera cable</th>
-<td>USB-C to USB-C, 2 m (UGREEN, PD100W 5A)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-usbc-cable-2m.png" width="64" alt="USB-C camera cable USB-C to USB-C, 2 m (UGREEN, PD100W 5A)" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥35.90 / pc</td>
-<td style="text-align: right;">$5.38177 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=625607351996">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.amazon.com/dp/B08D6NCQ1Z">Amazon (UGREEN 2-pack)</a> · 2 m, 100 W; supports USB 2.0 data</td>
-<td style="text-align: right;">¥35.90</td>
-<td style="text-align: right;">$5.38</td>
+<th class="bom-col-part" scope="row">USB-C camera cable</th>
+<td class="bom-col-spec">USB-C to USB-C, 2 m (UGREEN, PD100W 5A)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="USB-C camera cable USB-C to USB-C, 2 m (UGREEN, PD100W 5A)" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-usbc-cable-2m.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥35.90 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$5.38177 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=625607351996">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/dp/B08D6NCQ1Z">Amazon</a></td>
+<td class="bom-col-notes">2-pack; verify USB 2.0 data support.</td><td class="bom-col-line-cny" style="text-align: right;">¥35.90</td>
+<td class="bom-col-line-usd" style="text-align: right;">$5.38</td>
 </tr>
 <tr>
-<th scope="row">Waveshare development board</th>
-<td>ESP32-S3-Nano-M</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-28.png" width="64" alt="Waveshare development board ESP32-S3-Nano-M" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥55.08 / pc</td>
-<td style="text-align: right;">$8.25704 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=766577536319&amp;skuId=5266252696567">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.waveshare.com/esp32-s3-nano.htm">Waveshare</a> · Select ESP32-S3-Nano-M (pre-soldered headers)</td>
-<td style="text-align: right;">¥55.08</td>
-<td style="text-align: right;">$8.26</td>
+<th class="bom-col-part" scope="row">Waveshare development board</th>
+<td class="bom-col-spec">ESP32-S3-Nano-M</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Waveshare development board ESP32-S3-Nano-M" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-28.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥55.08 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$8.25704 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=766577536319&amp;skuId=5266252696567">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.waveshare.com/esp32-s3-nano.htm">Waveshare</a></td>
+<td class="bom-col-notes">Select the pre-soldered header version.</td><td class="bom-col-line-cny" style="text-align: right;">¥55.08</td>
+<td class="bom-col-line-usd" style="text-align: right;">$8.26</td>
 </tr>
 <tr>
-<th scope="row">Waveshare development board</th>
-<td>ESP32-P4-Pico-M</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-29.png" width="64" alt="Waveshare development board ESP32-P4-Pico-M" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">¥77.00 / pc</td>
-<td style="text-align: right;">$11.54307 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=964219364318&amp;skuId=6065820042696">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://www.waveshare.com/esp32-p4-pico.htm">Waveshare</a> / <a href="https://www.amazon.ca/dp/B0FLV8VMZZ">Amazon Canada</a> · Select board only with pre-soldered headers</td>
-<td style="text-align: right;">¥77.00</td>
-<td style="text-align: right;">$11.54</td>
+<th class="bom-col-part" scope="row">Waveshare development board</th>
+<td class="bom-col-spec">ESP32-P4-Pico-M</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Waveshare development board ESP32-P4-Pico-M" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/item-29.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥77.00 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$11.54307 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=964219364318&amp;skuId=6065820042696">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.waveshare.com/esp32-p4-pico.htm">Waveshare</a></td>
+<td class="bom-col-notes">Select the pre-soldered header version.</td><td class="bom-col-line-cny" style="text-align: right;">¥77.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$11.54</td>
 </tr>
 <tr>
-<th scope="row">Custom FEETECH servo cable</th>
-<td>SCS/STS series, 3-pin 5264 connector, 400 mm long, black/white/red</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/item-30.png" width="64" alt="Custom FEETECH servo cable SCS/STS series, 3-pin 5264 connector, 400 mm long, black/white/red" height="63" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">¥3.20 / pc</td>
-<td style="text-align: right;">$0.47971 / pc</td>
-<td><a href="https://item.taobao.com/item.htm?id=769633088382&amp;skuId=6122032004360">Taobao</a></td>
-<td class="bom-purchase-link"><a href="https://armdojo.com/products/feetech-servo-cable-set-3-pin-5264">ArmDojo</a> · Select 40 cm; verify pinout before use</td>
-<td style="text-align: right;">¥86.40</td>
-<td style="text-align: right;">$12.95</td>
+<th class="bom-col-part" scope="row">Custom FEETECH servo cable</th>
+<td class="bom-col-spec">SCS/STS series, 3-pin 5264 connector, 400 mm long, black/white/red</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Custom FEETECH servo cable SCS/STS series, 3-pin 5264 connector, 400 mm long, black/white/red" decoding="async" height="63" loading="lazy" src="../assets/docs/bom/images/item-30.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">27</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥3.20 / pc</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$0.47971 / pc</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=769633088382&amp;skuId=6122032004360">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.amazon.com/stores/FEETECH/page/28F17088-C849-4C2B-A199-8B70C46EB231">FEETECH Amazon store</a></td>
+<td class="bom-col-notes">⚠ International link imperfect: FEETECH storefront only, not a direct 400 mm listing.</td><td class="bom-col-line-cny" style="text-align: right;">¥86.40</td>
+<td class="bom-col-line-usd" style="text-align: right;">$12.95</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <h2 id="structure-print-and-skinning" tabindex="-1"><span class="docs-number">7</span> Structure, Print and Skinning</h2>
-
-      <div class="docs-table-wrap" role="region" aria-label="Structure, Print and Skinning table (scroll horizontally for more columns)" tabindex="0"><table class="docs-table bom-table">
+<h2 id="structure-print-and-skinning" tabindex="-1"><span class="docs-number">7</span> Structure, Print and Skinning</h2>
+<div aria-label="Structure, Print and Skinning table (scroll horizontally for more columns)" class="docs-table-wrap" role="region" tabindex="0"><table class="docs-table bom-table">
 <thead>
 <tr>
-<th scope="col">Part</th>
-<th scope="col">Specification</th>
-<th style="text-align: center;" scope="col">Photo</th>
-<th style="text-align: right;" scope="col">Qty. for One Hand</th>
-<th style="text-align: right;" scope="col">Unit Price (CNY)</th>
-<th style="text-align: right;" scope="col">Unit Price (USD)</th>
-<th scope="col">China Purchase Link</th>
-<th scope="col">International Purchase Link</th>
-<th style="text-align: right;" scope="col">Line Total (CNY)</th>
-<th style="text-align: right;" scope="col">Line Total (USD)</th>
+<th class="bom-col-part" scope="col">Part</th>
+<th class="bom-col-spec" scope="col">Specification</th>
+<th class="bom-col-photo" scope="col" style="text-align: center;">Photo</th>
+<th class="bom-col-qty" scope="col" style="text-align: right;">Qty. for One Hand</th>
+<th class="bom-col-unit-cny" scope="col" style="text-align: right;">Unit Price (CNY)</th>
+<th class="bom-col-unit-usd" scope="col" style="text-align: right;">Unit Price (USD)</th>
+<th class="bom-col-cn-link" scope="col">China Purchase Link</th>
+<th class="bom-col-intl-link" scope="col">International Purchase Link</th>
+<th class="bom-col-notes" scope="col">Purchasing notes</th><th class="bom-col-line-cny" scope="col" style="text-align: right;">Line Total (CNY)</th>
+<th class="bom-col-line-usd" scope="col" style="text-align: right;">Line Total (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">3D printing filament</th>
-<td>Bambu PLA Basic</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-pla-basic.png" width="64" alt="3D printing filament Bambu PLA Basic" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1 kg</td>
-<td style="text-align: right;">¥41.66667 / kg</td>
-<td style="text-align: right;">$6.24625 / kg</td>
-<td><a href="https://detail.tmall.com/item.htm?id=925814115885">Tmall</a></td>
-<td class="bom-purchase-link"><a href="https://us.store.bambulab.com/products/pla-basic-filament">Bambu Lab US</a> / <a href="https://asia.store.bambulab.com/products/pla-basic-filament">Bambu Lab Asia</a> · Select 1 kg</td>
-<td style="text-align: right;">¥41.67</td>
-<td style="text-align: right;">$6.25</td>
+<th class="bom-col-part" scope="row">3D printing filament</th>
+<td class="bom-col-spec">Bambu PLA Basic</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="3D printing filament Bambu PLA Basic" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-pla-basic.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1 kg</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥41.66667 / kg</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$6.24625 / kg</td>
+<td class="bom-col-cn-link"><a href="https://detail.tmall.com/item.htm?id=925814115885">Tmall</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://us.store.bambulab.com/products/pla-basic-filament">Bambu Lab US</a> / <a href="https://asia.store.bambulab.com/products/pla-basic-filament">Bambu Lab Asia</a></td>
+<td class="bom-col-notes">—</td><td class="bom-col-line-cny" style="text-align: right;">¥41.67</td>
+<td class="bom-col-line-usd" style="text-align: right;">$6.25</td>
 </tr>
 <tr>
-<th scope="row">Silicone skin</th>
-<td>Very soft casting silicone (original cost based on food-grade Shore A 0)</td>
-<td style="text-align: center;"><img src="../assets/docs/bom/images/photo-silicone.png" width="64" alt="Silicone skin Food-grade, 0 ° Shore A, 1 kg" height="64" loading="lazy" decoding="async"></td>
-<td style="text-align: right;">1 kg</td>
-<td style="text-align: right;">¥39.00 / kg</td>
-<td style="text-align: right;">$5.84649 / kg</td>
-<td><a href="https://item.taobao.com/item.htm?id=613385506355">Taobao</a></td>
-<td class="bom-purchase-link">Alternative: <a href="https://www.reynoldsam.com/product/ecoflex">Reynolds Advanced Materials (Ecoflex 00-20)</a> · Select the two-part 00-20 casting silicone; pack weight can differ from the 1 kg allowance.</td>
-<td style="text-align: right;">¥39.00</td>
-<td style="text-align: right;">$5.85</td>
+<th class="bom-col-part" scope="row">Silicone skin</th>
+<td class="bom-col-spec">Very soft casting silicone (original cost based on food-grade Shore A 0)</td>
+<td class="bom-col-photo" style="text-align: center;"><img alt="Silicone skin Food-grade, 0 ° Shore A, 1 kg" decoding="async" height="64" loading="lazy" src="../assets/docs/bom/images/photo-silicone.png" width="64"/></td>
+<td class="bom-col-qty" style="text-align: right;">1 kg</td>
+<td class="bom-col-unit-cny" style="text-align: right;">¥39.00 / kg</td>
+<td class="bom-col-unit-usd" style="text-align: right;">$5.84649 / kg</td>
+<td class="bom-col-cn-link"><a href="https://item.taobao.com/item.htm?id=613385506355">Taobao</a></td>
+<td class="bom-purchase-link bom-col-intl-link"><a href="https://www.reynoldsam.com/product/ecoflex">Reynolds (Ecoflex)</a></td>
+<td class="bom-col-notes">Alternative Ecoflex 00-20; pack weight may differ.</td><td class="bom-col-line-cny" style="text-align: right;">¥39.00</td>
+<td class="bom-col-line-usd" style="text-align: right;">$5.85</td>
 </tr>
 </tbody>
 </table>
 </div>
-
-      <p class="docs-subsection-anchor" id="sec-8"><strong>Purchasing notes</strong></p>
-
-      <ul>
-<li>ST-3215-C018: ¥110 per servo is a <a href="https://robowiki.org.cn/parts/servo/feetech-st-3215-c018.html">RoboWiki channel reference</a> (2026-11-11), not a verified Taobao checkout price. Photo: <a href="https://www.feetech.cn/525603.html">FEETECH</a>.</li>
-<li>AR0144 camera: Waveshare lists the AR0144 Stereo USB Camera (A) on its international store. The table retains the original China-channel budget price.</li>
-<li>Dyneema tendon: budgeted at ¥0.95/m across four colours; exact pricing depends on the colour mix.</li>
-<li>Hook springs and guide tubes are priced from custom quotes.</li>
-<li>JLCPCB estimates (2026-12-08, unpaid) are prorated per hand. Rigid boards include fabrication and the quoted SMT; the palm-board estimate also adds public-stock DF53 connectors at ¥2.03 each. Through-hole connectors are excluded. The two custom FPCs are bare-board quotes.</li>
-<li>Encoder FPC options: only 80 mm and 100 mm reverse stock FPCs are used (50 mm is not needed). The base build pairs the two custom flex PCB sets with 4 × 80 mm (standard fingers' encoder3 → palm board) and 2 × 100 mm (thumb MCP → CMC and CMC → palm board); the 80 mm unit price is pending and not yet counted in the base total. For an all-stock build without custom flex PCBs, add 10 more 80 mm cables (14 × 80 mm + 2 × 100 mm total).</li>
-</ul>
-
-      <footer class="docs-article-footer"><a href="../doc.html">← All docs</a></footer>
-    </article>
-  </main>
+<footer class="docs-article-footer"><a href="../doc.html">← All docs</a></footer>
+</article>
+</main>
 </body>
 </html>

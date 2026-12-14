@@ -187,20 +187,23 @@
 .docs-article pre code { padding: 0; background: transparent; font-size: inherit; }
 .docs-article .docs-table-wrap { margin-block: 1.1em; }
 .bom-table { min-width: 44rem; }
-.bom-table:lang(en) { min-width: 68rem; }
+.bom-table:lang(en) { min-width: 82rem; }
+.bom-table:lang(zh-CN) { min-width: 70rem; }
 .bom-table :is(th, td) { padding-inline: 12px; overflow-wrap: break-word; }
-.bom-table :is(th, td):first-child { min-width: 8.5rem; }
-.bom-table :is(th, td):nth-child(2) { min-width: 10rem; }
-.bom-table :is(th, td):last-child:lang(zh-CN),
-.bom-table:lang(en) :is(th, td):nth-child(8) { min-width: 12rem; }
-.bom-table:lang(en) :is(th, td):nth-child(3) { min-width: 6rem; }
-.bom-table:lang(en) :is(th, td):nth-child(7) { min-width: 6.5rem; }
+.bom-table .bom-col-part { min-width: 8.5rem; }
+.bom-table .bom-col-spec { min-width: 11rem; }
+.bom-table .bom-col-photo { min-width: 6rem; }
+.bom-table .bom-col-qty,
+.bom-table .bom-col-unit-cny,
+.bom-table .bom-col-unit-usd,
+.bom-table .bom-col-line-cny,
+.bom-table .bom-col-line-usd { min-width: 5.25rem; white-space: nowrap; }
+.bom-table .bom-col-cn-link { min-width: 6.5rem; }
+.bom-table .bom-col-intl-link { min-width: 10rem; }
+.bom-table .bom-col-notes { min-width: 16rem; color: var(--muted); }
 /* Chinese BOM keeps the China purchase link column: a store name like 嘉立创 must not break per character. */
-.bom-table:lang(zh-CN) :is(th, td):nth-child(6) { min-width: 7.5rem; }
-.bom-table:lang(zh-CN) :is(th, td):nth-child(6) a { white-space: nowrap; }
-.bom-table:lang(en) :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(n + 9)) { min-width: 5.25rem; }
-.bom-table:lang(en) td:is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(n + 9)),
-.bom-table:lang(zh-CN) td:nth-child(n + 3):nth-child(-n + 5) { white-space: nowrap; }
+.bom-table:lang(zh-CN) .bom-col-cn-link { min-width: 7.5rem; }
+.bom-table:lang(zh-CN) .bom-col-cn-link a { white-space: nowrap; }
 .bom-scroll-hint { color: var(--muted); font-size: .875rem; }
 .docs-article img { height: auto; border-radius: 6px; }
 .docs-table img { display: inline-block; }
