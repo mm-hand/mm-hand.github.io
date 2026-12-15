@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="左手对着摄像头控制手指开合，右手用键盘移动虚拟手。试试把圆柱抓起来，悬空保持 3 秒，再稳稳放下。">
-  <title>用摄像头遥操作 MM-Hand，在仿真中抓取随机圆柱 | MM-Hand Projects</title>
+  <meta name="description" content="从仿真到真机，探索 MM-Hand 团队和社区的动手项目。">
+  <title>MM-Hand 项目集</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/projects/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/projects/">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../assets/css/projects.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/projects.css?v=2">
+  <script src="../../assets/js/project-index.js" defer></script>
   <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../assets/js/projects.js?v=1" defer></script>
 </head>
 <body class="project-page">
-  <a class="skip-project" href="#setup">跳到操作步骤</a>
+  <a class="skip-project" href="#projects">跳到项目列表</a>
   <header class="site-header">
     <nav class="site-nav site-shell" aria-label="主导航">
       <div class="site-brands">
@@ -32,177 +32,32 @@
       </div>
     </nav>
   </header>
-  <main id="top" class="site-shell project">
-    <header class="project-cover">
-      <div class="project-copy">
-        <p class="eyebrow"><i></i> MM-HAND PROJECTS <span>/</span> 01</p>
-        <h1><small>用摄像头遥操作 MM-Hand</small> 在仿真中抓取<em>随机圆柱</em></h1>
-        <p class="lead">左手对着摄像头控制手指开合，右手用键盘移动虚拟手。试试把圆柱抓起来，悬空保持 3 秒，再稳稳放下。</p>
-        <div class="buttons"><a class="start-project" href="#setup">开始动手 <span>↓</span></a><a href="#controls">查看键位图 ↘</a></div>
-      </div>
-      <figure class="project-render">
-        <img src="../../assets/projects/grip.webp" width="1200" height="960" alt="根据仿真姿态渲染的 MM-Hand，拇指与四指夹持橙色圆柱" fetchpriority="high">
-        <figcaption><span>仿真渲染</span><span>Ø 66.5 × 92.0 mm</span></figcaption>
-      </figure>
+  <main class="site-shell project-index">
+    <header class="index-heading">
+      <h1>MM-Hand <span>项目集</span></h1>
+      <p>用 MM-Hand 可以做什么？从仿真到真机，探索团队和社区的动手项目。</p>
     </header>
-    <aside class="series"><p><strong>这个系列正在扩充。</strong> 我们会持续加入 MM-Hand 团队和社区的新项目。</p><a href="#share">欢迎分享你的作品 ↗</a></aside>
-    <div class="project-layout">
-      <aside class="steps-nav">
-        <nav aria-label="项目步骤">
-          <a href="#setup"><span>01</span> 准备环境</a>
-          <a href="#camera"><span>02</span> 相机跟踪</a>
-          <a href="#controls"><span>03</span> 键位图</a>
-          <a href="#grasp"><span>04</span> 抓取与抬升</a>
-          <a href="#challenge"><span>05</span> 换个尺寸</a>
-          <a href="#help"><span>?</span> 常见问题</a>
-        </nav>
-        <a class="source-link" href="https://github.com/mm-hand/mmhand-teleop/tree/6ebda6c1b2165a11e48997903da12319a5b630b4"><img src="../../assets/images/github-mark.svg" width="17" height="17" alt="">mmhand-teleop ↗</a>
-      </aside>
-      <article>
-        <section id="setup">
-          <h2><span>01</span>准备仿真环境</h2>
-          <p>准备一台带图形桌面的电脑、普通 RGB 摄像头和键盘。以下使用 Ubuntu 24.04（x86-64）、Python 3.12 和支持 Vulkan 的显卡驱动。不需要实体手、手套或 ROS 2 连接。仿真在你的电脑上运行，不在这个网页里运行。</p>
-          <p>装过依赖？可以<a href="#camera">直接启动</a>。第一次使用，在同一个 Bash 终端依次执行下面几段命令。</p>
-          <h3>确认显卡可用</h3>
-          <div class="command">
-            <div><span>Bash</span><button type="button" data-copy hidden>复制</button></div>
-            <pre tabindex="0"><code>sudo apt update
-sudo apt install -y git git-lfs python3.12-venv wget libportaudio2 libgl1 vulkan-tools
-vulkaninfo --summary</code></pre>
+    <ol id="projects" class="project-list" aria-label="按难度排列的项目">
+      <li>
+        <a class="project-card" id="webcam-grasp" href="webcam-grasp.html" aria-labelledby="webcam-grasp-title">
+          <div class="project-thumbnail">
+            <img src="../../assets/projects/grip.webp" width="1200" height="960" alt="虚拟 MM-Hand 握住橙色圆柱">
           </div>
-          <p>在 Devices 下确认能看到自己的显卡。如果没有设备，或只有 llvmpipe 等软件渲染器，先检查显卡驱动。</p>
-          <h3>获取项目与手部模型</h3>
-          <p>使用新目录。这里固定到<a href="https://github.com/mm-hand/mmhand-teleop/tree/6ebda6c1b2165a11e48997903da12319a5b630b4">版本 6ebda6c</a>，只取手部网格，不下载 WiLoR 的大模型权重。</p>
-          <div class="command">
-            <div><span>Bash</span><button type="button" data-copy hidden>复制</button></div>
-            <pre tabindex="0"><code>cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mm-hand/mmhand-teleop.git mmhand-teleop-sim
-cd mmhand-teleop-sim
-git lfs install --local
-GIT_LFS_SKIP_SMUDGE=1 git checkout 6ebda6c1b2165a11e48997903da12319a5b630b4
-git lfs pull --include="assets/mmhand/meshes/*.stl"
-python3.12 -m venv .venv
-source .venv/bin/activate</code></pre>
+          <div class="card-body">
+            <p class="card-source"><b>01</b> MM-Hand 官方项目</p>
+            <h2 id="webcam-grasp-title">用摄像头遥操作 MM-Hand，在仿真中抓取随机圆柱</h2>
+            <div class="card-tags"><span>入门</span><span>仿真</span><span>无需实体手</span></div>
+            <p class="card-summary">用摄像头控制手指开合，用键盘移动虚拟手。抓起随机尺寸的圆柱，悬空保持 3 秒，再稳稳放下。</p>
+            <span class="open-guide">查看教程 <span aria-hidden="true">→</span></span>
           </div>
-          <h3>安装 MediaPipe 与 SAPIEN</h3>
-          <p>MediaPipe 用 CPU 识别手势，SAPIEN 模拟接触和重力。分开安装 MediaPipe 是为了避免两套 OpenCV 同时占用 cv2。</p>
-          <div class="command">
-            <div><span>Bash</span><button type="button" data-copy hidden>复制</button></div>
-            <pre tabindex="0"><code>python -m pip install --upgrade pip
-python -m pip install "setuptools&lt;81" numpy==1.26.4 scipy==1.14.1 \
-  opencv-python==4.11.0.86 nicegui==3.16.0 -r simulation/requirements.txt \
-  "absl-py~=2.3" "flatbuffers~=25.9" "sounddevice~=0.5" matplotlib certifi
-python -m pip install --no-deps mediapipe==1.1.1
-mkdir -p input/mediapipe/assets
-wget -O input/mediapipe/assets/hand_landmarker.task \
-  https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task</code></pre>
-          </div>
-          <p>打开项目目录中的 <a href="https://github.com/mm-hand/mmhand-teleop/blob/6ebda6c1b2165a11e48997903da12319a5b630b4/config.py#L10">config.py</a>，把默认的 WiLoR 输入设置改成下面这一行，保存后再启动。</p>
-          <div class="command">
-            <div><span>config.py</span><button type="button" data-copy hidden>复制</button></div>
-            <pre tabindex="0"><code>INPUT_SOURCE = "mediapipe"</code></pre>
-          </div>
-          <details>
-            <summary>可选：先不接摄像头，单独测试物理引擎</summary>
-            <div class="command">
-            <div><span>Bash</span><button type="button" data-copy hidden>复制</button></div>
-            <pre tabindex="0"><code>python -c "import cv2, mediapipe, nicegui, sapien; print('Imports OK')"
-python -m unittest -v test_simulation.SimulationTests</code></pre>
-          </div>
-            <p>应看到 Imports OK 和三项测试通过，而不是 skipped。它检查模型、关节运动限制和重置，不代表图形窗口和摄像头已验证。</p>
-          </details>
-        </section>
-        <section id="camera">
-          <h2><span>02</span>让虚拟手跟着左手动</h2>
-          <p>每次启动用下面这段命令，保持终端开启。<code>--no-ros</code> 会让 ROS 输出默认关闭，整个项目都保持关闭。</p>
-          <div class="command">
-            <div><span>Bash</span><button type="button" data-copy hidden>复制</button></div>
-            <pre tabindex="0"><code>cd ~/mmhand-teleop-sim
-source .venv/bin/activate
-python track.py --no-ros --sim</code></pre>
-          </div>
-          <div class="signal"><span>RGB 相机</span><span>MediaPipe<small>21 个关键点</small></span><span>重定向<small>21 个关节角</small></span><span>SAPIEN</span></div>
-          <div class="windows">
-            <figure><div class="window-title"><i></i>浏览器 · 手势相机</div><img src="../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="720" height="540" loading="lazy" alt="左手与识别出的 21 个关键点"><figcaption>看相机画面，确认 21 个点跟着手指移动。</figcaption></figure>
-            <figure><div class="window-title"><i></i>SAPIEN · 独立窗口</div><img src="../../assets/projects/aligned.webp" width="864" height="648" loading="lazy" alt="虚拟手转到横向后的示意图，圆柱位于下方"><figcaption>仿真示意：第 3 步将手转向后的画面。</figcaption></figure>
-          </div>
-          <ol>
-            <li>浏览器打开终端打印的地址，进入 MM-Hand Teleop。程序可能已连接第一台相机。要换相机，先点 <b>Disconnect</b>，选择 <b>mediapipe</b> 和 RGB 相机，再点 <b>Connect</b>。</li>
-            <li>左手掌心朝向相机，手腕和指尖都留在画面里。等状态显示 <b>MEDIAPIPE Left</b>，缓慢弯曲一根手指，确认 <b>Input hand</b> 和 <b>Retargeted MMHand</b> 都在跟随。</li>
-            <li>点击独立的 <b>SAPIEN</b> 窗口。圆柱只在这里出现，键盘操作也要在这个窗口里进行。</li>
-          </ol>
-        </section>
-        <section id="controls">
-          <h2><span>03</span>用键盘调整整只手的位置和朝向</h2>
-          <p>摄像头控制手指开合，不控制手腕平移。左手保持在画面内。方向键沿场景坐标轴移动，不一定对应你看到的屏幕方向。</p>
-          <div class="keyboard" aria-hidden="true">
-            <div class="letters"><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>M</kbd></div>
-            <div class="arrows"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
-            <div class="legend"><span>平移</span><span>旋转</span></div>
-          </div>
-          <table class="keys">
-            <thead><tr><th>按键</th><th>功能</th><th>方向</th></tr></thead>
-            <tbody>
-              <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>沿 X 轴平移</td><td>+X / −X</td></tr>
-              <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>沿 Y 轴平移</td><td>+Y / −Y</td></tr>
-              <tr><td><kbd>U</kbd> <kbd>J</kbd></td><td>抬起 / 降下</td><td>+Z / −Z</td></tr>
-              <tr><td><kbd>I</kbd> <kbd>K</kbd></td><td>绕手部 X 轴转动</td><td>+X / −X</td></tr>
-              <tr><td><kbd>O</kbd> <kbd>L</kbd></td><td>绕手部 Y 轴转动</td><td>+Y / −Y</td></tr>
-              <tr><td><kbd>P</kbd> <kbd>M</kbd></td><td>绕手部 Z 轴转动</td><td>+Z / −Z</td></tr>
-            </tbody>
-          </table>
-          <aside class="hint"><strong>从复位姿势开始试</strong><p>手指张开，按 ← 约 0.8 秒，再按字母 O 约 2 秒，让手指转到横向。轻点 ↑ 微调，目视对准后再按 J 下降。按键时长只作参考。</p></aside>
-        </section>
-        <section id="grasp">
-          <h2><span>04</span>抓起圆柱，悬停 3 秒，再放下</h2>
-          <p>第一次可以先不抬升，只练习包住圆柱。如果合拢时圆柱就倒了，把掌心稍微向后移，再试一次。</p>
-          <div class="frames">
-            <figure>
-              <img src="../../assets/projects/approach.webp" width="664" height="577" loading="lazy" alt="虚拟 MM-Hand · 靠近">
-              <figcaption><strong><span>1</span>靠近</strong>张开手，点按 J 下降，让拇指和另外四指分处圆柱两侧。</figcaption>
-            </figure>
-            <figure>
-              <img src="../../assets/projects/close.webp" width="664" height="577" loading="lazy" alt="虚拟 MM-Hand · 合拢">
-              <figcaption><strong><span>2</span>合拢</strong>慢慢屈指，用拇指和四指从两边包住柱身。若圆柱被推走，重置后把手张大一些再试。</figcaption>
-            </figure>
-            <figure>
-              <img src="../../assets/projects/hold.webp" width="664" height="577" loading="lazy" alt="虚拟 MM-Hand · 抬升">
-              <figcaption><strong><span>3</span>抬升</strong>保持手势，轻按 U，直到柱底与地面之间出现空隙。松开按键，手不要松，数 3 秒。</figcaption>
-            </figure>
-            <figure>
-              <img src="../../assets/projects/release.webp" width="664" height="577" loading="lazy" alt="虚拟 MM-Hand · 放下">
-              <figcaption><strong><span>4</span>放下</strong>按 J 降下，等圆柱底面落地后再张手，移开虚拟手。</figcaption>
-            </figure>
-          </div>
-          <p class="caption">四帧按同一次 SAPIEN 物理仿真的姿态渲染，输入为脚本模拟的手指动作和按键，并非摄像头实录。圆柱半径 33.2 mm、高 92.0 mm，保持的 3 秒内柱底离地至少 70 mm。图中圆圈标出初始位置。</p>
-        </section>
-        <section id="challenge">
-          <h2><span>05</span>换个尺寸，再试五次</h2>
-          <p>先张开手，再在仿真窗口按 <kbd>R</kbd> 重置。圆柱起始位置不变，随机的是<b>半径（25–35 mm）</b>和<b>高度（80–120 mm）</b>。新尺寸会打印在终端里。</p>
-          <p>圆柱离地、保持 3 秒、竖直放稳，算成功一次。自己记下五次结果，仿真器不会自动评分。换到较细的圆柱时，可以试着让手指多弯一点再抬升。</p>
-          <div class="trials" hidden>
-            <div><strong>手动计次</strong> <output aria-live="polite"></output></div>
-            <div class="marks" aria-hidden="true"></div>
-            <div><button type="button" data-hit>保持 3 秒并放稳</button><button type="button" data-miss>未成功</button><button type="button" data-back>撤销</button><button type="button" data-reset>清零</button></div>
-          </div>
-          <p>按 <kbd>Q</kbd> 或 <kbd>Esc</kbd> 关闭仿真窗口。回终端按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止跟踪并释放摄像头。</p>
-        </section>
-        <section id="help">
-          <h2>常见问题</h2>
-          <details><summary>相机没有画面</summary><p>关掉占用相机的程序，选彩色画面，不要选深度流或元数据节点。若终端提示缺少手部模型，检查第 1 步的模型下载。</p></details>
-          <details><summary>骨架在动，虚拟手没反应</summary><p>这个版本只用识别为 Left 的手驱动模型。检查状态栏，画面里只留一只手，保证光线充足、五根手指都能看到。</p></details>
-          <details><summary>看不到圆柱窗口，或按键不生效</summary><p>检查启动命令是否带 <code>--sim</code>，看看窗口有没有被浏览器遮住。若没有 SAPIEN 窗口，检查终端报错、Vulkan 驱动和 Git LFS 网格。已有窗口时，先点一下窗口再按键。</p></details>
-          <details><summary>一抓就推倒，或抬起来又滑落</summary><p>重置后张手靠近，让掌心位于圆柱侧面而不是顶面。慢慢合拢。抬起时观察柱底是否真正离地，碰到了不代表抓起来了。</p></details>
-          <p class="sources"><a href="https://github.com/mm-hand/mmhand-teleop/tree/6ebda6c1b2165a11e48997903da12319a5b630b4">mmhand-teleop · 6ebda6c ↗</a> <a href="https://github.com/mm-hand/mmhand-teleop/blob/6ebda6c1b2165a11e48997903da12319a5b630b4/simulation/grasp.py#L268-L336">场景与按键源码 ↗</a></p>
-        </section>
-        <section id="share">
-          <h2>分享你的作品</h2>
-          <p>用 MM-Hand 做了有意思的东西？欢迎在 GitHub Issue 中附上演示、代码链接、所需设备和复现步骤。我们会在审核后收录社区项目。</p>
-          <a class="share-link" href="https://github.com/mm-hand/mm-hand.github.io/issues/new?title=MM-Hand+%E9%A1%B9%E7%9B%AE%EF%BC%9A&amp;body=%E4%BD%9C%E5%93%81%E7%AE%80%E4%BB%8B%EF%BC%9A%0A%0A%E6%BC%94%E7%A4%BA%E6%88%96%E6%88%AA%E5%9B%BE%EF%BC%9A%0A%0A%E9%A1%B9%E7%9B%AE%E4%BB%93%E5%BA%93%E6%88%96%E6%95%99%E7%A8%8B%EF%BC%9A%0A%0A%E6%89%80%E9%9C%80%E7%A1%AC%E4%BB%B6%E5%8F%8A%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%EF%BC%9A%0A%0A%E5%A6%82%E4%BD%95%E5%A4%8D%E7%8E%B0%EF%BC%9A%0A%0A%E4%BD%9C%E8%80%85%E5%8F%8A%E7%BD%B2%E5%90%8D%E6%96%B9%E5%BC%8F%EF%BC%9A%0A">在 GitHub 投稿 ↗</a>
-        </section>
-      </article>
-    </div>
+        </a>
+      </li>
+    </ol>
+    <aside class="series" id="share">
+      <p><strong>这个系列正在扩充。</strong> 欢迎分享你用 MM-Hand 做的项目，附上演示、代码链接和复现步骤。</p>
+      <a href="https://github.com/mm-hand/mm-hand.github.io/issues/new?title=MM-Hand+%E9%A1%B9%E7%9B%AE%EF%BC%9A&amp;body=%E4%BD%9C%E5%93%81%E7%AE%80%E4%BB%8B%EF%BC%9A%0A%0A%E6%BC%94%E7%A4%BA%E6%88%96%E6%88%AA%E5%9B%BE%EF%BC%9A%0A%0A%E9%A1%B9%E7%9B%AE%E4%BB%93%E5%BA%93%E6%88%96%E6%95%99%E7%A8%8B%EF%BC%9A%0A%0A%E6%89%80%E9%9C%80%E7%A1%AC%E4%BB%B6%E5%8F%8A%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%EF%BC%9A%0A%0A%E5%A6%82%E4%BD%95%E5%A4%8D%E7%8E%B0%EF%BC%9A%0A%0A%E4%BD%9C%E8%80%85%E5%8F%8A%E7%BD%B2%E5%90%8D%E6%96%B9%E5%BC%8F%EF%BC%9A%0A">提交项目 ↗</a>
+    </aside>
   </main>
-  <footer class="site-shell project-footer"><span>© HKU MMLab · MM-Hand</span><a href="#top">回到顶部 ↑</a></footer>
+  <footer class="site-shell project-footer"><span>© HKU MMLab · MM-Hand</span><a href="../doc.html">查看文档 ↗</a></footer>
 </body>
 </html>
