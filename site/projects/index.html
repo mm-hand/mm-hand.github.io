@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Open and close your left hand in front of a webcam. Move the virtual hand with the keyboard. Can you lift the cylinder, hold it for three seconds and put it back down?">
+  <title>Teleoperate MM-Hand with a Webcam: Grasp a Random Cylinder in Simulation | MM-Hand Projects</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/projects/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/projects/">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../assets/css/projects.css?v=1">
+  <script src="../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../assets/js/projects.js?v=1" defer></script>
+</head>
+<body class="project-page">
+  <a class="skip-project" href="#setup">Skip to instructions</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../">MM-Hand</a>
+        <a href="../doc.html">Docs</a>
+        <a href="../order.html">Order</a>
+        <a class="active" href="./" aria-current="page">Projects</a>
+        <a href="../team.html">Team</a>
+        <a class="nav-language" href="../zh/projects/" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top" class="site-shell project">
+    <header class="project-cover">
+      <div class="project-copy">
+        <p class="eyebrow"><i></i> MM-HAND PROJECTS <span>/</span> 01</p>
+        <h1><small>Teleoperate MM-Hand with a webcam</small> Grasp a random cylinder <em>in simulation</em></h1>
+        <p class="lead">Open and close your left hand in front of a webcam. Move the virtual hand with the keyboard. Can you lift the cylinder, hold it for three seconds and put it back down?</p>
+        <div class="buttons"><a class="start-project" href="#setup">Get started <span>↓</span></a><a href="#controls">Keyboard guide ↘</a></div>
+      </div>
+      <figure class="project-render">
+        <img src="../assets/projects/grip.webp" width="1200" height="960" alt="MM-Hand lifting an orange cylinder in a rendered simulation pose" fetchpriority="high">
+        <figcaption><span>Simulation render</span><span>Ø 66.5 × 92.0 mm</span></figcaption>
+      </figure>
+    </header>
+    <aside class="series"><p><strong>This collection is growing.</strong> We’re adding new projects from the MM-Hand team and community. Built something with MM-Hand?</p><a href="#share">Share your project ↗</a></aside>
+    <div class="project-layout">
+      <aside class="steps-nav">
+        <nav aria-label="Project steps">
+          <a href="#setup"><span>01</span> Setup</a>
+          <a href="#camera"><span>02</span> Camera tracking</a>
+          <a href="#controls"><span>03</span> Keyboard controls</a>
+          <a href="#grasp"><span>04</span> Grasp and lift</a>
+          <a href="#challenge"><span>05</span> New cylinder</a>
+          <a href="#help"><span>?</span> Troubleshooting</a>
+        </nav>
+        <a class="source-link" href="https://github.com/mm-hand/mmhand-teleop/tree/6ebda6c1b2165a11e48997903da12319a5b630b4"><img src="../assets/images/github-mark.svg" width="17" height="17" alt="">mmhand-teleop ↗</a>
+      </aside>
+      <article>
+        <section id="setup">
+          <h2><span>01</span>Set up the simulator</h2>
+          <p>You need an RGB webcam, a keyboard and a desktop computer with working Vulkan graphics. This guide uses Ubuntu 24.04 on x86-64 and Python 3.12. No robot, glove or ROS 2 connection is needed. The simulation runs on your computer, not on this website.</p>
+          <p>Already set up? <a href="#camera">Skip to launch</a>. Otherwise, run each block in the same Bash terminal.</p>
+          <h3>Check graphics support</h3>
+          <div class="command">
+            <div><span>Bash</span><button type="button" data-copy hidden>Copy</button></div>
+            <pre tabindex="0"><code>sudo apt update
+sudo apt install -y git git-lfs python3.12-venv wget libportaudio2 libgl1 vulkan-tools
+vulkaninfo --summary</code></pre>
+          </div>
+          <p>Look for your GPU under Devices. If no device appears or you see only a software renderer such as llvmpipe, check your graphics driver first.</p>
+          <h3>Get the hand model</h3>
+          <p>Start in a fresh folder. These commands fetch the hand meshes for <a href="https://github.com/mm-hand/mmhand-teleop/tree/6ebda6c1b2165a11e48997903da12319a5b630b4">revision 6ebda6c</a> without downloading the large WiLoR weights.</p>
+          <div class="command">
+            <div><span>Bash</span><button type="button" data-copy hidden>Copy</button></div>
+            <pre tabindex="0"><code>cd ~
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mm-hand/mmhand-teleop.git mmhand-teleop-sim
+cd mmhand-teleop-sim
+git lfs install --local
+GIT_LFS_SKIP_SMUDGE=1 git checkout 6ebda6c1b2165a11e48997903da12319a5b630b4
+git lfs pull --include="assets/mmhand/meshes/*.stl"
+python3.12 -m venv .venv
+source .venv/bin/activate</code></pre>
+          </div>
+          <h3>Install MediaPipe and SAPIEN</h3>
+          <p>MediaPipe tracks the hand on the CPU. SAPIEN simulates contact and gravity. The separate MediaPipe install keeps a single OpenCV package in the environment.</p>
+          <div class="command">
+            <div><span>Bash</span><button type="button" data-copy hidden>Copy</button></div>
+            <pre tabindex="0"><code>python -m pip install --upgrade pip
+python -m pip install "setuptools&lt;81" numpy==1.26.4 scipy==1.14.1 \
+  opencv-python==4.11.0.86 nicegui==3.16.0 -r simulation/requirements.txt \
+  "absl-py~=2.3" "flatbuffers~=25.9" "sounddevice~=0.5" matplotlib certifi
+python -m pip install --no-deps mediapipe==1.1.1
+mkdir -p input/mediapipe/assets
+wget -O input/mediapipe/assets/hand_landmarker.task \
+  https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task</code></pre>
+          </div>
+          <p>In the project folder, open <a href="https://github.com/mm-hand/mmhand-teleop/blob/6ebda6c1b2165a11e48997903da12319a5b630b4/config.py#L10">config.py</a> and replace the default WiLoR input setting with the following line. Save before starting.</p>
+          <div class="command">
+            <div><span>config.py</span><button type="button" data-copy hidden>Copy</button></div>
+            <pre tabindex="0"><code>INPUT_SOURCE = "mediapipe"</code></pre>
+          </div>
+          <details>
+            <summary>Optional: test the physics engine without the camera</summary>
+            <div class="command">
+            <div><span>Bash</span><button type="button" data-copy hidden>Copy</button></div>
+            <pre tabindex="0"><code>python -c "import cv2, mediapipe, nicegui, sapien; print('Imports OK')"
+python -m unittest -v test_simulation.SimulationTests</code></pre>
+          </div>
+            <p>Expect Imports OK and three passing tests, not skipped tests. This checks the model, joint motion limits and reset, but not the graphics window or webcam.</p>
+          </details>
+        </section>
+        <section id="camera">
+          <h2><span>02</span>Track your left hand</h2>
+          <p>Use the following command every time. Keep the terminal open. The <code>--no-ros</code> flag starts with ROS output off. Leave it off for this project.</p>
+          <div class="command">
+            <div><span>Bash</span><button type="button" data-copy hidden>Copy</button></div>
+            <pre tabindex="0"><code>cd ~/mmhand-teleop-sim
+source .venv/bin/activate
+python track.py --no-ros --sim</code></pre>
+          </div>
+          <div class="signal"><span>RGB camera</span><span>MediaPipe<small>21 landmarks</small></span><span>Retargeting<small>21 angles</small></span><span>SAPIEN</span></div>
+          <div class="windows">
+            <figure><div class="window-title"><i></i>Browser · gesture camera</div><img src="../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="720" height="540" loading="lazy" alt="A left hand with 21 tracked landmarks"><figcaption>Camera view: check the 21 landmarks.</figcaption></figure>
+            <figure><div class="window-title"><i></i>SAPIEN · separate window</div><img src="../assets/projects/aligned.webp" width="864" height="648" loading="lazy" alt="Illustration of the open virtual hand above the cylinder, after orientation"><figcaption>Simulation render, after orienting the hand in step 3.</figcaption></figure>
+          </div>
+          <ol>
+            <li>In the browser, open MM-Hand Teleop at the address printed in the terminal. The first camera may already be connected. To change it, click <b>Disconnect</b>, choose <b>mediapipe</b> and the RGB camera, then click <b>Connect</b>.</li>
+            <li>Face your left palm toward the camera and keep your wrist and fingertips in frame. Look for <b>MEDIAPIPE Left</b>. Slowly curl one finger and check both <b>Input hand</b> and <b>Retargeted MMHand</b>.</li>
+            <li>Click inside the separate <b>SAPIEN</b> window. That is where the cylinder appears and where the keyboard controls work.</li>
+          </ol>
+        </section>
+        <section id="controls">
+          <h2><span>03</span>Position the hand with the keyboard</h2>
+          <p>Your camera controls finger curl, not wrist translation. Keep your left hand in frame. The arrow keys follow world axes, not the direction you are looking.</p>
+          <div class="keyboard" aria-hidden="true">
+            <div class="letters"><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>M</kbd></div>
+            <div class="arrows"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+            <div class="legend"><span>Move</span><span>Rotate</span></div>
+          </div>
+          <table class="keys">
+            <thead><tr><th>Keys</th><th>Action</th><th>Direction</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move along X</td><td>+X / −X</td></tr>
+              <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move along Y</td><td>+Y / −Y</td></tr>
+              <tr><td><kbd>U</kbd> <kbd>J</kbd></td><td>Lift / lower</td><td>+Z / −Z</td></tr>
+              <tr><td><kbd>I</kbd> <kbd>K</kbd></td><td>Rotate about local X</td><td>+X / −X</td></tr>
+              <tr><td><kbd>O</kbd> <kbd>L</kbd></td><td>Rotate about local Y</td><td>+Y / −Y</td></tr>
+              <tr><td><kbd>P</kbd> <kbd>M</kbd></td><td>Rotate about local Z</td><td>+Z / −Z</td></tr>
+            </tbody>
+          </table>
+          <aside class="hint"><strong>A starting pose to try</strong><p>With fingers open, press ← for about 0.8 s, then O (the letter) for about 2 s to turn the fingers sideways. Tap ↑ to fine-tune. Check the view before lowering with J. These timings are approximate.</p></aside>
+        </section>
+        <section id="grasp">
+          <h2><span>04</span>Lift, hold for three seconds, release</h2>
+          <p>Try the sequence once without lifting. If the cylinder tips as you close your hand, move the palm a little farther back and try again.</p>
+          <div class="frames">
+            <figure>
+              <img src="../assets/projects/approach.webp" width="664" height="577" loading="lazy" alt="Simulated MM-Hand · Line up">
+              <figcaption><strong><span>1</span>Line up</strong>Keep your fingers open. Tap J to lower the palm until the thumb and the four fingers are on opposite sides of the cylinder.</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/projects/close.webp" width="664" height="577" loading="lazy" alt="Simulated MM-Hand · Wrap">
+              <figcaption><strong><span>2</span>Wrap</strong>Slowly curl your fingers around the sides. Face the thumb toward the fingers. If you knock the cylinder away, reset and approach with a wider opening.</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/projects/hold.webp" width="664" height="577" loading="lazy" alt="Simulated MM-Hand · Lift">
+              <figcaption><strong><span>3</span>Lift</strong>Hold the gesture steady. Tap U until you can see a gap under the cylinder. Release the key, keep your hand closed and count three seconds.</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/projects/release.webp" width="664" height="577" loading="lazy" alt="Simulated MM-Hand · Set down">
+              <figcaption><strong><span>4</span>Set down</strong>Lower with J until the base rests on the ground. Then open your fingers and back away.</figcaption>
+            </figure>
+          </div>
+          <p class="caption">Rendered from one SAPIEN physics run with scripted joint and keyboard inputs, not a webcam recording. Cylinder: 33.2 mm radius, 92.0 mm tall. The base stayed at least 70 mm above the ground during the three-second hold. The circle marks the starting position in these illustrations.</p>
+        </section>
+        <section id="challenge">
+          <h2><span>05</span>Try five different cylinders</h2>
+          <p>Open your hand, then press <kbd>R</kbd> in the simulator to reset. The cylinder starts in the same place. Its <b>radius varies from 25 to 35 mm</b> and its <b>height from 80 to 120 mm</b>. Check the terminal for the new dimensions.</p>
+          <p>Count a success if the cylinder clears the ground, stays up for three seconds and returns upright. Record the result yourself. The simulator does not award a score. For a thinner cylinder, try curling the fingers a little farther before lifting.</p>
+          <div class="trials" hidden>
+            <div><strong>Manual tally</strong> <output aria-live="polite"></output></div>
+            <div class="marks" aria-hidden="true"></div>
+            <div><button type="button" data-hit>Held for 3 s &amp; released</button><button type="button" data-miss>Missed</button><button type="button" data-back>Undo</button><button type="button" data-reset>Reset tally</button></div>
+          </div>
+          <p>Press <kbd>Q</kbd> or <kbd>Esc</kbd> to close the simulation. Stop tracking with <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to release the camera.</p>
+        </section>
+        <section id="help">
+          <h2>Troubleshooting</h2>
+          <details><summary>The camera panel is blank</summary><p>Close other camera apps. Select a color stream, not a depth or metadata node. If the terminal reports a missing hand model, check the model download in step 1.</p></details>
+          <details><summary>The skeleton moves but the robot does not</summary><p>Only a tracked left hand drives this version. Check for Left in the input status. Show one hand, improve lighting and keep all five fingertips visible.</p></details>
+          <details><summary>No cylinder window or keyboard response</summary><p>Check that you launched with <code>--sim</code> and look behind the browser. If there is no SAPIEN window, read the terminal error and check Vulkan and the Git LFS meshes. If the window is open, click it before using the keys.</p></details>
+          <details><summary>The cylinder falls or slides away</summary><p>Reset. Approach with an open hand and place the palm beside the cylinder, not on top of it. Close slowly. Look for a gap under the base when lifting: touching it is not the same as picking it up.</p></details>
+          <p class="sources"><a href="https://github.com/mm-hand/mmhand-teleop/tree/6ebda6c1b2165a11e48997903da12319a5b630b4">mmhand-teleop · 6ebda6c ↗</a> <a href="https://github.com/mm-hand/mmhand-teleop/blob/6ebda6c1b2165a11e48997903da12319a5b630b4/simulation/grasp.py#L268-L336">Scene and key bindings ↗</a></p>
+        </section>
+        <section id="share">
+          <h2>Share a project</h2>
+          <p>Made something with MM-Hand? Open a GitHub issue with a demo, a link to your code, the equipment you used and steps others can follow. We review submissions before featuring them here.</p>
+          <a class="share-link" href="https://github.com/mm-hand/mm-hand.github.io/issues/new?title=MM-Hand+project%3A+&amp;body=What+did+you+build%3F%0A%0ADemo+or+screenshots%3A%0A%0ARepository+or+guide%3A%0A%0AHardware+and+software+versions%3A%0A%0AHow+to+reproduce%3A%0A%0AAuthor+and+preferred+credit%3A%0A">Submit on GitHub ↗</a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-shell project-footer"><span>© HKU MMLab · MM-Hand</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
