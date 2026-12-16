@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="Design an encoder board in KiCad with Codex and check the JLCPCB preview.">
-  <title>03 · From encoders to touch | Introduction to Dexterous Manipulation | MM-Hand</title>
+  <meta name="description" content="Strain sensing, PCB design review and electronic skin">
+  <title>03 · From strain gauges to electronic skin | Introduction to Dexterous Manipulation | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/03/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/03/">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=3">
   <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../assets/js/course.js?v=1" defer></script>
+  <script src="../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">Skip to content</a>
@@ -41,79 +41,109 @@
     <div class="lesson-hero">
       <div>
         <div class="kicker">Elective　/　Embedded hardware　/　45 min</div>
-        <h1>From encoders to touch</h1>
-        <p>If a chip resolves 0.022°, can you measure a joint that accurately after assembly?</p>
+        <h1>From strain gauges to electronic skin</h1>
         <a class="task-link" href="#task"><b>Your task ↓</b>Design an encoder board in KiCad with Codex and check the JLCPCB preview.</a>
       </div>
-      <figure class="lesson-photo art-kicad"><img src="../../assets/course/kicad.png" width="669" height="484" alt="ColdFire board layout from the KiCad guide" fetchpriority="high"><figcaption>ColdFire board layout from the KiCad guide · <a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">KiCad 10 · Getting Started ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption></figure>
+      <figure class="lesson-photo art-50"><a href="../../assets/docs/images/install-the-encoders-01.png"><img src="../../assets/docs/images/install-the-encoders-01.png" width="1104" height="621" alt="MM-Hand encoder PCB inside the finger" fetchpriority="high"></a><figcaption>MM-Hand encoder PCB inside the finger · MM-Hand</figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="Lesson contents"><b>On this page</b>
-      <a href="#part-1">How does a number represent angle?</a>
-      <a href="#part-2">From schematic to assembly</a>
-      <a href="#part-3">How can skin detect slip?</a>
+      <a href="#part-1">From strain to force</a>
+      <a href="#part-2">From schematic to production test</a>
+      <a href="#part-3">PCB review checklist</a>
+      <a href="#part-4">How can skin detect slip?</a>
       <a href="#task">Your task</a>
       <a href="#references">References</a>
       <a href="../#lessons">← All lessons</a></nav>
     <article class="reader">
       <section id="part-1">
         <div class="kicker">03.01　/　Fundamentals</div>
-        <h2>How does a number represent angle?</h2>
-        <p>Voltage is a potential difference between nodes. Current is charge flow per unit time. A resistor limits current and a capacitor stores charge. During a fast switching event, a nearby bypass capacitor supplies transient current through a short loop.</p>
-<p>Digital inputs use voltage thresholds to distinguish 0 from 1. Before connecting two SPI ports, check supply rails, logic thresholds and a ground reference. Excess voltage can damage an input and the wrong clock edge can corrupt a reading.</p>
+        <h2>From strain to force</h2>
+        <p>A fingertip bends a load beam. One surface stretches and the other contracts. Strain gauges bonded to opposite faces convert that motion into resistance changes of opposite signs. Strain ε is the fractional change in length and GF is the gauge factor.</p>
+<div class="formula" id="eq-3-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>R</mi><mo>&#x0003D;</mo><mi>R</mi><mspace width="0.167em" /><mi>G</mi><mi>F</mi><mspace width="0.167em" /><mi>&#x003B5;</mi></mrow></math></div><a class="eq-num" aria-label="Equation 3-1" href="#eq-3-1">（3-1）</a></div>
+<p>For 350 Ω, a gauge factor of 2 and 500 microstrain, the resistance rises by 0.35 Ω in tension and falls by 0.35 Ω in compression.</p>
+<figure class="plate paper"><a href="../../assets/course/bridge-en.svg" aria-label="Open full image · Full bridge measurement schematic. Trace the divider midpoints A and B to the differential ADC and follow the digital signals to the S3."><img src="../../assets/course/bridge-en.svg" width="1000" height="534" alt="Full bridge measurement schematic. Trace the divider midpoints A and B to the differential ADC and follow the digital signals to the S3." loading="lazy" decoding="async"></a><figcaption>Full bridge measurement schematic. Trace the divider midpoints A and B to the differential ADC and follow the digital signals to the S3. <span>MM-Hand</span></figcaption></figure>
+<h3>Making both changes add</h3>
+<p>Both dividers share an excitation. With four equal arms at rest the midpoints match. Under load, R₁ and R₄ compress while R₂ and R₃ stretch. A rises as B falls.</p>
+<div class="formula" id="eq-3-2"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>R</mi><mn>4</mn></msub></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>R</mi><mn>4</mn></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div><a class="eq-num" aria-label="Equation 3-2" href="#eq-3-2">（3-2）</a></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Bridge</th><th scope="col">Active gauges, others fixed</th><th scope="col">Output at 5 V</th></tr></thead><tbody><tr><th scope="row">Quarter</th><td>R₂ in tension</td><td>About 1.25 mV</td></tr>
+<tr><th scope="row">Half</th><td>R₁ compressed, R₂ stretched</td><td>2.50 mV</td></tr>
+<tr><th scope="row">Full</th><td>Two in tension, two in compression as drawn</td><td>5.00 mV</td></tr>
+</tbody></table></div>
+<p>Opposite strains in adjacent arms increase the output. A common resistance change cancels in the ratios when gauges track temperature together. A reversed gauge arrangement can also cancel the force signal.</p>
+<h3>From millivolts to counts</h3>
+<p>For this teaching example, the ADS1232 shares a 5 V excitation and reference and uses a 3.3 V digital supply. At programmable gain G of 128, the bipolar input range is about ±19.53 mV.</p>
+<div class="formula" id="eq-3-3"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub></mrow><mrow><mn>2</mn><mi>G</mi></mrow></mfrac></mrow></math></div><a class="eq-num" aria-label="Equation 3-3" href="#eq-3-3">（3-3）</a></div>
+<div class="formula" id="eq-3-4"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x02248;</mo><msup><mn>2</mn><mrow><mn>23</mn></mrow></msup><mfrac><mrow><msub><mi>V</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x02248;</mo><mn>2</mn><mspace width="0.167em" /><mn>147</mn><mspace width="0.167em" /><mn>484</mn></mrow></math></div><a class="eq-num" aria-label="Equation 3-4" href="#eq-3-4">（3-4）</a></div>
+<p>C is the ideal signed 24-bit count. When DRDY/DOUT goes low, the S3 clocks in 24 bits MSB first and sign-extends the two’s complement result. Select 10 or 80 samples per second. Noise, routing and speed determine usable resolution.</p>
+<h3>Calibrate with known loads</h3>
+<p>For a separate two-point calibration, read 10,000 counts unloaded and 2,010,000 under a 100 N reference load. A reading of 1,010,000 gives 50 N. Unload again to check zero return and hysteresis.</p>
+<div class="formula" id="eq-3-5"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><msub><mi>F</mi><mn>1</mn></msub><mfrac><mrow><mi>C</mi><mo>&#x02212;</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><mn>50</mn><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="Equation 3-5" href="#eq-3-5">（3-5）</a></div>
+      </section>
+      <section id="part-2">
+        <div class="kicker">03.02　/　Case study</div>
+        <h2>From schematic to production test</h2>
+        <dl><div><dt>01 · Schematic</dt><dd>Select sensing, power and interfaces. Ask Codex to import LCSC parts, compare pins with the datasheet and run ERC.</dd></div>
+<div><dt>02 · PCB layout</dt><dd>Fix the mounting holes, sensor centre and connector first. Place bypass parts and route supplies and signals. Keep differential analogue inputs together and away from clocks.</dd></div>
+<div><dt>03 · Review</dt><dd>AI can compare netlists and run DRC. The hard part is reconciling drawings with real assembly orientation. Have a second reader trace a signal from the mating plug back to its IC pad.</dd></div>
+<div><dt>04 · Manufacture</dt><dd>Freeze one revision for board and assembly outputs. Check orientation, consigned parts and substitutions in the JLCPCB preview.</dd></div>
+<div><dt>05 · Test</dt><dd>Check for shorts unpowered. Power up with a current limit, measure rails, read device status and verify zero, span and repeatability against known inputs.</dd></div>
+</dl>
+<h3>Apply the workflow to MM-Hand encoder1</h3>
 <p>A magnet rotates with the joint while a fixed encoder measures magnetic field direction. An absolute encoder reports position within one revolution at power-up. With 14 bits, one count spans</p>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>360</mn><mo>&#x02218;</mo></msup></mrow><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>&#x02248;</mo><msup><mn>0.022</mn><mo>&#x02218;</mo></msup></mrow></math></div>
+<div class="formula" id="eq-3-6"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>360</mn><mo>&#x02218;</mo></msup></mrow><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>&#x02248;</mo><msup><mn>0.022</mn><mo>&#x02218;</mo></msup></mrow></math></div><a class="eq-num" aria-label="Equation 3-6" href="#eq-3-6">（3-6）</a></div>
 <dl><div><dt>Resolution</dt><dd>The step between adjacent digital codes.</dd></div>
 <div><dt>Accuracy</dt><dd>Agreement with a reference. An off-centre magnet can bias the reading.</dd></div>
 <div><dt>Repeatability and noise</dt><dd>Return to one pose repeatedly and measure the spread. Variation at rest reveals noise. Averaging cannot remove a fixed bias.</dd></div>
 </dl>
 <figure class="plate paper"><a href="../../assets/docs/images/install-the-encoders-01.png" aria-label="Open full image · Flexible circuits between encoders must accommodate joint motion. Check the contact side and bending clearance, then align chip, magnet and pivot."><img src="../../assets/docs/images/install-the-encoders-01.png" width="1104" height="621" alt="Flexible circuits between encoders must accommodate joint motion. Check the contact side and bending clearance, then align chip, magnet and pivot." loading="lazy" decoding="async"></a><figcaption>Flexible circuits between encoders must accommodate joint motion. Check the contact side and bending clearance, then align chip, magnet and pivot. <span>MM-Hand</span></figcaption></figure>
-      </section>
-      <section id="part-2">
-        <div class="kicker">03.02　/　Case study</div>
-        <h2>From schematic to assembly</h2>
-        <p>The schematic records connectivity. A footprint maps pins to physical pads. Layout places parts and copper. ERC checks electrical rules and DRC checks geometry and fabrication constraints. Neither can tell if you read a connector drawing from the wrong side.</p>
+<h3>Review the board</h3>
+<p>The schematic records connectivity. A footprint maps pins to physical pads. Layout places parts and copper. ERC checks electrical rules and DRC checks geometry and fabrication constraints. Neither can tell if you read a connector drawing from the wrong side.</p>
 <figure class="plate"><a href="../../assets/course/kicad.png" aria-label="Open full image · Follow a trace from pad to via, then look for its return path on a reference layer. This is the KiCad tutorial board."><img src="../../assets/course/kicad.png" width="669" height="484" alt="Follow a trace from pad to via, then look for its return path on a reference layer. This is the KiCad tutorial board." loading="lazy" decoding="async"></a><figcaption>Follow a trace from pad to via, then look for its return path on a reference layer. This is the KiCad tutorial board. <span><a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">KiCad 10 · Getting Started ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span></figcaption></figure>
 <p>Power integrity concerns the voltage at the chip during load changes. Signal integrity concerns what the receiver sees at its sampling instant. A continuous reference plane beneath the SPI clock avoids a long return path.</p>
 <p>MM-Hand’s encoder1 carries two AS5047Ps. Check chip selects, orientation and mounting holes at U1 and U4. Gerber and drill data define the bare board. The BOM lists parts and the CPL specifies position, side and rotation for surface mounting. Check customer-supplied parts separately to avoid omissions or duplicate purchases.</p>
-<div class="checklist"><div class="checkhead"><strong>PCB review checklist</strong><output>0 / 35</output></div><p class="small">Expand each group to review. Checks are local to this page.</p><details><summary>01　Schematic (8)</summary><label><input type="checkbox">Resolve ERC errors and review every warning</label>
-<label><input type="checkbox">Check rails, logic levels, sequencing and backfeed</label>
-<label><input type="checkbox">Confirm part variants, values, power and voltage margins</label>
-<label><input type="checkbox">Verify every IC pin against the datasheet</label>
-<label><input type="checkbox">Match pin order, direction and polarity at both ends</label>
-<label><input type="checkbox">Check bias, termination, filters, decoupling and protection</label>
-<label><input type="checkbox">Budget peak current, dissipation and supply capacity</label>
-<label><input type="checkbox">Verify communication and debug interfaces</label>
-</details><details><summary>02　Footprints and 3D (8)</summary><label><input type="checkbox">Match package suffixes to the BOM</label>
-<label><input type="checkbox">Match pad numbers to physical pins</label>
-<label><input type="checkbox">Compare pad dimensions, pitch and mask to the land pattern</label>
-<label><input type="checkbox">Check fabrication and placement capability</label>
-<label><input type="checkbox">Verify model dimensions, rotation and offset</label>
-<label><input type="checkbox">Check contacts, insertion and latch clearance</label>
-<label><input type="checkbox">Match pin 1 and polarity to the assembly</label>
-<label><input type="checkbox">Check component height and enclosure clearance</label>
-</details><details><summary>03　Placement (6)</summary><label><input type="checkbox">Align openings and leave room for mating</label>
-<label><input type="checkbox">Make terminal polarity and keying visible</label>
-<label><input type="checkbox">Place crystals nearby and keep noisy routing away</label>
-<label><input type="checkbox">Review thermal paths, exposed pads and heat-sensitive parts</label>
-<label><input type="checkbox">Leave rework space around shields and dense packages</label>
-<label><input type="checkbox">Test mechanical fit and magnet-to-sensor alignment</label>
-</details><details><summary>04　Routing and electrical rules (7)</summary><label><input type="checkbox">Configure DRC with the fab’s widths, clearances and drills</label>
-<label><input type="checkbox">Check differential pair spacing and length</label>
-<label><input type="checkbox">Keep high-speed reference and return paths continuous</label>
-<label><input type="checkbox">Place decoupling at supply pins with short loops</label>
-<label><input type="checkbox">Size power traces for copper thickness and temperature rise</label>
-<label><input type="checkbox">Check pours for narrow bottlenecks</label>
-<label><input type="checkbox">Separate sensitive signals from clock and switching nodes</label>
-</details><details><summary>05　Manufacture and assembly (6)</summary><label><input type="checkbox">Review legends, pin 1 and polarity</label>
-<label><input type="checkbox">Ensure probe access and test-point spacing</label>
-<label><input type="checkbox">Check mask openings at test and thermal pads</label>
-<label><input type="checkbox">Verify panel and separation rules</label>
-<label><input type="checkbox">Verify BOM, CPL, side, polarity and supplied parts in preview</label>
-<label><input type="checkbox">Inspect matching Gerbers, outline, layers and drills in an independent viewer</label>
-</details></div>
       </section>
       <section id="part-3">
-        <div class="kicker">03.03　/　Research frontier</div>
+        <div class="kicker">03.03　/　Fundamentals</div>
+        <h2>PCB review checklist</h2>
+        <div class="checklist"><div class="checkhead"><strong>PCB review checklist</strong><output>0 / 35</output></div><p class="small">Expand each group to review. Checks are local to this page.</p><details><summary>01　Schematic (8)</summary><label><input type="checkbox"><span>Resolve ERC errors and review every warning<small>Locate each flagged net and document every accepted warning.</small></span></label>
+<label><input type="checkbox"><span>Check rails, logic levels, sequencing and backfeed<small>List allowed ranges, then trace current paths with one rail off.</small></span></label>
+<label><input type="checkbox"><span>Confirm part variants, values, power and voltage margins<small>Use worst-case voltage and load, then consult derating curves.</small></span></label>
+<label><input type="checkbox"><span>Verify every IC pin against the datasheet<small>Tick off each package pin, including exposed pads and NC.</small></span></label>
+<label><input type="checkbox"><span>Match pin order, direction and polarity at both ends<small>Draw both mating faces and trace every power, ground and signal pin.</small></span></label>
+<label><input type="checkbox"><span>Check bias, termination, filters, decoupling and protection<small>Mark and explain deviations from the application circuit.</small></span></label>
+<label><input type="checkbox"><span>Budget peak current, dissipation and supply capacity<small>Sum simultaneous inrush loads and compare with regulator and connector ratings.</small></span></label>
+<label><input type="checkbox"><span>Verify communication and debug interfaces<small>Review programming, boot straps and reset. Provide a ground connection.</small></span></label>
+</details><details><summary>02　Footprints and 3D (8)</summary><label><input type="checkbox"><span>Match package suffixes to the BOM<small>Look up the full ordering code independently of the library icon.</small></span></label>
+<label><input type="checkbox"><span>Match pad numbers to physical pins<small>Start at pin 1 in the top view and follow the numbering direction.</small></span></label>
+<label><input type="checkbox"><span>Compare pad dimensions, pitch and mask to the land pattern<small>Overlay the recommended pattern and library footprint in matching units.</small></span></label>
+<label><input type="checkbox"><span>Check fabrication and placement capability<small>Compare mask slivers, drill sizes and pad gaps to fab limits.</small></span></label>
+<label><input type="checkbox"><span>Verify model dimensions, rotation and offset<small>Verify 3D origin using datum edges and locating bosses.</small></span></label>
+<label><input type="checkbox"><span>Check contacts, insertion and latch clearance<small>Verify top or bottom contacts for the actual cable bend.</small></span></label>
+<label><input type="checkbox"><span>Match pin 1 and polarity to the assembly<small>Compare package marks, tape orientation and assembly preview.</small></span></label>
+<label><input type="checkbox"><span>Check component height and enclosure clearance<small>Compare maximum component height to minimum enclosure clearance.</small></span></label>
+</details><details><summary>03　Placement (6)</summary><label><input type="checkbox"><span>Align openings and leave room for mating<small>Include plug, tool and cable bend radius in fit checks.</small></span></label>
+<label><input type="checkbox"><span>Make terminal polarity and keying visible<small>Check marks from the assembler’s viewing direction.</small></span></label>
+<label><input type="checkbox"><span>Place crystals nearby and keep noisy routing away<small>Inspect inner layers below the oscillator for clocks and switching traces.</small></span></label>
+<label><input type="checkbox"><span>Review thermal paths, exposed pads and heat-sensitive parts<small>Trace copper to thermal vias and keep heat away from sensing.</small></span></label>
+<label><input type="checkbox"><span>Leave rework space around shields and dense packages<small>Check tool clearance around tall adjacent parts.</small></span></label>
+<label><input type="checkbox"><span>Test mechanical fit and magnet-to-sensor alignment<small>Overlay the assembly and measure offset, air gap and rotational clearance.</small></span></label>
+</details><details><summary>04　Routing and electrical rules (7)</summary><label><input type="checkbox"><span>Configure DRC with the fab’s widths, clearances and drills<small>Refill zones and rerun. Review unrouted nets and rule exceptions.</small></span></label>
+<label><input type="checkbox"><span>Check differential pair spacing and length<small>Use the actual stack-up to check impedance, skew and via count.</small></span></label>
+<label><input type="checkbox"><span>Keep high-speed reference and return paths continuous<small>Follow the clock over planes and provide a nearby return at layer changes.</small></span></label>
+<label><input type="checkbox"><span>Place decoupling at supply pins with short loops<small>Trace the short loop from the supply pin through the capacitor to ground.</small></span></label>
+<label><input type="checkbox"><span>Size power traces for copper thickness and temperature rise<small>Check the narrowest trace and via capacity for allowable temperature rise.</small></span></label>
+<label><input type="checkbox"><span>Check pours for narrow bottlenecks<small>Highlight power pours and inspect narrow bridges around via fields and thermals.</small></span></label>
+<label><input type="checkbox"><span>Separate sensitive signals from clock and switching nodes<small>Inspect both bridge inputs for long parallel runs with SPI.</small></span></label>
+</details><details><summary>05　Manufacture and assembly (6)</summary><label><input type="checkbox"><span>Review legends, pin 1 and polarity<small>Overlay mask and legend to catch ink over pads and hidden marks.</small></span></label>
+<label><input type="checkbox"><span>Ensure probe access and test-point spacing<small>Choose a probe and fixture before checking centre spacing.</small></span></label>
+<label><input type="checkbox"><span>Check mask openings at test and thermal pads<small>Overlay mask, paste and copper to verify exposed areas and paste segmentation.</small></span></label>
+<label><input type="checkbox"><span>Verify panel and separation rules<small>Check rails, fiducials and clearance to scoring or breakaway tabs.</small></span></label>
+<label><input type="checkbox"><span>Verify BOM, CPL, side, polarity and supplied parts in preview<small>Join by reference designator and mark unpopulated parts and substitutes.</small></span></label>
+<label><input type="checkbox"><span>Inspect matching Gerbers, outline, layers and drills in an independent viewer<small>Measure the outline and hole pitch. Verify one closed outline without duplicates.</small></span></label>
+</details></div>
+      </section>
+      <section id="part-4">
+        <div class="kicker">03.04　/　Research frontier</div>
         <h2>How can skin detect slip?</h2>
         <figure class="plate"><a href="../../assets/images/gesture-07.jpg" aria-label="Open full image · Look at the contact patch on the fruit. Normal force presses into the surface. Tangential force acts along it. Both matter for slip."><img src="../../assets/images/gesture-07.jpg" width="1280" height="1601" alt="Look at the contact patch on the fruit. Normal force presses into the surface. Tangential force acts along it. Both matter for slip." loading="lazy" decoding="async"></a><figcaption>Look at the contact patch on the fruit. Normal force presses into the surface. Tangential force acts along it. Both matter for slip. <span>MM-Hand</span></figcaption></figure>
 <p>Touch changes resistance, electrode separation, a magnetic field or an optical path. Sensors measure those changes first. Calibration relates them to force or deformation.</p>
@@ -125,28 +155,34 @@
 <tr><th scope="row">Vision-based</th><td>A camera observes a deforming skin</td><td>Fine spatial detail, high bandwidth</td></tr>
 <tr><th scope="row">Fibre optic</th><td>Strain changes intensity, phase or wavelength</td><td>Useful in electrically noisy settings</td></tr>
 </tbody></table></div>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mfrac><mrow><mi>L</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B5;</mi><mi>A</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi mathvariant="bold">B</mi><mo>&#x0003D;</mo><mi mathvariant="bold">B</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="formula" id="eq-3-7"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mfrac><mrow><mi>L</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B5;</mi><mi>A</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi mathvariant="bold">B</mi><mo>&#x0003D;</mo><mi mathvariant="bold">B</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div><a class="eq-num" aria-label="Equation 3-7" href="#eq-3-7">（3-7）</a></div>
 <p>For a resistor, ρ is resistivity, L is path length and A is cross section. For the capacitor, A is electrode overlap, ε is permittivity and d is the gap. The last expression relates field to position. Recovering force also requires a deformation model.</p>
 <p>One sensing cell is a taxel. Scanning 16 × 16 cells at 100 Hz produces 25,600 readings per second. Row–column multiplexing saves wires but can introduce crosstalk. Load one known point at a time and check neighbour response, calibration error and drift after repeated bending.</p>
+<figure class="plate paper"><a href="../../assets/course/osmo-array.webp" aria-label="Open full image · An OSMO magnetic taxel in section and the whole-hand PCB. Shielding reduces interference from nearby magnets."><img src="../../assets/course/osmo-array.webp" width="1079" height="1550" alt="An OSMO magnetic taxel in section and the whole-hand PCB. Shielding reduces interference from nearby magnets." loading="lazy" decoding="async"></a><figcaption>An OSMO magnetic taxel in section and the whole-hand PCB. Shielding reduces interference from nearby magnets. <span><a href="https://arxiv.org/html/2512.08920v1#S2.F3">OSMO · Fig. 3 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<figure class="plate paper"><a href="../../assets/course/osmo-load.webp" aria-label="Open full image · Compare two crosstalk tests. Move adjacent fingers, then press neighbouring skin and inspect unloaded channels."><img src="../../assets/course/osmo-load.webp" width="1836" height="1550" alt="Compare two crosstalk tests. Move adjacent fingers, then press neighbouring skin and inspect unloaded channels." loading="lazy" decoding="async"></a><figcaption>Compare two crosstalk tests. Move adjacent fingers, then press neighbouring skin and inspect unloaded channels. <span><a href="https://arxiv.org/html/2512.08920v1#S3.F4">OSMO · Fig. 4 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
       </section>
       <section id="task">
-        <div class="kicker">03.04　/　Hands-on</div>
+        <div class="kicker">03.05　/　Hands-on</div>
         <h2>Your task</h2>
         <p>Configure JLCPCB Tools. Have Codex import parts into project libraries by LCSC number with easyeda2kicad. Use encoder1 as the reference for the schematic, footprints, placement, routing and copper pours. Run ERC and DRC with KiCad CLI and export Gerber, drill, BOM and CPL files.</p>
         <h3>What to show</h3><p>Preview files from a single revision at JLCPCB. Identify the magnet centre, pin 1 and customer-supplied parts. Stop at preview. No purchase is required.</p>
         <div class="coming"><b>Coming soon</b>　Walkthrough, screenshots and example files</div>
       </section>
       <section id="references">
-        <div class="kicker">03.05　/　Sources</div>
+        <div class="kicker">03.06　/　Sources</div>
         <h2>References</h2>
         <ol class="sources"><li><a href="https://github.com/mm-hand/mmhand-electronics"><span>MM-Hand · Electronics</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html"><span>Getting Started in KiCad 10</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/Bouni/kicad-jlcpcb-tools"><span>Bouni · KiCad JLCPCB Tools</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/uPesy/easyeda2kicad.py"><span>easyeda2kicad</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.gelsight.com/"><span>GelSight</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://digit.ml/"><span>DIGIT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/facebookresearch/digit-interface"><span>DIGIT</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://doi.org/10.1038/s42256-024-00904-9"><span>Yan et al. · Nature Machine Intelligence (2024)</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://jlcpcb.com/capabilities/pcb-capabilities"><span>JLCPCB · Manufacturing capabilities</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html"><span>NI · Measuring strain with strain gages</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/ds/symlink/ads1232.pdf"><span>Texas Instruments · ADS1232 datasheet</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf"><span>Texas Instruments · A Basic Guide to Bridge Measurements</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2512.08920"><span>OSMO · Magnetic tactile array</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="Lesson navigation"><a href="../02/">← 02 · Mechanical design</a><a href="../04/">04 · Embedded software →</a></nav>

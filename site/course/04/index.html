@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="Run two FreeRTOS tasks on an ESP32 and measure sample age.">
+  <meta name="description" content="Microcontrollers, FreeRTOS, communication buses and S3 firmware">
   <title>04 · Sensing in real time | Introduction to Dexterous Manipulation | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/04/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/04/">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=3">
   <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../assets/js/course.js?v=1" defer></script>
+  <script src="../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">Skip to content</a>
@@ -42,24 +42,23 @@
       <div>
         <div class="kicker">Elective　/　Embedded software　/　45 min</div>
         <h1>Sensing in real time</h1>
-        <p>Why might two samples produce just one message at the controller?</p>
         <a class="task-link" href="#task"><b>Your task ↓</b>Run two FreeRTOS tasks on an ESP32 and measure sample age.</a>
       </div>
-      <figure class="lesson-photo art-5"><img src="../../assets/images/gesture-03.jpg" width="1754" height="2193" alt="Palm electronics" fetchpriority="high"><figcaption>Palm electronics · MM-Hand</figcaption></figure>
+      <figure class="lesson-photo art-p4"><a href="../../assets/course/p4-states.svg"><img src="../../assets/course/p4-states.svg" width="417" height="220" alt="MM-Hand 1.5 · P4 control state transitions" fetchpriority="high"></a><figcaption>MM-Hand 1.5 · P4 control state transitions · <a href="../../assets/course/p4-states.svg">MM-Hand 1.5 · Technical report · Fig. 8 ↗</a></figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="Lesson contents"><b>On this page</b>
-      <a href="#part-1">From pins to tasks</a>
-      <a href="#part-2">Choosing a bus</a>
-      <a href="#part-3">How the palm S3 splits the work</a>
-      <a href="#part-4">Estimating state across sensors</a>
+      <a href="#part-1">From a microcontroller to FreeRTOS</a>
+      <a href="#part-2">Three buses, one measurement</a>
+      <a href="#part-3">Reading the MM-Hand S3 firmware</a>
+      <a href="#part-4">Reconstruct a snapshot on the wire</a>
       <a href="#task">Your task</a>
       <a href="#references">References</a>
       <a href="../#lessons">← All lessons</a></nav>
     <article class="reader">
       <section id="part-1">
         <div class="kicker">04.01　/　Fundamentals</div>
-        <h2>From pins to tasks</h2>
-        <p>A microcontroller (MCU) combines a processor, memory and peripherals. GPIO reads or drives digital levels. An ADC converts a voltage to a number. PWM changes the duty cycle of a pulse train to vary its average drive. Check pin voltage and current limits first.</p>
+        <h2>From a microcontroller to FreeRTOS</h2>
+        <p>The ESP32-S3 microcontroller integrates processing, memory and peripherals. GPIO selects sensors. SPI transfers readings with DMA. TWAI connects to P4 through a CAN transceiver. USB CDC streams tactile readings to the PC. Timers measure time and the watchdog helps detect stalled scheduling.</p>
 <p>Install Espressif’s ESP32 board package in Arduino IDE and select the matching S3 board and port. Compilation turns a sketch and libraries into firmware. Flashing writes it to non-volatile memory. After reset, setup() initialises the application and loop() repeats.</p>
 <p>Arduino-ESP32 includes the FreeRTOS scheduler. Separate periodic acquisition from potentially blocking logs so the sampler does not wait for every serial line.</p>
 <dl><div><dt>Task</dt><dd>The scheduler selects runnable work. While one task is blocked on a message, another can run.</dd></div>
@@ -70,28 +69,63 @@
       </section>
       <section id="part-2">
         <div class="kicker">04.02　/　Fundamentals</div>
-        <h2>Choosing a bus</h2>
-        <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Bus</th><th scope="col">How it is shared</th><th scope="col">Check first</th></tr></thead><tbody><tr><th scope="row">I²C</th><td>Shared SDA and SCL, devices addressed by number</td><td>Pull-ups, capacitance and address conflicts on slow peripherals</td></tr>
-<tr><th scope="row">SPI</th><td>Common clock and data, chip select per device</td><td>Clock mode and select timing for encoders and ADCs</td></tr>
-<tr><th scope="row">CAN</th><td>Nodes arbitrate by message identifier on a differential bus</td><td>Transceiver, termination at both ends and bus load</td></tr>
-</tbody></table></div>
+        <h2>Three buses, one measurement</h2>
+        <h3>I²C · Address first, then bytes</h3>
+<p>SDA carries data and SCL clocks it. Open-drain outputs pull low and release to pull-ups for high. Data normally stays stable while SCL is high, with start and stop as exceptions. The receiver acknowledges on clock nine.</p>
+<figure class="plate paper"><a href="../../assets/course/i2c-en.svg" aria-label="Open full image · A device at address 0x48. Write register 0x01, then use a repeated start to read one byte. The controller ends the read with NACK."><img src="../../assets/course/i2c-en.svg" width="1000" height="544" alt="A device at address 0x48. Write register 0x01, then use a repeated start to read one byte. The controller ends the read with NACK." loading="lazy" decoding="async"></a><figcaption>A device at address 0x48. Write register 0x01, then use a repeated start to read one byte. The controller ends the read with NACK. <span>MM-Hand</span></figcaption></figure>
+<p>Shift the seven-bit address left and append the direction bit to get 0x90 and 0x91. I²C is convenient for shared sensors. Both acquisition paths in this S3 revision use SPI.</p>
+<h3>SPI · Which edge samples?</h3>
+<p>With CS low, the controller clocks instructions out on MOSI while MISO shifts data back. CPOL sets the idle clock level. CPHA selects the first or second edge for sampling.</p>
+<figure class="plate paper"><a href="../../assets/course/spi-en.svg" aria-label="Open full image · A 16-bit encoder transfer. Mode 1 idles low and samples on falling edges. Dashed lines mark sampling."><img src="../../assets/course/spi-en.svg" width="1000" height="564" alt="A 16-bit encoder transfer. Mode 1 idles low and samples on falling edges. Dashed lines mark sampling." loading="lazy" decoding="async"></a><figcaption>A 16-bit encoder transfer. Mode 1 idles low and samples on falling edges. Dashed lines mark sampling. <span>MM-Hand</span></figcaption></figure>
+<p>AS5047P replies are pipelined by one frame. A read request receives the prior reply. Clock another frame with a no-op, check even parity and the error flag, then take the low 14 bits.</p>
+<h3>CAN · What if two nodes transmit?</h3>
+<p>The S3 TWAI controller uses a transceiver to drive CAN_H and CAN_L. Classical CAN identifies messages by ID. A transmitter observing a dominant zero while sending a recessive one yields arbitration and retries later.</p>
+<figure class="plate paper"><a href="../../assets/course/can-en.svg" aria-label="Open full image · Place one 120 Ω terminator at each end. The lower ID, 0x100, wins between these standard data frames."><img src="../../assets/course/can-en.svg" width="1000" height="565" alt="Place one 120 Ω terminator at each end. The lower ID, 0x100, wins between these standard data frames." loading="lazy" decoding="async"></a><figcaption>Place one 120 Ω terminator at each end. The lower ID, 0x100, wins between these standard data frames. <span>MM-Hand</span></figcaption></figure>
+<p>ACK tells the sender at least one receiver accepted the frame. Each physical frame holds up to eight data bytes. A 21-joint snapshot needs multiple frames and an application check across the group.</p>
       </section>
       <section id="part-3">
         <div class="kicker">04.03　/　Case study</div>
-        <h2>How the palm S3 splits the work</h2>
-        <dl><div><dt>EncTask</dt><dd>Samples 21 encoder channels on a nominal 2 ms period and writes a one-slot snapshot with xQueueOverwrite.</dd></div>
-<div><dt>CanTask</dt><dd>Attempts to take the latest snapshot every 4 ms and send it to the P4 over CAN. It also receives commands and notifies the tactile task of zeroing requests.</dd></div>
-<div><dt>TacTask</dt><dd>When enabled, scans tactile modules, handles zeroing notifications and reports summaries and results.</dd></div>
+        <h2>Reading the MM-Hand S3 firmware</h2>
+        <p>The cover reproduces Fig. 8 of the MM-Hand 1.5 report. P4 transitions govern when control is allowed. The palm S3 acquires and transports data. Follow one snapshot through the code.</p>
+<h3>Source map · 2086495</h3>
+<p>The ESP32-S3 directory at this public commit contains 22 source files and 2,954 physical lines including comments and blanks. Parentheses give individual file lengths.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Location</th><th scope="col">Lines</th><th scope="col">Entry points</th></tr></thead><tbody><tr><th scope="row">ESP32-S3.ino</th><td>72</td><td>setup initialises peripherals and scheduling, loop sleeps for 100 ms</td></tr>
+<tr><th scope="row">src/config</th><td>155</td><td>Config.h (155) pins, bus speeds and feature switches</td></tr>
+<tr><th scope="row">src/system</th><td>91</td><td>SystemTasks.cpp (49) creates queues and pins tasks</td></tr>
+<tr><th scope="row">src/tasks</th><td>696</td><td>EncodersTask.cpp (62) · CanTask.cpp (195) · TactileTask.cpp (370)</td></tr>
+<tr><th scope="row">src/hal</th><td>1,940</td><td>HalSensorSpi.cpp (119) · HalEncoders.cpp (436) · HalTWAI.cpp (431) · HalTactile.cpp (591)</td></tr>
+</tbody></table></div>
+<h3>Three periodic tasks</h3>
+<figure class="plate paper"><a href="../../assets/course/timeline-en.svg" aria-label="Open full image · Dots are nominal releases with aligned starts for comparison. Actual phase, execution time and jitter require measurement."><img src="../../assets/course/timeline-en.svg" width="1000" height="533" alt="Dots are nominal releases with aligned starts for comparison. Actual phase, execution time and jitter require measurement." loading="lazy" decoding="async"></a><figcaption>Dots are nominal releases with aligned starts for comparison. Actual phase, execution time and jitter require measurement. <span>MM-Hand</span></figcaption></figure>
+<dl><div><dt>EncTask · 2 ms</dt><dd>Core 1, priority 10. SPI3 mode 1 at 10 MHz reads 21 encoders. xQueueOverwrite replaces the single queued snapshot.</dd></div>
+<div><dt>CanTask · 4 ms</dt><dd>Core 0, priority 5. Read the latest available snapshot without blocking and send it to P4. Forward a zeroing token via xTaskNotify without overwriting a pending notification.</dd></div>
+<div><dt>TacTask · 33 ms</dt><dd>Core 0, priority 5. SPI2 mode 3 at 1 MHz reads 15 tactile modules. Handle zeroing, send CAN results and summaries directly and stream tactile data to USB.</dd></div>
 </dl>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math></div>
-<p>Suppose writes finish at 0, 2 and 4 ms, with the first read at 5 ms. The overwrite queue delivers the 4 ms sample, just 1 ms old. A FIFO delivers the 0 ms sample, now 5 ms old. Use a separate recorder if every sample matters.</p>
+<div class="formula" id="eq-4-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math></div><a class="eq-num" aria-label="Equation 4-1" href="#eq-4-1">（4-1）</a></div>
+<p>With a shared clock, if sample 3 has just been written at 4 ms, the consumer can skip from 1 to 3. If it is still being written, it may read 2. Check sample and reception times before attributing a sequence gap to bus loss.</p>
       </section>
       <section id="part-4">
-        <div class="kicker">04.04　/　Research frontier</div>
-        <h2>Estimating state across sensors</h2>
-        <figure class="plate paper"><a href="../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" aria-label="Open full image · Tactile module locations on the left hand"><img src="../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="1800" height="1180" alt="Left palm. Each finger has a tip sensor (0), a middle pad (1) and a proximal pad (2)." loading="lazy" decoding="async"></a><figcaption>A tactile map groups measurements by location on the hand. Check when each module was sampled before comparing neighbouring regions. <span>MM-Hand</span></figcaption></figure>
-<p>Encoders measure joint pose, touch senses local contact, vision estimates object motion and an IMU measures angular rate and specific force. Calibrate frames and clocks, then match observations by sampling time. Pairing by arrival time can assign a delayed image of slip to the wrong action.</p>
-<figure class="plate paper"><a href="../../assets/course/vision.webp" aria-label="Open full image · Vision-guided assembly. Compare the camera view, the estimated object pose and the final insertion."><img src="../../assets/course/vision.webp" width="1244" height="1303" alt="Vision-guided assembly. Compare the camera view, the estimated object pose and the final insertion." loading="lazy" decoding="async"></a><figcaption>Vision-guided assembly. Compare the camera view, the estimated object pose and the final insertion. <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Morgan et al. (2021) · Fig. 10 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+        <div class="kicker">04.04　/　Fundamentals</div>
+        <h2>Reconstruct a snapshot on the wire</h2>
+        <h3>CAN · S3 and P4</h3>
+<p>Classical CAN at 1 Mbit/s uses standard 11-bit IDs. IDs below are hexadecimal. Multibyte fields here use big-endian order. The one-byte sequence number wraps after 255.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Direction</th><th scope="col">Payload</th></tr></thead><tbody><tr><th scope="row">100–105</th><td>S3 → P4</td><td>21 unsigned 16-bit values, four per frame, only J20 valid in the last</td></tr>
+<tr><th scope="row">106</th><td>S3 → P4</td><td>seq · CRC high · CRC low · 06 · 2A · 00 · 00 · 00</td></tr>
+<tr><th scope="row">1F0–1F2</th><td>S3 → P4</td><td>seq and seven encoder error codes per frame</td></tr>
+<tr><th scope="row">240–246</th><td>S3 → P4</td><td>seq plus seven bytes each, joining to 45 summary bytes, a two-byte validity mask and two-byte CRC</td></tr>
+<tr><th scope="row">247</th><td>P4 → S3</td><td>Four-byte zeroing token</td></tr>
+<tr><th scope="row">248</th><td>S3 → P4</td><td>Same token, two bytes each for attempted and verified masks</td></tr>
+<tr><th scope="row">3F0 · 400 onward</th><td>S3 → P4</td><td>Diagnostics and optional full tactile stream. Full CAN stream defaults off</td></tr>
+</tbody></table></div>
+<p>In 0x106, 06 counts data frames and 2A denotes 42 useful bytes. Assemble J00 through J20 in ID order, then compute CRC-16/CCITT with polynomial 0x1021 and seed 0xFFFF, excluding padding. Reject incomplete or corrupt groups.</p>
+<h3>USB · S3 to computer</h3>
+<p>With USB CDC enabled, Serial.begin(921600) initialises the serial interface. Logs can interleave with binary packets. After FE, read by LEN and verify the final FF. Payload bytes can also contain FF.</p>
+<figure class="plate paper"><a href="../../assets/course/packet-en.svg" aria-label="Open full image · USB LEN counts from TYPE through the tail. Compare CAN CRC byte order with the full USB packet."><img src="../../assets/course/packet-en.svg" width="1000" height="389" alt="USB LEN counts from TYPE through the tail. Compare CAN CRC byte order with the full USB packet." loading="lazy" decoding="async"></a><figcaption>USB LEN counts from TYPE through the tail. Compare CAN CRC byte order with the full USB packet. <span>MM-Hand</span></figcaption></figure>
+<dl><div><dt>0x0A · Summary</dt><dd>Sequence, 45 tactile bytes and big-endian validity mask. LEN is 50, giving 52 bytes with the header.</dd></div>
+<div><dt>0x0E · Full</dt><dd>T2 tag, sequence twice, fragment index, count, size, little-endian full CRC and up to 240 data bytes. Reassemble seven fragments for 1,530 bytes before checking the CRC.</dd></div>
+<div><dt>0x10 · Diagnostic</dt><dd>A report every 30 tactile cycles includes version, counters and module masks.</dd></div>
+</dl>
+<figure class="plate paper"><a href="../../assets/docs/desktop-software/core-tactile-map.svg" aria-label="Open full image · The console maps readings to module locations. Check validity before reading the colours."><img src="../../assets/docs/desktop-software/core-tactile-map.svg" width="1800" height="1180" alt="The console maps readings to module locations. Check validity before reading the colours." loading="lazy" decoding="async"></a><figcaption>The console maps readings to module locations. Check validity before reading the colours. <span>MM-Hand</span></figcaption></figure>
       </section>
       <section id="task">
         <div class="kicker">04.05　/　Hands-on</div>
@@ -106,8 +140,13 @@
         <ol class="sources"><li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/"><span>Arduino core for ESP32</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book"><span>Mastering the FreeRTOS Real Time Kernel</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/mm-hand/mmhand-core-software"><span>MM-Hand · Core Software</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/main/ESP32-S3/src/tasks"><span>MM-Hand · ESP32-S3 tasks</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://manipulation.csail.mit.edu/pose.html"><span>MIT · Geometric pose estimation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/2086495e35bef4e309771d20f69017d4384e8fb7/ESP32-S3/src/tasks"><span>MM-Hand · ESP32-S3 tasks</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/2086495e35bef4e309771d20f69017d4384e8fb7/ESP32-S3"><span>MM-Hand · S3 firmware · 2086495</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/an/slva704/slva704.pdf"><span>Texas Instruments · Understanding the I²C Bus</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html"><span>Espressif · SPI Master</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://ams-osram.com/products/sensor-solutions/position-sensors/ams-as5047p-high-resolution-position-sensor"><span>ams OSRAM · AS5047P</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/an/sloa101b/sloa101b.pdf"><span>Texas Instruments · Introduction to CAN</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html"><span>Espressif · TWAI</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="Lesson navigation"><a href="../03/">← 03 · Embedded hardware</a><a href="../05/">05 · Robot control →</a></nav>

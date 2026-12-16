@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="用 Codex 和 KiCad 设计磁编码器板，核对嘉立创下单预览。">
-  <title>03 · 从磁编码器到触觉感知 | 灵巧操作入门 | MM-Hand</title>
+  <meta name="description" content="应变测力、PCB 设计检查与电子皮肤">
+  <title>03 · 从应变测力到电子皮肤 | 灵巧操作入门 | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/03/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/03/">
   <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=3">
   <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../../assets/js/course.js?v=1" defer></script>
+  <script src="../../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">跳到正文</a>
@@ -41,79 +41,109 @@
     <div class="lesson-hero">
       <div>
         <div class="kicker">选修　/　嵌入式硬件　/　45 分钟</div>
-        <h1>从磁编码器到触觉感知</h1>
-        <p>芯片能分辨 0.022°，装好之后也一定测得这么准吗？</p>
+        <h1>从应变测力到电子皮肤</h1>
         <a class="task-link" href="#task"><b>本课任务 ↓</b>用 Codex 和 KiCad 设计磁编码器板，核对嘉立创下单预览。</a>
       </div>
-      <figure class="lesson-photo art-kicad"><img src="../../../assets/course/kicad.png" width="669" height="484" alt="KiCad 教材中的 ColdFire 电路板布线" fetchpriority="high"><figcaption>KiCad 教材中的 ColdFire 电路板布线 · <a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">KiCad 10 · Getting Started ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption></figure>
+      <figure class="lesson-photo art-50"><a href="../../../assets/docs/images/install-the-encoders-01.png"><img src="../../../assets/docs/images/install-the-encoders-01.png" width="1104" height="621" alt="MM-Hand 指内编码器电路板" fetchpriority="high"></a><figcaption>MM-Hand 指内编码器电路板 · MM-Hand</figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
-      <a href="#part-1">一个数字怎样代表角度？</a>
-      <a href="#part-2">从原理图到一块可装配的板</a>
-      <a href="#part-3">电子皮肤怎样感觉到滑动？</a>
+      <a href="#part-1">从应变片读出力</a>
+      <a href="#part-2">从原理图到生产测试</a>
+      <a href="#part-3">PCB 检查清单</a>
+      <a href="#part-4">电子皮肤怎样感觉到滑动？</a>
       <a href="#task">本课任务</a>
       <a href="#references">参考资料</a>
       <a href="../#lessons">← 全部课程</a></nav>
     <article class="reader">
       <section id="part-1">
         <div class="kicker">03.01　/　基础知识</div>
-        <h2>一个数字怎样代表角度？</h2>
-        <p>电压是两个节点之间的电势差，电流是单位时间流过的电荷。电阻限制电流，电容暂存电荷。芯片快速切换时，靠近供电引脚的去耦电容能就地提供瞬时电流，缩小电流回路。</p>
-<p>数字输入用电压阈值判断 0 和 1。把两个标着 SPI 的端口接起来之前，先查供电、逻辑电平和共地。接错电压可能损坏输入，错误的时钟边沿则会读错数据。</p>
+        <h2>从应变片读出力</h2>
+        <p>指尖压住测力梁，梁的一面拉长，另一面缩短。把应变片粘在这两面，微小的形变就会变成相反方向的电阻变化。应变 ε 是长度的相对变化，GF 是应变片的灵敏系数。</p>
+<div class="formula" id="eq-3-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>R</mi><mo>&#x0003D;</mo><mi>R</mi><mspace width="0.167em" /><mi>G</mi><mi>F</mi><mspace width="0.167em" /><mi>&#x003B5;</mi></mrow></math></div><a class="eq-num" aria-label="公式 3-1" href="#eq-3-1">（3-1）</a></div>
+<p>举例取初始阻值 350 Ω、GF 为 2、应变为 500 微应变，受拉时增加 0.35 Ω，受压时减少 0.35 Ω。</p>
+<figure class="plate paper"><a href="../../../assets/course/bridge-zh.svg" aria-label="查看原图 · 全桥测力原理图。先沿两组分压器找到 A、B，再沿差分输入走到 ADC，最后看数字信号怎样进入 S3。"><img src="../../../assets/course/bridge-zh.svg" width="1000" height="534" alt="全桥测力原理图。先沿两组分压器找到 A、B，再沿差分输入走到 ADC，最后看数字信号怎样进入 S3。" loading="lazy" decoding="async"></a><figcaption>全桥测力原理图。先沿两组分压器找到 A、B，再沿差分输入走到 ADC，最后看数字信号怎样进入 S3。 <span>MM-Hand</span></figcaption></figure>
+<h3>让两边的变化相加</h3>
+<p>两组分压器共用激励电压。未加载时四臂相等，两个中点电压相同。加载后 R₁、R₄ 受压，R₂、R₃ 受拉，A 上升而 B 下降。</p>
+<div class="formula" id="eq-3-2"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>R</mi><mn>4</mn></msub></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>R</mi><mn>4</mn></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div><a class="eq-num" aria-label="公式 3-2" href="#eq-3-2">（3-2）</a></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">桥路</th><th scope="col">有源桥臂，其余固定</th><th scope="col">5 V 激励的输出</th></tr></thead><tbody><tr><th scope="row">四分之一桥</th><td>仅 R₂ 受拉</td><td>约 1.25 mV</td></tr>
+<tr><th scope="row">半桥</th><td>R₁ 压、R₂ 拉</td><td>2.50 mV</td></tr>
+<tr><th scope="row">全桥</th><td>四臂如图，两拉两压</td><td>5.00 mV</td></tr>
+</tbody></table></div>
+<p>让相邻桥臂承受相反应变，可以增加输出。若四片温度和温度系数相近，共同的阻值变化会在比例中抵消。贴片方向错误则可能让受力信号也相互抵消。</p>
+<h3>从毫伏到 ADC 码值</h3>
+<p>以 ADS1232 为教学例，用同一个 5 V 源给电桥激励和 ADC 参考，数字电源为 3.3 V。可编程增益 G 取 128，双极性输入量程约为 ±19.53 mV。</p>
+<div class="formula" id="eq-3-3"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub></mrow><mrow><mn>2</mn><mi>G</mi></mrow></mfrac></mrow></math></div><a class="eq-num" aria-label="公式 3-3" href="#eq-3-3">（3-3）</a></div>
+<div class="formula" id="eq-3-4"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x02248;</mo><msup><mn>2</mn><mrow><mn>23</mn></mrow></msup><mfrac><mrow><msub><mi>V</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x02248;</mo><mn>2</mn><mspace width="0.167em" /><mn>147</mn><mspace width="0.167em" /><mn>484</mn></mrow></math></div><a class="eq-num" aria-label="公式 3-4" href="#eq-3-4">（3-4）</a></div>
+<p>C 是理想 24 位有符号码。DRDY/DOUT 拉低时，S3 用 SCLK 移入 24 位，最高位先到，按二进制补码扩展符号。可选每秒 10 或 80 次转换。实际有效位数还取决于噪声、布线和采样速度。</p>
+<h3>用砝码标定</h3>
+<p>另做一次两点标定。零载读数 C₀ 为 10,000，100 N 标准载荷下 C₁ 为 2,010,000。现在读到 1,010,000，对应 50 N。再卸载到零，检查回零误差与迟滞。</p>
+<div class="formula" id="eq-3-5"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><msub><mi>F</mi><mn>1</mn></msub><mfrac><mrow><mi>C</mi><mo>&#x02212;</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>C</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><mn>50</mn><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="公式 3-5" href="#eq-3-5">（3-5）</a></div>
+      </section>
+      <section id="part-2">
+        <div class="kicker">03.02　/　案例</div>
+        <h2>从原理图到生产测试</h2>
+        <dl><div><dt>01 · 原理图</dt><dd>确定传感器、供电和接口。让 Codex 导入立创料号，逐脚对照数据手册并运行 ERC。</dd></div>
+<div><dt>02 · PCB Layout</dt><dd>固定安装孔、传感器中心和连接器，再摆去耦，布电源和信号线。差分模拟线成对走，远离数字时钟。</dd></div>
+<div><dt>03 · 检查</dt><dd>AI 能批量核对网表和 DRC，最难的是确认图纸、实物和装配方向一致。请另一人从对端插头反查信号，一直追到芯片焊盘。</dd></div>
+<div><dt>04 · 生产</dt><dd>冻结一个版本，生成裸板和贴片文件。上传嘉立创预览，逐位核对方向、客供件与替代料。</dd></div>
+<div><dt>05 · 测试</dt><dd>断电检查短路，限流上电后逐路量电源，读器件状态，再用已知输入验证零点、量程和重复性。</dd></div>
+</dl>
+<h3>换到 MM-Hand 的 encoder1</h3>
 <p>磁铁随关节旋转，固定在板上的磁编码器测量磁场方向。绝对编码器上电即可报告一圈内的位置。把一圈分成 14 位的离散编码，单个计数对应的角度为</p>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>360</mn><mo>&#x02218;</mo></msup></mrow><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>&#x02248;</mo><msup><mn>0.022</mn><mo>&#x02218;</mo></msup></mrow></math></div>
+<div class="formula" id="eq-3-6"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>360</mn><mo>&#x02218;</mo></msup></mrow><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>&#x02248;</mo><msup><mn>0.022</mn><mo>&#x02218;</mo></msup></mrow></math></div><a class="eq-num" aria-label="公式 3-6" href="#eq-3-6">（3-6）</a></div>
 <dl><div><dt>分辨率</dt><dd>相邻两个数字码的间隔。</dd></div>
 <div><dt>准确度</dt><dd>与参考角度有多接近。磁铁偏心可能让读数始终偏离真值。</dd></div>
 <div><dt>重复性与噪声</dt><dd>多次回到同一位置看读数分散程度。固定不动时的波动反映噪声，取平均难以消除系统性偏差。</dd></div>
 </dl>
 <figure class="plate paper"><a href="../../../assets/docs/images/install-the-encoders-01.png" aria-label="查看原图 · 指内编码器之间的柔性电路要随关节弯曲。核对接点面和弯曲空间，再检查芯片中心、磁铁中心和旋转轴。"><img src="../../../assets/docs/images/install-the-encoders-01.png" width="1104" height="621" alt="指内编码器之间的柔性电路要随关节弯曲。核对接点面和弯曲空间，再检查芯片中心、磁铁中心和旋转轴。" loading="lazy" decoding="async"></a><figcaption>指内编码器之间的柔性电路要随关节弯曲。核对接点面和弯曲空间，再检查芯片中心、磁铁中心和旋转轴。 <span>MM-Hand</span></figcaption></figure>
-      </section>
-      <section id="part-2">
-        <div class="kicker">03.02　/　案例</div>
-        <h2>从原理图到一块可装配的板</h2>
-        <p>原理图记录电气连接，封装把引脚映射到真实焊盘，布局布线决定板上器件和铜箔的位置。ERC 检查电气规则，DRC 检查几何与制造约束。两者都无法发现你对着连接器背面读反了针脚。</p>
+<h3>复核板图</h3>
+<p>原理图记录电气连接，封装把引脚映射到真实焊盘，布局布线决定板上器件和铜箔的位置。ERC 检查电气规则，DRC 检查几何与制造约束。两者都无法发现你对着连接器背面读反了针脚。</p>
 <figure class="plate"><a href="../../../assets/course/kicad.png" aria-label="查看原图 · 顺着铜线从焊盘走到过孔，再找相邻参考层上的回流路径。示例来自 KiCad 教材。"><img src="../../../assets/course/kicad.png" width="669" height="484" alt="顺着铜线从焊盘走到过孔，再找相邻参考层上的回流路径。示例来自 KiCad 教材。" loading="lazy" decoding="async"></a><figcaption>顺着铜线从焊盘走到过孔，再找相邻参考层上的回流路径。示例来自 KiCad 教材。 <span><a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">KiCad 10 · Getting Started ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span></figcaption></figure>
 <p>电源完整性关注负载跳变时芯片脚上的电压。信号完整性关注接收端能否在正确时刻识别电平。让 SPI 时钟下方保持连续参考面，避免回流绕路。</p>
 <p>MM-Hand 的 encoder1 有两颗 AS5047P。沿 U1 和 U4 核对片选、方向和安装孔。Gerber 与钻孔决定裸板形状，BOM 列出贴装物料，CPL 给出坐标、板面和旋转角。客供件应单独核对，避免被重复采购或漏贴。</p>
-<div class="checklist"><div class="checkhead"><strong>PCB 检查清单</strong><output>0 / 35</output></div><p class="small">展开各组逐项复核。勾选仅用于当前页面。</p><details><summary>01　原理图 (8)</summary><label><input type="checkbox">ERC 错误已解决，警告逐条复核</label>
-<label><input type="checkbox">供电、电平、上下电时序与反灌风险已核对</label>
-<label><input type="checkbox">型号、阻容值、额定功率和耐压有足够裕量</label>
-<label><input type="checkbox">芯片每个引脚已对照数据手册</label>
-<label><input type="checkbox">接口针序、方向和极性与对端匹配</label>
-<label><input type="checkbox">上下拉、终端、滤波、去耦和保护符合参考设计</label>
-<label><input type="checkbox">已估算峰值电流、发热和供电预算</label>
-<label><input type="checkbox">通信与调试接口可达且符合协议</label>
-</details><details><summary>02　封装与三维模型 (8)</summary><label><input type="checkbox">封装后缀与 BOM 料号一致</label>
-<label><input type="checkbox">焊盘编号逐一匹配实际引脚</label>
-<label><input type="checkbox">焊盘尺寸、间距和阻焊符合推荐图</label>
-<label><input type="checkbox">封装符合工厂制造和贴装能力</label>
-<label><input type="checkbox">模型尺寸、旋转和偏移已核实</label>
-<label><input type="checkbox">连接器接触面、插入方向和锁扣余量正确</label>
-<label><input type="checkbox">Pin 1 和极性与装配方向一致</label>
-<label><input type="checkbox">器件高度及外壳间隙通过装配检查</label>
-</details><details><summary>03　PCB 布局 (6)</summary><label><input type="checkbox">连接器插拔不被遮挡，开口对齐</label>
-<label><input type="checkbox">端子极性和防呆方向可辨</label>
-<label><input type="checkbox">晶振靠近芯片，下方避开干扰</label>
-<label><input type="checkbox">散热路径、裸露焊盘和热敏器件位置合理</label>
-<label><input type="checkbox">屏蔽罩和高密度封装周边可返修</label>
-<label><input type="checkbox">装入结构后无碰撞，磁铁与传感器同轴</label>
-</details><details><summary>04　布线与电气规则 (7)</summary><label><input type="checkbox">DRC 已按板厂线宽、间距和钻孔规则配置</label>
-<label><input type="checkbox">差分对间距和长度符合接口要求</label>
-<label><input type="checkbox">高速走线参考面与回流连续</label>
-<label><input type="checkbox">去耦靠近供电引脚，回路紧凑</label>
-<label><input type="checkbox">大电流走线按铜厚与温升核算</label>
-<label><input type="checkbox">电源平面无意外窄颈</label>
-<label><input type="checkbox">敏感信号远离时钟和开关节点</label>
-</details><details><summary>05　制造与装配 (6)</summary><label><input type="checkbox">丝印位号、Pin 1 和极性清晰</label>
-<label><input type="checkbox">测试点可接触，间距适合探针</label>
-<label><input type="checkbox">检查测试点与散热焊盘的阻焊开窗</label>
-<label><input type="checkbox">拼板和分板方案符合工厂要求</label>
-<label><input type="checkbox">贴片预览逐位核对 BOM、CPL、板面、极性与客供件</label>
-<label><input type="checkbox">用独立查看器检查同版 Gerber、板框、层与钻孔</label>
-</details></div>
       </section>
       <section id="part-3">
-        <div class="kicker">03.03　/　研究前沿</div>
+        <div class="kicker">03.03　/　基础知识</div>
+        <h2>PCB 检查清单</h2>
+        <div class="checklist"><div class="checkhead"><strong>PCB 检查清单</strong><output>0 / 35</output></div><p class="small">展开各组逐项复核。勾选仅用于当前页面。</p><details><summary>01　原理图 (8)</summary><label><input type="checkbox"><span>ERC 错误已解决，警告逐条复核<small>逐条点开错误定位到网络，记录保留警告的依据。</small></span></label>
+<label><input type="checkbox"><span>供电、电平、上下电时序与反灌风险已核对<small>逐路列出输入上限、输出范围，断开一路电源再检查反灌路径。</small></span></label>
+<label><input type="checkbox"><span>型号、阻容值、额定功率和耐压有足够裕量<small>按最大电压和最坏负载算功耗，查降额曲线。</small></span></label>
+<label><input type="checkbox"><span>芯片每个引脚已对照数据手册<small>用封装引脚表勾掉每个脚，特别注意裸露焊盘和 NC。</small></span></label>
+<label><input type="checkbox"><span>接口针序、方向和极性与对端匹配<small>画出两个插头的对插面，逐根追踪电源、地和信号。</small></span></label>
+<label><input type="checkbox"><span>上下拉、终端、滤波、去耦和保护符合参考设计<small>对照推荐应用图，标出偏离推荐值的理由。</small></span></label>
+<label><input type="checkbox"><span>已估算峰值电流、发热和供电预算<small>把同时启动的器件电流相加，和稳压器及连接器额定值比较。</small></span></label>
+<label><input type="checkbox"><span>通信与调试接口可达且符合协议<small>检查下载接口、启动绑带和复位脚，预留地线。</small></span></label>
+</details><details><summary>02　封装与三维模型 (8)</summary><label><input type="checkbox"><span>封装后缀与 BOM 料号一致<small>按完整订货号查封装，不依赖库图标。</small></span></label>
+<label><input type="checkbox"><span>焊盘编号逐一匹配实际引脚<small>从封装顶视图的 1 脚开始，沿编号方向逐个核对。</small></span></label>
+<label><input type="checkbox"><span>焊盘尺寸、间距和阻焊符合推荐图<small>将推荐焊盘图与库封装叠合并确认单位。</small></span></label>
+<label><input type="checkbox"><span>封装符合工厂制造和贴装能力<small>用板厂极限值检查最小阻焊桥、孔径和焊盘间距。</small></span></label>
+<label><input type="checkbox"><span>模型尺寸、旋转和偏移已核实<small>用外形图的基准边和定位柱验证 3D 原点。</small></span></label>
+<label><input type="checkbox"><span>连接器接触面、插入方向和锁扣余量正确<small>用实际排线折弯方向检查上接触或下接触。</small></span></label>
+<label><input type="checkbox"><span>Pin 1 和极性与装配方向一致<small>把封装标志与料带方向和贴片预览做三方对照。</small></span></label>
+<label><input type="checkbox"><span>器件高度及外壳间隙通过装配检查<small>将元件最大高度与外壳最小净高比较。</small></span></label>
+</details><details><summary>03　PCB 布局 (6)</summary><label><input type="checkbox"><span>连接器插拔不被遮挡，开口对齐<small>把配对插头、工具和线缆弯曲半径纳入干涉检查。</small></span></label>
+<label><input type="checkbox"><span>端子极性和防呆方向可辨<small>用装配人员实际看到的视角检查标记是否会被遮挡。</small></span></label>
+<label><input type="checkbox"><span>晶振靠近芯片，下方避开干扰<small>检查晶振回路下方是否有跨层时钟或开关线。</small></span></label>
+<label><input type="checkbox"><span>散热路径、裸露焊盘和热敏器件位置合理<small>沿导热铜皮追到散热过孔，远离测量前端。</small></span></label>
+<label><input type="checkbox"><span>屏蔽罩和高密度封装周边可返修<small>按返修工具尺寸检查间隙，避免被高件挡住。</small></span></label>
+<label><input type="checkbox"><span>装入结构后无碰撞，磁铁与传感器同轴<small>将板与结构叠合，量出轴心偏移、磁铁气隙和转动余量。</small></span></label>
+</details><details><summary>04　布线与电气规则 (7)</summary><label><input type="checkbox"><span>DRC 已按板厂线宽、间距和钻孔规则配置<small>重铺铜后重新运行，核对未连接网络与每条例外规则。</small></span></label>
+<label><input type="checkbox"><span>差分对间距和长度符合接口要求<small>按实际叠层复核阻抗、对内偏斜和过孔数量。</small></span></label>
+<label><input type="checkbox"><span>高速走线参考面与回流连续<small>沿时钟线检查是否跨分割，换层点附近提供回流通道。</small></span></label>
+<label><input type="checkbox"><span>去耦靠近供电引脚，回路紧凑<small>从电源脚经电容到地过孔追踪最短回路。</small></span></label>
+<label><input type="checkbox"><span>大电流走线按铜厚与温升核算<small>检查最窄处及过孔总截面，按允许温升估算。</small></span></label>
+<label><input type="checkbox"><span>电源平面无意外窄颈<small>高亮电源网络，检查过孔阵列和热焊盘间的细桥。</small></span></label>
+<label><input type="checkbox"><span>敏感信号远离时钟和开关节点<small>放大电桥到 ADC 的两根走线，检查是否和 SPI 长距离并行。</small></span></label>
+</details><details><summary>05　制造与装配 (6)</summary><label><input type="checkbox"><span>丝印位号、Pin 1 和极性清晰<small>在阻焊和丝印组合视图中检查是否压到焊盘或被器件遮挡。</small></span></label>
+<label><input type="checkbox"><span>测试点可接触，间距适合探针<small>先选探针和夹具，再测量相邻测试点中心距。</small></span></label>
+<label><input type="checkbox"><span>检查测试点与散热焊盘的阻焊开窗<small>逐层预览阻焊、钢网和铜层，核对是否露铜及锡膏分区。</small></span></label>
+<label><input type="checkbox"><span>拼板和分板方案符合工厂要求<small>检查工艺边、基准点、V 槽或邮票孔与元件距离。</small></span></label>
+<label><input type="checkbox"><span>贴片预览逐位核对 BOM、CPL、板面、极性与客供件<small>用位号联查三张表，标出不贴装器件与替代料。</small></span></label>
+<label><input type="checkbox"><span>用独立查看器检查同版 Gerber、板框、层与钻孔<small>量一次板框尺寸和安装孔距，确认板框闭合且无重复线。</small></span></label>
+</details></div>
+      </section>
+      <section id="part-4">
+        <div class="kicker">03.04　/　研究前沿</div>
         <h2>电子皮肤怎样感觉到滑动？</h2>
         <figure class="plate"><a href="../../../assets/images/gesture-07.jpg" aria-label="查看原图 · 看指腹与果皮的接触区。法向力压向表面，切向力沿表面作用，两者对防滑都很重要。"><img src="../../../assets/images/gesture-07.jpg" width="1280" height="1601" alt="看指腹与果皮的接触区。法向力压向表面，切向力沿表面作用，两者对防滑都很重要。" loading="lazy" decoding="async"></a><figcaption>看指腹与果皮的接触区。法向力压向表面，切向力沿表面作用，两者对防滑都很重要。 <span>MM-Hand</span></figcaption></figure>
 <p>一次触摸可以改变材料的电阻、电极间距、局部磁场或光路。传感器首先测到这些变化，再借助标定估计力或形变。</p>
@@ -125,28 +155,34 @@
 <tr><th scope="row">视触觉</th><td>相机追踪膜表面的形变</td><td>空间细节丰富，数据量大</td></tr>
 <tr><th scope="row">光纤</th><td>弯曲或应变改变光强、相位或波长</td><td>可用于强电磁干扰环境</td></tr>
 </tbody></table></div>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mfrac><mrow><mi>L</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B5;</mi><mi>A</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi mathvariant="bold">B</mi><mo>&#x0003D;</mo><mi mathvariant="bold">B</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="formula" id="eq-3-7"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mfrac><mrow><mi>L</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B5;</mi><mi>A</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi mathvariant="bold">B</mi><mo>&#x0003D;</mo><mi mathvariant="bold">B</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div><a class="eq-num" aria-label="公式 3-7" href="#eq-3-7">（3-7）</a></div>
 <p>第一式中 ρ 是电阻率，L 是导电路径长度，A 是截面积。第二式中的 A 改指极板重叠面积，ε 是介电常数，d 是间距。第三式表示磁场随位置变化，要从磁场推回力还需要材料的形变模型。</p>
 <p>一个触觉单元称为 taxel。16 × 16 阵列若以 100 Hz 扫描，每秒就有 25,600 个单元读数。行列复用节省布线，也可能引入串扰。用已知位置逐点加载，检查邻点响应、标定误差和反复弯折后的漂移。</p>
+<figure class="plate paper"><a href="../../../assets/course/osmo-array.webp" aria-label="查看原图 · OSMO 的磁触觉单元剖面和整手电路板。屏蔽层减弱相邻磁场的干扰。"><img src="../../../assets/course/osmo-array.webp" width="1079" height="1550" alt="OSMO 的磁触觉单元剖面和整手电路板。屏蔽层减弱相邻磁场的干扰。" loading="lazy" decoding="async"></a><figcaption>OSMO 的磁触觉单元剖面和整手电路板。屏蔽层减弱相邻磁场的干扰。 <span><a href="https://arxiv.org/html/2512.08920v1#S2.F3">OSMO · Fig. 3 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<figure class="plate paper"><a href="../../../assets/course/osmo-load.webp" aria-label="查看原图 · 对照两种串扰试验。让相邻手指运动，再只按邻近皮肤，观察未受载通道。"><img src="../../../assets/course/osmo-load.webp" width="1836" height="1550" alt="对照两种串扰试验。让相邻手指运动，再只按邻近皮肤，观察未受载通道。" loading="lazy" decoding="async"></a><figcaption>对照两种串扰试验。让相邻手指运动，再只按邻近皮肤，观察未受载通道。 <span><a href="https://arxiv.org/html/2512.08920v1#S3.F4">OSMO · Fig. 4 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
       </section>
       <section id="task">
-        <div class="kicker">03.04　/　实践</div>
+        <div class="kicker">03.05　/　实践</div>
         <h2>本课任务</h2>
         <p>安装并配置 JLCPCB Tools。让 Codex 按立创料号用 easyeda2kicad 导入项目库，参考 encoder1 连接原理图、关联封装、布局布线并铺铜。用 KiCad CLI 复核 ERC 和 DRC，导出 Gerber、钻孔、BOM 和 CPL。</p>
         <h3>如何验证</h3><p>以同一版文件完成嘉立创预览，标出磁铁中心、Pin 1 和客供件。练习到确认预览为止，无需付款。</p>
         <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
       </section>
       <section id="references">
-        <div class="kicker">03.05　/　资料</div>
+        <div class="kicker">03.06　/　资料</div>
         <h2>参考资料</h2>
         <ol class="sources"><li><a href="https://github.com/mm-hand/mmhand-electronics"><span>MM-Hand · Electronics</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html"><span>Getting Started in KiCad 10</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/Bouni/kicad-jlcpcb-tools"><span>Bouni · KiCad JLCPCB Tools</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/uPesy/easyeda2kicad.py"><span>easyeda2kicad</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.gelsight.com/"><span>GelSight</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://digit.ml/"><span>DIGIT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/facebookresearch/digit-interface"><span>DIGIT</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://doi.org/10.1038/s42256-024-00904-9"><span>Yan et al. · Nature Machine Intelligence (2024)</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://jlcpcb.com/capabilities/pcb-capabilities"><span>JLCPCB · Manufacturing capabilities</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html"><span>NI · Measuring strain with strain gages</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/ds/symlink/ads1232.pdf"><span>Texas Instruments · ADS1232 datasheet</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf"><span>Texas Instruments · A Basic Guide to Bridge Measurements</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2512.08920"><span>OSMO · Magnetic tactile array</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="翻页"><a href="../02/">← 02 · 机械设计</a><a href="../04/">04 · 嵌入式软件 →</a></nav>

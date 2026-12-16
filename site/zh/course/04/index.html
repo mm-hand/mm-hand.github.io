@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="在 ESP32 上运行两个 FreeRTOS 任务，测量数据年龄。">
+  <meta name="description" content="微控制器、FreeRTOS、通信总线与 S3 固件">
   <title>04 · 机器人如何实时获取数据 | 灵巧操作入门 | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/04/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/04/">
   <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=3">
   <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../../assets/js/course.js?v=1" defer></script>
+  <script src="../../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">跳到正文</a>
@@ -42,24 +42,23 @@
       <div>
         <div class="kicker">选修　/　嵌入式软件　/　45 分钟</div>
         <h1>机器人如何实时获取数据</h1>
-        <p>编码器采了两次，控制器为什么可能只收到一次？</p>
         <a class="task-link" href="#task"><b>本课任务 ↓</b>在 ESP32 上运行两个 FreeRTOS 任务，测量数据年龄。</a>
       </div>
-      <figure class="lesson-photo art-5"><img src="../../../assets/images/gesture-03.jpg" width="1754" height="2193" alt="掌部电子模组" fetchpriority="high"><figcaption>掌部电子模组 · MM-Hand</figcaption></figure>
+      <figure class="lesson-photo art-p4"><a href="../../../assets/course/p4-states.svg"><img src="../../../assets/course/p4-states.svg" width="417" height="220" alt="MM-Hand 1.5 · P4 控制状态转换图" fetchpriority="high"></a><figcaption>MM-Hand 1.5 · P4 控制状态转换图 · <a href="../../../assets/course/p4-states.svg">MM-Hand 1.5 · Technical report · Fig. 8 ↗</a></figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
-      <a href="#part-1">从引脚到任务</a>
-      <a href="#part-2">三种总线如何选择</a>
-      <a href="#part-3">手掌 S3 如何分配工作</a>
-      <a href="#part-4">多模态状态估计</a>
+      <a href="#part-1">从微控制器到 FreeRTOS</a>
+      <a href="#part-2">三条总线，一次读数</a>
+      <a href="#part-3">读懂 MM-Hand S3 固件</a>
+      <a href="#part-4">在总线上还原一帧数据</a>
       <a href="#task">本课任务</a>
       <a href="#references">参考资料</a>
       <a href="../#lessons">← 全部课程</a></nav>
     <article class="reader">
       <section id="part-1">
         <div class="kicker">04.01　/　基础知识</div>
-        <h2>从引脚到任务</h2>
-        <p>一块微控制器（MCU）把处理器、存储器和外设集成在一起。GPIO 读取或输出数字电平，ADC 把模拟电压转换为离散数值，PWM 改变脉冲占空比来调节平均驱动量。接入前先核实引脚电压和电流限制。</p>
+        <h2>从微控制器到 FreeRTOS</h2>
+        <p>ESP32-S3 把处理器、存储器和外设集成在一块微控制器上。GPIO 选择传感器，SPI 配合 DMA 搬运采样数据，TWAI 通过 CAN 收发器连接 P4，USB CDC 让电脑读取触觉。定时源用于计时，看门狗帮助发现任务长时间不让出处理器的问题。</p>
 <p>在 Arduino IDE 的开发板管理器安装 Espressif 的 ESP32 支持包，选择实际 S3 板型和端口。编译把草图和库变成固件，烧录把固件写到闪存。复位后 setup() 完成初始化，loop() 反复运行。</p>
 <p>Arduino-ESP32 已包含 FreeRTOS 调度器。把周期采样与可能阻塞的日志输出拆成不同任务，采集任务就不必为每一条串口输出等待。</p>
 <dl><div><dt>任务</dt><dd>调度器从就绪任务中选择执行者。阻塞等待消息时，处理器可以执行其他任务。</dd></div>
@@ -70,28 +69,63 @@
       </section>
       <section id="part-2">
         <div class="kicker">04.02　/　基础知识</div>
-        <h2>三种总线如何选择</h2>
-        <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">总线</th><th scope="col">怎样共享</th><th scope="col">设计时检查</th></tr></thead><tbody><tr><th scope="row">I²C</th><td>SDA 与 SCL 共用，按地址选设备</td><td>上拉、电容、地址冲突，适合低速外设</td></tr>
-<tr><th scope="row">SPI</th><td>共享时钟与数据线，片选指定设备</td><td>时钟模式、片选时序，常用于编码器与 ADC</td></tr>
-<tr><th scope="row">CAN</th><td>节点按消息标识符仲裁，差分传输</td><td>收发器、两端终端电阻与总线占用率</td></tr>
-</tbody></table></div>
+        <h2>三条总线，一次读数</h2>
+        <h3>I²C · 先点名，再交换字节</h3>
+<p>SDA 传数据，SCL 提供时钟。开漏输出只能主动拉低，释放时靠上拉电阻回到高电平。时钟为高时，数据通常保持稳定，起始和停止是特例。第九拍由接收方应答。</p>
+<figure class="plate paper"><a href="../../../assets/course/i2c-zh.svg" aria-label="查看原图 · 地址 0x48 的示例器件。先写寄存器号 0x01，再用重复起始读一字节。末尾控制器发 NACK，结束读取。"><img src="../../../assets/course/i2c-zh.svg" width="1000" height="544" alt="地址 0x48 的示例器件。先写寄存器号 0x01，再用重复起始读一字节。末尾控制器发 NACK，结束读取。" loading="lazy" decoding="async"></a><figcaption>地址 0x48 的示例器件。先写寄存器号 0x01，再用重复起始读一字节。末尾控制器发 NACK，结束读取。 <span>MM-Hand</span></figcaption></figure>
+<p>地址占七位，左移一位再加读写位，因此总线上出现 0x90 和 0x91。I²C 便于多器件共线。下面这版 S3 的两条采集链路都用 SPI。</p>
+<h3>SPI · 在哪个边沿采样？</h3>
+<p>片选 CS 拉低后，控制器发时钟。MOSI 送指令，MISO 同时移回数据。CPOL 决定时钟空闲电平，CPHA 决定在第一还是第二个边沿采样。</p>
+<figure class="plate paper"><a href="../../../assets/course/spi-zh.svg" aria-label="查看原图 · 编码器的 16 位传输。模式 1 空闲为低，在下降沿读入。虚线标出采样沿。"><img src="../../../assets/course/spi-zh.svg" width="1000" height="564" alt="编码器的 16 位传输。模式 1 空闲为低，在下降沿读入。虚线标出采样沿。" loading="lazy" decoding="async"></a><figcaption>编码器的 16 位传输。模式 1 空闲为低，在下降沿读入。虚线标出采样沿。 <span>MM-Hand</span></figcaption></figure>
+<p>AS5047P 的返回有一帧流水延迟。发读请求时，收到的是上一次命令的响应。再发一帧空操作，检查返回的偶校验和错误位，最后取低 14 位。</p>
+<h3>CAN · 两个节点同时发送会怎样？</h3>
+<p>S3 的 TWAI 控制器经收发器连接 CAN_H 与 CAN_L。经典 CAN 用消息 ID 标识内容。节点边发边听。发出隐性 1 却读到显性 0 的节点退出仲裁，稍后重试。</p>
+<figure class="plate paper"><a href="../../../assets/course/can-zh.svg" aria-label="查看原图 · 两端各接一只 120 Ω 终端。两个标准数据帧竞争时，ID 较小的 0x100 先送达。"><img src="../../../assets/course/can-zh.svg" width="1000" height="565" alt="两端各接一只 120 Ω 终端。两个标准数据帧竞争时，ID 较小的 0x100 先送达。" loading="lazy" decoding="async"></a><figcaption>两端各接一只 120 Ω 终端。两个标准数据帧竞争时，ID 较小的 0x100 先送达。 <span>MM-Hand</span></figcaption></figure>
+<p>ACK 表示至少一个接收节点认可该帧。一个物理帧最多带 8 字节数据，21 个关节的一次快照必须拆帧，并在应用层再检查整组完整性。</p>
       </section>
       <section id="part-3">
         <div class="kicker">04.03　/　案例</div>
-        <h2>手掌 S3 如何分配工作</h2>
-        <dl><div><dt>EncTask</dt><dd>以 2 ms 为设定周期读取 21 路编码器，用 xQueueOverwrite 写入单槽快照。</dd></div>
-<div><dt>CanTask</dt><dd>每 4 ms 尝试取出最新快照，经 CAN 发往 P4。也接收命令，通过任务通知请求触觉标零。</dd></div>
-<div><dt>TacTask</dt><dd>启用时扫描触觉模块，处理标零通知并上报摘要与结果。</dd></div>
+        <h2>读懂 MM-Hand S3 固件</h2>
+        <p>封面图取自 MM-Hand 1.5 技术报告图 8。P4 用状态转换决定何时允许控制。手掌 S3 的职责是采集与传输。沿着一帧数据读代码，比逐行读完整仓库更快。</p>
+<h3>代码地图 · 2086495</h3>
+<p>以下按公开提交的 ESP32-S3 目录统计，共 22 个源码文件、2,954 个物理行，含注释与空行。括号为主要文件行数。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">位置</th><th scope="col">行数</th><th scope="col">从哪里开始读</th></tr></thead><tbody><tr><th scope="row">ESP32-S3.ino</th><td>72</td><td>setup 初始化外设和调度，loop 每次休眠 100 ms</td></tr>
+<tr><th scope="row">src/config</th><td>155</td><td>Config.h (155) 引脚、总线频率、任务开关</td></tr>
+<tr><th scope="row">src/system</th><td>91</td><td>SystemTasks.cpp (49) 建队列、绑定核心</td></tr>
+<tr><th scope="row">src/tasks</th><td>696</td><td>EncodersTask.cpp (62) · CanTask.cpp (195) · TactileTask.cpp (370)</td></tr>
+<tr><th scope="row">src/hal</th><td>1,940</td><td>HalSensorSpi.cpp (119) · HalEncoders.cpp (436) · HalTWAI.cpp (431) · HalTactile.cpp (591)</td></tr>
+</tbody></table></div>
+<h3>三个周期任务</h3>
+<figure class="plate paper"><a href="../../../assets/course/timeline-zh.svg" aria-label="查看原图 · 圆点表示理想唤醒时刻，起点对齐仅为比较周期。实际起始相位、耗时与调度抖动需要测量。"><img src="../../../assets/course/timeline-zh.svg" width="1000" height="533" alt="圆点表示理想唤醒时刻，起点对齐仅为比较周期。实际起始相位、耗时与调度抖动需要测量。" loading="lazy" decoding="async"></a><figcaption>圆点表示理想唤醒时刻，起点对齐仅为比较周期。实际起始相位、耗时与调度抖动需要测量。 <span>MM-Hand</span></figcaption></figure>
+<dl><div><dt>EncTask · 2 ms</dt><dd>核 1，优先级 10。SPI3 模式 1、10 MHz 读取 21 路编码器。xQueueOverwrite 覆盖长度为 1 的队列，保存最新快照。</dd></div>
+<div><dt>CanTask · 4 ms</dt><dd>核 0，优先级 5。非阻塞取最新快照，发给 P4。接收标零请求后用 xTaskNotify 转交令牌，已有待处理通知时不覆盖。</dd></div>
+<div><dt>TacTask · 33 ms</dt><dd>核 0，优先级 5。SPI2 模式 3、1 MHz 读 15 个触觉模块。处理标零并直接发 CAN 结果和触觉摘要，同时向 USB 发送触觉数据。</dd></div>
 </dl>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math></div>
-<p>如果在 0、2、4 ms 写入，5 ms 才首次读取，覆盖队列交出 4 ms 的样本，年龄为 1 ms。普通 FIFO 会先给出 0 ms 的样本，年龄为 5 ms。想还原完整历史，需要另外记录每次采样。</p>
+<div class="formula" id="eq-4-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math></div><a class="eq-num" aria-label="公式 4-1" href="#eq-4-1">（4-1）</a></div>
+<p>在同一时钟下，若 4 ms 取数时刚写完第 3 帧，消费者会从第 1 帧跳到第 3 帧。若第 3 帧尚未写完，只能取到第 2 帧。序号跳变本身不能证明总线丢包，要对照采样和接收时间。</p>
       </section>
       <section id="part-4">
-        <div class="kicker">04.04　/　研究前沿</div>
-        <h2>多模态状态估计</h2>
-        <figure class="plate paper"><a href="../../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" aria-label="查看原图 · 左手触觉模块位置"><img src="../../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="1800" height="1180" alt="左手掌侧：每根手指上都有指尖（0）、中节指腹（1）和近节指腹（2）三个触觉模块。" loading="lazy" decoding="async"></a><figcaption>触觉图按手上的位置排列各模块的测量数据。比较相邻区域的变化时，也要检查各模块是否同时采样。 <span>MM-Hand</span></figcaption></figure>
-<p>编码器测姿态，触觉测局部接触，视觉估计物体运动，IMU 测角速度与比力。先标定各传感器坐标系和时钟，再按采样时刻匹配观测。若按收到数据的时刻合并，排队较久的图像可能把一次滑动配到错误的动作。</p>
-<figure class="plate paper"><a href="../../../assets/course/vision.webp" aria-label="查看原图 · 视觉引导的装配。比较相机看到的目标、估计的物体姿态与最终插入位置。"><img src="../../../assets/course/vision.webp" width="1244" height="1303" alt="视觉引导的装配。比较相机看到的目标、估计的物体姿态与最终插入位置。" loading="lazy" decoding="async"></a><figcaption>视觉引导的装配。比较相机看到的目标、估计的物体姿态与最终插入位置。 <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Morgan et al. (2021) · Fig. 10 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+        <div class="kicker">04.04　/　基础知识</div>
+        <h2>在总线上还原一帧数据</h2>
+        <h3>CAN · S3 与 P4</h3>
+<p>采用 1 Mbit/s 经典 CAN、11 位标准 ID。下表 ID 均为十六进制，多字节字段按大端传输。序号 seq 为一字节，255 后回到 0。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">方向</th><th scope="col">数据布局</th></tr></thead><tbody><tr><th scope="row">100–105</th><td>S3 → P4</td><td>21 个 16 位读数，每帧 4 路，末帧仅 J20 有效</td></tr>
+<tr><th scope="row">106</th><td>S3 → P4</td><td>seq · CRC 高 · CRC 低 · 06 · 2A · 00 · 00 · 00</td></tr>
+<tr><th scope="row">1F0–1F2</th><td>S3 → P4</td><td>每帧 seq 与 7 路编码器错误码</td></tr>
+<tr><th scope="row">240–246</th><td>S3 → P4</td><td>每帧 seq 与 7 字节，拼出 45 字节三轴摘要、2 字节有效掩码和 2 字节 CRC</td></tr>
+<tr><th scope="row">247</th><td>P4 → S3</td><td>4 字节标零令牌</td></tr>
+<tr><th scope="row">248</th><td>S3 → P4</td><td>同一令牌，尝试与验证掩码各 2 字节</td></tr>
+<tr><th scope="row">3F0 · 400 起</th><td>S3 → P4</td><td>诊断与可选触觉全量分包。全量 CAN 默认关闭</td></tr>
+</tbody></table></div>
+<p>0x106 的 06 表示数据帧数，2A 表示 42 个有效字节。按 ID 拼回 J00 至 J20 再算 CRC-16/CCITT，多项式 0x1021，初值 0xFFFF，排除末帧填充。缺帧或校验失败就丢弃该组。</p>
+<h3>USB · S3 到电脑</h3>
+<p>启用 USB CDC 时，Serial.begin(921600) 初始化串口接口。二进制帧与日志可能交错。找到 FE 后按 LEN 读取并核对末尾 FF，载荷本身也可能包含 FF。</p>
+<figure class="plate paper"><a href="../../../assets/course/packet-zh.svg" aria-label="查看原图 · USB 的 LEN 从 TYPE 数到尾字节。注意 CAN 和 USB 全量包的 CRC 字节序不同。"><img src="../../../assets/course/packet-zh.svg" width="1000" height="389" alt="USB 的 LEN 从 TYPE 数到尾字节。注意 CAN 和 USB 全量包的 CRC 字节序不同。" loading="lazy" decoding="async"></a><figcaption>USB 的 LEN 从 TYPE 数到尾字节。注意 CAN 和 USB 全量包的 CRC 字节序不同。 <span>MM-Hand</span></figcaption></figure>
+<dl><div><dt>0x0A · 摘要</dt><dd>序号、45 字节触觉和大端有效掩码。LEN 为 50，含头部共 52 字节。</dd></div>
+<div><dt>0x0E · 全量</dt><dd>标记 T2、两份序号、分片号、总片数、片长、整组 CRC 低字节在前，随后是每片最多 240 字节数据。1,530 字节拆成 7 片，重新拼好再校验。</dd></div>
+<div><dt>0x10 · 诊断</dt><dd>每 30 个触觉周期发送一份诊断信息，包含版本、计数及模块掩码。</dd></div>
+</dl>
+<figure class="plate paper"><a href="../../../assets/docs/desktop-software/core-tactile-map.svg" aria-label="查看原图 · 上位机按模块位置显示触觉。先用有效掩码判断模块是否在线，再解读颜色。"><img src="../../../assets/docs/desktop-software/core-tactile-map.svg" width="1800" height="1180" alt="上位机按模块位置显示触觉。先用有效掩码判断模块是否在线，再解读颜色。" loading="lazy" decoding="async"></a><figcaption>上位机按模块位置显示触觉。先用有效掩码判断模块是否在线，再解读颜色。 <span>MM-Hand</span></figcaption></figure>
       </section>
       <section id="task">
         <div class="kicker">04.05　/　实践</div>
@@ -106,8 +140,13 @@
         <ol class="sources"><li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/"><span>Arduino core for ESP32</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book"><span>Mastering the FreeRTOS Real Time Kernel</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/mm-hand/mmhand-core-software"><span>MM-Hand · Core Software</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/main/ESP32-S3/src/tasks"><span>MM-Hand · ESP32-S3 tasks</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://manipulation.csail.mit.edu/pose.html"><span>MIT · Geometric pose estimation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/2086495e35bef4e309771d20f69017d4384e8fb7/ESP32-S3/src/tasks"><span>MM-Hand · ESP32-S3 tasks</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/2086495e35bef4e309771d20f69017d4384e8fb7/ESP32-S3"><span>MM-Hand · S3 firmware · 2086495</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/an/slva704/slva704.pdf"><span>Texas Instruments · Understanding the I²C Bus</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html"><span>Espressif · SPI Master</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://ams-osram.com/products/sensor-solutions/position-sensors/ams-as5047p-high-resolution-position-sensor"><span>ams OSRAM · AS5047P</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.ti.com/lit/an/sloa101b/sloa101b.pdf"><span>Texas Instruments · Introduction to CAN</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html"><span>Espressif · TWAI</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="翻页"><a href="../03/">← 03 · 嵌入式硬件</a><a href="../05/">05 · 机器人控制 →</a></nav>

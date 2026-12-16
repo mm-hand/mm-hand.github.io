@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="求解七轴机械臂逆运动学，将一段人手动作映射到 MM-Hand。">
+  <meta name="description" content="动作采集、雅可比矩阵、逆运动学与重定向">
   <title>06 · 从人体运动到机器人操作 | 灵巧操作入门 | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/06/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/06/">
   <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=3">
   <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../../assets/js/course.js?v=1" defer></script>
+  <script src="../../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">跳到正文</a>
@@ -42,10 +42,9 @@
       <div>
         <div class="kicker">选修　/　遥操作　/　45 分钟</div>
         <h1>从人体运动到机器人操作</h1>
-        <p>手指看起来姿势相同，为什么机器人没能捏住笔？</p>
         <a class="task-link" href="#task"><b>本课任务 ↓</b>求解七轴机械臂逆运动学，将一段人手动作映射到 MM-Hand。</a>
       </div>
-      <figure class="lesson-photo art-117"><img src="../../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="720" height="540" alt="摄像头识别手部关键点" fetchpriority="high"><figcaption>摄像头识别手部关键点 · MM-Hand</figcaption></figure>
+      <figure class="lesson-photo art-117"><a href="../../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png"><img src="../../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="720" height="540" alt="摄像头识别手部关键点" fetchpriority="high"></a><figcaption>摄像头识别手部关键点 · MM-Hand</figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
       <a href="#part-1">先选要测的量</a>
@@ -68,15 +67,32 @@
 </tbody></table></div>
 <p>比较 MM-Glove、MANUS 或 WUJI 一类手套时，先看具体版本输出的是关键点、关节角还是接触信息。再确认单位、时间戳和参考系。</p>
 <figure class="plate"><a href="../../../assets/docs/desktop-software/teleop-console-overview.png" aria-label="查看原图 · 左侧的人手数据和右侧的机器人预览之间要经过标定与重定向。"><img src="../../../assets/docs/desktop-software/teleop-console-overview.png" width="1708" height="960" alt="左侧的人手数据和右侧的机器人预览之间要经过标定与重定向。" loading="lazy" decoding="async"></a><figcaption>左侧的人手数据和右侧的机器人预览之间要经过标定与重定向。 <span>MM-Hand</span></figcaption></figure>
+<figure class="plate paper"><a href="../../../assets/course/osmo.webp" aria-label="查看原图 · OSMO 把手部姿态与三轴触觉配对。观察手背和指腹分别在测量什么。"><img src="../../../assets/course/osmo.webp" width="1315" height="1550" alt="OSMO 把手部姿态与三轴触觉配对。观察手背和指腹分别在测量什么。" loading="lazy" decoding="async"></a><figcaption>OSMO 把手部姿态与三轴触觉配对。观察手背和指腹分别在测量什么。 <span><a href="https://arxiv.org/html/2512.08920v1#S1.F1">OSMO · Fig. 1 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<p>AnyTeleop 把图像采集、姿态估计、重定向和运动控制分开。判断一次捏合为何错位，可以在各模块交界处保存同一时间戳的输入输出。</p>
       </section>
       <section id="part-2">
         <div class="kicker">06.02　/　基础知识</div>
         <h2>从末端位姿求关节角</h2>
         <p>外参标定求的是追踪坐标系到机器人基座的刚体变换。让控制器沿一个已知方向移动 10 cm，先验证机器人中的方向和距离。正运动学从关节角求末端位姿，逆运动学（IK）则寻找能到达目标的关节角。</p>
+<h3>二连杆正运动学</h3>
+<p>第一根连杆相对水平线转 q₁，第二根相对第一根再转 q₂。设 c₁、s₁ 是 q₁ 的余弦和正弦，c₁₂、s₁₂ 对应两角之和。两段投影相加得到末端位置 p。</p>
+<div class="formula" id="eq-6-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mi>x</mi></mtd></mtr><mtr><mtd><mi>y</mi></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msub><mi>l</mi><mn>1</mn></msub><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>l</mi><mn>1</mn></msub><msub><mi>s</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>s</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div><a class="eq-num" aria-label="公式 6-1" href="#eq-6-1">（6-1）</a></div>
+<h3>雅可比矩阵的每一列是什么？</h3>
+<p>固定另一关节，对位置分别求偏导。第 i 列表示只转第 i 个关节时，指尖沿哪个方向移动、每弧度移动多少。</p>
+<div class="formula" id="eq-6-2"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>p</mi></mrow><mrow><mo>&#x02202;</mo><mi>q</mi></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><msub><mi>l</mi><mn>1</mn></msub><msub><mi>s</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>s</mi><mrow><mn>12</mn></mrow></msub></mtd><mtd><mo>&#x02212;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>s</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>l</mi><mn>1</mn></msub><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mrow><mn>12</mn></mrow></msub></mtd><mtd><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div><a class="eq-num" aria-label="公式 6-2" href="#eq-6-2">（6-2）</a></div>
+<div class="formula" id="eq-6-3"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>p</mi><mo>&#x02248;</mo><mi>J</mi><mi>&#x00394;</mi><mi>q</mi><mo>&#x0002C;</mo><mspace width="2em" /><mover><mi>p</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mi>J</mi><mover><mi>q</mi><mo>&#x002D9;</mo></mover><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003C4;</mi><mo>&#x0003D;</mo><msup><mi>J</mi><mi>T</mi></msup><mi>F</mi></mrow></math></div><a class="eq-num" aria-label="公式 6-3" href="#eq-6-3">（6-3）</a></div>
+<p>最后一式来自虚功相等，把指尖力 F 映射成关节力矩。两杆各长 0.1 m，第一杆水平、第二杆竖直向上。第一关节转 0.01 rad，指尖约向左、向上各走 1 mm。</p>
+<div class="formula" id="eq-6-4"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>0.1</mn></mtd><mtd><mo>&#x02212;</mo><mn>0.1</mn></mtd></mtr><mtr><mtd><mn>0.1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x00394;</mi><mi>p</mi><mo>&#x02248;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></div><a class="eq-num" aria-label="公式 6-4" href="#eq-6-4">（6-4）</a></div>
+<div class="formula" id="eq-6-5"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">det</mo><mi>J</mi><mo>&#x0003D;</mo><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub><mi>sin</mi><msub><mi>q</mi><mn>2</mn></msub></mrow></math></div><a class="eq-num" aria-label="公式 6-5" href="#eq-6-5">（6-5）</a></div>
+<p>两杆共线时行列式为零，两列不能张成整个平面。此时想沿杆方向移动，单靠一阶近似找不到有效关节速度。</p>
 <h3>解析法与数值法</h3>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mi>arccos</mi><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x02212;</mo><msubsup><mi>l</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub></mrow></mfrac></mrow></math></div>
+<div class="formula" id="eq-6-6"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mi>arccos</mi><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x02212;</mo><msubsup><mi>l</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub></mrow></mfrac></mrow></math></div><a class="eq-num" aria-label="公式 6-6" href="#eq-6-6">（6-6）</a></div>
+<div class="formula" id="eq-6-7"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mn>2</mn></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mn>2</mn></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>l</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><a class="eq-num" aria-label="公式 6-7" href="#eq-6-7">（6-7）</a></div>
+<p>这里 s₂、c₂ 是 q₂ 的正弦和余弦。先求肘角，再从目标方位减去连杆三角形的偏角。</p>
 <p>平面二连杆长度为 l₁ 和 l₂，末端目标是 (x, y)。余弦定理给出两种肘部构型。当目标距离大于两杆之和，反余弦的输入超过 1，说明目标不可达。</p>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>q</mi><mo>&#x0003D;</mo><msup><mi>J</mi><mi>T</mi></msup><mo stretchy="false">&#x00028;</mo><mi>J</mi><msup><mi>J</mi><mi>T</mi></msup><mo>&#x0002B;</mo><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mi>I</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>&#x00394;</mi><mi>x</mi></mrow></math></div>
+<div class="formula" id="eq-6-8"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>q</mi><mo>&#x0003D;</mo><msup><mi>J</mi><mi>T</mi></msup><mo stretchy="false">&#x00028;</mo><mi>J</mi><msup><mi>J</mi><mi>T</mi></msup><mo>&#x0002B;</mo><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mi>I</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>&#x00394;</mi><mi>x</mi></mrow></math></div><a class="eq-num" aria-label="公式 6-8" href="#eq-6-8">（6-8）</a></div>
+<div class="formula" id="eq-6-9"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>q</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mi>&#x00394;</mi><mi>q</mi><mo>&#x0002C;</mo><msub><mi>q</mi><mrow><mo>min</mo></mrow></msub><mo>&#x0002C;</mo><msub><mi>q</mi><mrow><mo>max</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><a class="eq-num" aria-label="公式 6-9" href="#eq-6-9">（6-9）</a></div>
+<p>α 控制步长。迭代到误差达标或用完步数，记录残差。</p>
 <p>阻尼最小二乘法把末端误差 Δx 换成一小步关节修正 Δq，更新姿态后重算 J。手臂伸直时，某些方向很难再移动，称为奇异位形。增加阻尼 λ 可以限制过大的关节步长，代价是残余误差。</p>
       </section>
       <section id="part-3">
@@ -84,7 +100,7 @@
         <h2>七轴机械臂和 21 个手部关键点</h2>
         <p>Nero 用七个关节完成六维位姿任务，通常还多一个自由度。工程先将法兰目标换到第七连杆坐标系，搜索冗余臂角确定肘部位置，几何求解前四轴，再分解剩余腕部姿态得到后三轴。剔除越界解，按连续性、位姿误差与限位余量选解。</p>
 <figure class="plate paper"><a href="../../../assets/docs/desktop-software/arm-main-ui.png" aria-label="查看原图 · 比较两侧机械臂的姿态。固定腕部目标，肘部仍可能有多种位置。"><img src="../../../assets/docs/desktop-software/arm-main-ui.png" width="1600" height="1200" alt="比较两侧机械臂的姿态。固定腕部目标，肘部仍可能有多种位置。" loading="lazy" decoding="async"></a><figcaption>比较两侧机械臂的姿态。固定腕部目标，肘部仍可能有多种位置。 <span>MM-Hand</span></figcaption></figure>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>q</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi></mrow><msub><mo>min</mo><mrow><msub><mi>q</mi><mrow><mo>min</mo></mrow></msub><mo>&#x02264;</mo><mi>q</mi><mo>&#x02264;</mo><msub><mi>q</mi><mrow><mo>max</mo></mrow></msub></mrow></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mo>&#x02016;</mo><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>y</mi><mi>k</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<div class="formula" id="eq-6-10"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>q</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi></mrow><msub><mo>min</mo><mrow><msub><mi>q</mi><mrow><mo>min</mo></mrow></msub><mo>&#x02264;</mo><mi>q</mi><mo>&#x02264;</mo><msub><mi>q</mi><mrow><mo>max</mo></mrow></msub></mrow></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mo>&#x02016;</mo><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>y</mi><mi>k</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div><a class="eq-num" aria-label="公式 6-10" href="#eq-6-10">（6-10）</a></div>
 <p>在 MM-Hand 中，y 是从人手提取的特征，f 是机器人正运动学得到的对应量。用 SLSQP 在关节范围内匹配指尖向量、拇指弯曲与指腹方向。改变权重 w 会改变特征间的取舍。</p>
 <p>GeoRT 用可微的运动保持、工作空间覆盖、捏合和碰撞代价训练网络。训练后，输入人手关键点即可前向计算映射，适合低延迟遥操作。</p>
       </section>
@@ -93,15 +109,15 @@
         <h2>TopoRetarget 如何保留接触</h2>
         <p>转笔时，人和机器人的手指长度不同。只对齐骨骼方向，拇指可能悬在笔外。TopoRetarget 把手部关键点和物体表面采样点连成稀疏交互图，比较每个点与附近节点的相对关系。</p>
 <figure class="plate paper"><a href="../../../assets/course/toporetarget.png" aria-label="查看原图 · 从左至右看初始方向对齐、交互网格和优化后的手物关系。"><img src="../../../assets/course/toporetarget.png" width="3711" height="1424" alt="从左至右看初始方向对齐、交互网格和优化后的手物关系。" loading="lazy" decoding="async"></a><figcaption>从左至右看初始方向对齐、交互网格和优化后的手物关系。 <span><a href="https://github.com/wuji-technology/toporetarget#method">Wuji Technology · TopoRetarget ↗</a> · <a href="../../../assets/course/MIT-Wuji.txt">MIT</a></span></figcaption></figure>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B4;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mi>i</mi></msub><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02208;</mo><mi mathvariant="script">N</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>j</mi></msub></mrow></math></div>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>min</mo><mi>q</mi></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mrow><mi>r</mi><mi>o</mi><mi>b</mi><mi>o</mi><mi>t</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mrow><mi>h</mi><mi>u</mi><mi>m</mi><mi>a</mi><mi>n</mi></mrow></msubsup><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<div class="formula" id="eq-6-11"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B4;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mi>i</mi></msub><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02208;</mo><mi mathvariant="script">N</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>j</mi></msub></mrow></math></div><a class="eq-num" aria-label="公式 6-11" href="#eq-6-11">（6-11）</a></div>
+<div class="formula" id="eq-6-12"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>min</mo><mi>q</mi></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mrow><mi>r</mi><mi>o</mi><mi>b</mi><mi>o</mi><mi>t</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mrow><mi>h</mi><mi>u</mi><mi>m</mi><mi>a</mi><mi>n</mi></mrow></msubsup><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div><a class="eq-num" aria-label="公式 6-12" href="#eq-6-12">（6-12）</a></div>
 <p>简化式中，δ 是点 v 与距离加权邻域中心的偏移。实际求解还要兼顾方向一致性、关节限制和防穿透。对照文末转笔和方块重定位演示，看指尖何时靠近、何时离开。参考动作还需要跟踪控制与真实执行验证。</p>
 <a class="source-link" href="https://toporetarget2026.github.io/TopoRetarget/">观看 Wuji Hand 真机转笔与方块重定位 ↗</a>
       </section>
       <section id="task">
         <div class="kicker">06.05　/　实践</div>
         <h2>本课任务</h2>
-        <p>在仿真中改变 Nero 的末端目标，用正运动学回算位姿。对同一段人手关键点分别提高指尖向量和指腹方向的权重，比较 MM-Hand 的捏合动作。</p>
+        <p>先逐轴微调关节角，用末端位移除以增量，核对雅可比矩阵的每一列。在仿真中改变 Nero 的末端目标，用正运动学回算位姿。对同一段人手关键点分别提高指尖向量和指腹方向的权重，比较 MM-Hand 的捏合动作。</p>
         <h3>如何验证</h3><p>记录末端位置误差、捏合间隙和每帧耗时，挑出一帧解释手指姿态与接触的差别。</p>
         <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
       </section>
@@ -117,6 +133,9 @@
 <li><a href="https://www.manus-meta.com/blog/emf-hand-tracking-technology-in-manus-metagloves"><span>MANUS · Electromagnetic tracking</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.wuji.tech/"><span>WUJI Glove</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/"><span>Modern Robotics · Kinematics</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/html/2307.04577v1#S3.F2"><span>AnyTeleop · System architecture</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2502.07730"><span>DOGlove</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2512.08920"><span>OSMO · Full-hand tactile capture</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="翻页"><a href="../05/">← 05 · 机器人控制</a><a href="../07/">07 · 模仿学习 →</a></nav>

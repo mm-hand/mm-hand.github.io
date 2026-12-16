@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 533" width="1000" height="533" font-family="Arial,Microsoft YaHei,sans-serif"><rect width="100%" height="100%" fill="white"/>
+<text x="35" y="52" font-size="29" fill="#13293f" text-anchor="start" font-weight="700">FreeRTOS  /  任务释放与消息流</text>
+<text x="32" y="131" font-size="21" fill="#0867a3" text-anchor="start" font-weight="600">EncTask</text>
+<path d="M159 125H950" fill="none" stroke="#cad5df" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="165" cy="125" r="7" fill="#0867a3"/>
+<circle cx="207" cy="125" r="7" fill="#0867a3"/>
+<circle cx="249" cy="125" r="7" fill="#0867a3"/>
+<circle cx="291" cy="125" r="7" fill="#0867a3"/>
+<circle cx="333" cy="125" r="7" fill="#0867a3"/>
+<circle cx="375" cy="125" r="7" fill="#0867a3"/>
+<circle cx="417" cy="125" r="7" fill="#0867a3"/>
+<circle cx="459" cy="125" r="7" fill="#0867a3"/>
+<circle cx="501" cy="125" r="7" fill="#0867a3"/>
+<circle cx="543" cy="125" r="7" fill="#0867a3"/>
+<circle cx="585" cy="125" r="7" fill="#0867a3"/>
+<circle cx="627" cy="125" r="7" fill="#0867a3"/>
+<circle cx="669" cy="125" r="7" fill="#0867a3"/>
+<circle cx="711" cy="125" r="7" fill="#0867a3"/>
+<circle cx="753" cy="125" r="7" fill="#0867a3"/>
+<circle cx="795" cy="125" r="7" fill="#0867a3"/>
+<circle cx="837" cy="125" r="7" fill="#0867a3"/>
+<circle cx="879" cy="125" r="7" fill="#0867a3"/>
+<circle cx="921" cy="125" r="7" fill="#0867a3"/>
+<text x="32" y="199" font-size="21" fill="#007764" text-anchor="start" font-weight="600">CanTask</text>
+<path d="M159 193H950" fill="none" stroke="#cad5df" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="165" cy="193" r="7" fill="#007764"/>
+<circle cx="249" cy="193" r="7" fill="#007764"/>
+<circle cx="333" cy="193" r="7" fill="#007764"/>
+<circle cx="417" cy="193" r="7" fill="#007764"/>
+<circle cx="501" cy="193" r="7" fill="#007764"/>
+<circle cx="585" cy="193" r="7" fill="#007764"/>
+<circle cx="669" cy="193" r="7" fill="#007764"/>
+<circle cx="753" cy="193" r="7" fill="#007764"/>
+<circle cx="837" cy="193" r="7" fill="#007764"/>
+<circle cx="921" cy="193" r="7" fill="#007764"/>
+<text x="32" y="267" font-size="21" fill="#aa4b0b" text-anchor="start" font-weight="600">TacTask</text>
+<path d="M159 261H950" fill="none" stroke="#cad5df" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="165" cy="261" r="7" fill="#aa4b0b"/>
+<circle cx="858" cy="261" r="7" fill="#aa4b0b"/>
+<text x="165" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">0</text>
+<text x="249" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">4</text>
+<text x="333" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">8</text>
+<text x="417" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">12</text>
+<text x="501" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">16</text>
+<text x="585" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">20</text>
+<text x="669" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">24</text>
+<text x="753" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">28</text>
+<text x="858" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">33</text>
+<text x="921" y="306" font-size="17" fill="#13293f" text-anchor="middle" font-weight="600">36</text>
+<text x="80" y="306" font-size="17" fill="#54667c" text-anchor="middle" font-weight="600">ms</text>
+<rect x="36" y="353" width="192" height="54" rx="6" fill="#e5f3fc" stroke="none" stroke-width="2"/>
+<text x="132.0" y="387.0" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">EncTask</text>
+<rect x="232" y="353" width="326" height="54" rx="6" fill="#dff5ef" stroke="none" stroke-width="2"/>
+<text x="395.0" y="387.0" font-size="19" fill="#007764" text-anchor="middle" font-weight="600">覆盖队列 ×1  →</text>
+<rect x="562" y="353" width="194" height="54" rx="6" fill="#e5f3fc" stroke="none" stroke-width="2"/>
+<text x="659.0" y="387.0" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">CanTask</text>
+<rect x="760" y="353" width="196" height="54" rx="6" fill="#fff0da" stroke="none" stroke-width="2"/>
+<text x="858.0" y="387.0" font-size="19" fill="#aa4b0b" text-anchor="middle" font-weight="600">CAN  ⇄  P4</text>
+<rect x="36" y="428" width="192" height="54" rx="6" fill="#e5f3fc" stroke="none" stroke-width="2"/>
+<text x="132.0" y="462.0" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">TacTask</text>
+<rect x="232" y="428" width="326" height="54" rx="6" fill="#dff5ef" stroke="none" stroke-width="2"/>
+<text x="395.0" y="462.0" font-size="19" fill="#007764" text-anchor="middle" font-weight="600">←  标零通知  /  token</text>
+<rect x="562" y="428" width="194" height="54" rx="6" fill="#e5f3fc" stroke="none" stroke-width="2"/>
+<text x="659.0" y="462.0" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">CanTask</text>
+<rect x="760" y="428" width="196" height="54" rx="6" fill="#fff0da" stroke="none" stroke-width="2"/>
+<text x="858.0" y="462.0" font-size="19" fill="#aa4b0b" text-anchor="middle" font-weight="600">CAN  ←  P4</text>
+<text x="500" y="511" font-size="19" fill="#54667c" text-anchor="middle" font-weight="600">TacTask  →  CAN  +  USB CDC</text>
+</svg>

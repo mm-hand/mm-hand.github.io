@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="用 LeRobot 的 PushT 数据训练小网络，再运行预训练策略。">
+  <meta name="description" content="神经网络、行为克隆、扩散策略与视觉语言动作模型">
   <title>07 · 从示范中学习操作 | 灵巧操作入门 | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/07/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/07/">
   <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=3">
   <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../../assets/js/course.js?v=1" defer></script>
+  <script src="../../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">跳到正文</a>
@@ -42,10 +42,9 @@
       <div>
         <div class="kicker">选修　/　模仿学习　/　45 分钟</div>
         <h1>从示范中学习操作</h1>
-        <p>预测动作的误差更小，机器人就更容易推到目标吗？</p>
         <a class="task-link" href="#task"><b>本课任务 ↓</b>用 LeRobot 的 PushT 数据训练小网络，再运行预训练策略。</a>
       </div>
-      <figure class="lesson-photo art-121"><img src="../../../assets/projects/grip.webp" width="1200" height="960" alt="MM-Hand 在仿真中抓取圆柱" fetchpriority="high"><figcaption>MM-Hand 在仿真中抓取圆柱 · MM-Hand</figcaption></figure>
+      <figure class="lesson-photo art-10"><a href="../../../assets/images/gesture-08.jpg"><img src="../../../assets/images/gesture-08.jpg" width="1280" height="1601" alt="MM-Hand 真机抓持圆柱" fetchpriority="high"></a><figcaption>MM-Hand 真机抓持圆柱 · MM-Hand</figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
       <a href="#part-1">把一次示范拆成样本</a>
@@ -63,14 +62,15 @@
 <figure class="plate"><a href="../../../assets/projects/approach.webp" aria-label="查看原图 · 这组 MM-Hand 仿真图展示抓取时序。接近圆柱时的观测和之后合拢的动作要按时间配对。"><img src="../../../assets/projects/approach.webp" width="664" height="577" alt="这组 MM-Hand 仿真图展示抓取时序。接近圆柱时的观测和之后合拢的动作要按时间配对。" loading="lazy" decoding="async"></a><figcaption>这组 MM-Hand 仿真图展示抓取时序。接近圆柱时的观测和之后合拢的动作要按时间配对。 <span>MM-Hand</span></figcaption></figure>
 <h3>网络怎样计算动作？</h3>
 <p>Tensor 是带形状和数据类型的多维数组。把 32 个样本的 d 个特征堆起来，输入形状就是 32 × d。第一层权重 W₁ 和偏置 b₁ 混合特征，ReLU 把负值置零，再由第二层输出动作。</p>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mi>W</mi><mn>2</mn></msub><mo>ReLU</mo><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></div>
+<div class="formula" id="eq-7-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><a class="eq-num" aria-label="公式 7-1" href="#eq-7-1">（7-1）</a></div>
+<div class="formula" id="eq-7-2"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mi>W</mi><mn>2</mn></msub><mi>h</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></div><a class="eq-num" aria-label="公式 7-2" href="#eq-7-2">（7-2）</a></div>
 <p>只有推杆坐标时，同一个位置可能对应两种完全不同的物体朝向。加入图像或物体特征，模型才有机会区分这两种情况。</p>
       </section>
       <section id="part-2">
         <div class="kicker">07.02　/　基础知识</div>
         <h2>从误差到参数更新</h2>
-        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="script">L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msub><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02190;</mo><mi>&#x003B8;</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mo>&#x02207;</mo><mi>&#x003B8;</mi></msub><mi mathvariant="script">L</mi></mrow></math></div>
+        <div class="formula" id="eq-7-3"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="script">L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msub><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div><a class="eq-num" aria-label="公式 7-3" href="#eq-7-3">（7-3）</a></div>
+<div class="formula" id="eq-7-4"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02190;</mo><mi>&#x003B8;</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mo>&#x02207;</mo><mi>&#x003B8;</mi></msub><mi mathvariant="script">L</mi></mrow></math></div><a class="eq-num" aria-label="公式 7-4" href="#eq-7-4">（7-4）</a></div>
 <p>前向传播得到预测，损失函数比较 N 个预测与专家动作。反向传播用链式法则算出每个参数 θ 对损失的梯度。优化器才真正更新参数，η 是学习率。</p>
 <figure class="plate paper"><a href="../../../assets/course/graph.svg" aria-label="查看原图 · 沿箭头读前向数值，反向跟踪梯度。图中的红色数字标出局部变化如何影响最终损失。"><img src="../../../assets/course/graph.svg" width="712" height="288" alt="沿箭头读前向数值，反向跟踪梯度。图中的红色数字标出局部变化如何影响最终损失。" loading="lazy" decoding="async"></a><figcaption>沿箭头读前向数值，反向跟踪梯度。图中的红色数字标出局部变化如何影响最终损失。 <span><a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">Dive into Deep Learning · Fig. 4.3.3 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
 <dl><div><dt>一次更新</dt><dd>先清除旧梯度，再做前向计算和损失计算。loss.backward() 填入梯度，optimizer.step() 更新权重。</dd></div>
@@ -84,6 +84,7 @@
         <p>将视频帧随机打散后切分，会把几乎相同的相邻画面分给训练和测试，造成数据泄漏。先按整条轨迹分组，再切分。归一化统计量只从训练集计算。训练误差下降，留出误差上升，提示过拟合。</p>
 <p>离线评估问的是在专家走过的状态上，动作差多少。闭环评估让策略执行自己的动作，统计最终达标率。一次推偏会产生示范中少见的画面，下一步又可能推得更偏。这就是分布偏移造成的误差累积。</p>
 <aside class="example"><b>一个简单的检查</b><p>给同一张图像两条绕行示范，一条从左走，一条从右走。平方误差偏好两者的均值。若中间正好有障碍，平均动作反而不可行。</p></aside>
+<figure class="plate paper"><a href="../../../assets/course/dexgrasp.webp" aria-label="查看原图 · DexGraspNet 2.0 先从场景点云提取局部特征，再生成平移、旋转和手指构型。一个抓取姿态还需要接近、闭合和提起的动作序列。"><img src="../../../assets/course/dexgrasp.webp" width="1486" height="526" alt="DexGraspNet 2.0 先从场景点云提取局部特征，再生成平移、旋转和手指构型。一个抓取姿态还需要接近、闭合和提起的动作序列。" loading="lazy" decoding="async"></a><figcaption>DexGraspNet 2.0 先从场景点云提取局部特征，再生成平移、旋转和手指构型。一个抓取姿态还需要接近、闭合和提起的动作序列。 <span><a href="https://arxiv.org/html/2410.23004v1#S4.F3">DexGraspNet 2.0 · Fig. 3 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
 <figure class="plate paper"><a href="../../../assets/course/ddgc.webp" aria-label="查看原图 · 另一种任务是从杂乱场景生成抓取姿态。DDGC 用深度图和物体掩码提出并优化抓取，可与直接预测动作的 PushT 策略对比。"><img src="../../../assets/course/ddgc.webp" width="1243" height="584" alt="另一种任务是从杂乱场景生成抓取姿态。DDGC 用深度图和物体掩码提出并优化抓取，可与直接预测动作的 PushT 策略对比。" loading="lazy" decoding="async"></a><figcaption>另一种任务是从杂乱场景生成抓取姿态。DDGC 用深度图和物体掩码提出并优化抓取，可与直接预测动作的 PushT 策略对比。 <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Lundell, Verdoja & Kyrki (2021) · Fig. 13 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
       </section>
       <section id="part-4">
@@ -95,6 +96,10 @@
 <div><dt>VLA</dt><dd>将视觉和语言指令一同映射到动作。相同场景下指令决定操作哪个目标。</dd></div>
 <div><dt>世界动作模型</dt><dd>联合建模动作和未来观测。既要检查预测是否可信，也要测试执行是否成功。</dd></div>
 </dl>
+<h3>从人的第一视角迁移到机器人</h3>
+<figure class="plate paper"><a href="../../../assets/course/egovla.webp" aria-label="查看原图 · EgoVLA 把视觉历史、语言指令和动作查询送入网络。观察人手动作表示如何与机器人控制接口衔接。"><img src="../../../assets/course/egovla.webp" width="2000" height="716" alt="EgoVLA 把视觉历史、语言指令和动作查询送入网络。观察人手动作表示如何与机器人控制接口衔接。" loading="lazy" decoding="async"></a><figcaption>EgoVLA 把视觉历史、语言指令和动作查询送入网络。观察人手动作表示如何与机器人控制接口衔接。 <span><a href="https://arxiv.org/html/2507.12440v1#S1.F2">EgoVLA · Fig. 2 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<figure class="plate paper"><a href="../../../assets/course/egoscale.webp" aria-label="查看原图 · EgoScale 先用大规模第一视角视频预训练，再用机器人数据适配。回看第 1 课的金字塔，找出这两类数据所处的位置。"><img src="../../../assets/course/egoscale.webp" width="2000" height="953" alt="EgoScale 先用大规模第一视角视频预训练，再用机器人数据适配。回看第 1 课的金字塔，找出这两类数据所处的位置。" loading="lazy" decoding="async"></a><figcaption>EgoScale 先用大规模第一视角视频预训练，再用机器人数据适配。回看第 1 课的金字塔，找出这两类数据所处的位置。 <span><a href="https://arxiv.org/html/2602.16710v1#S0.F1">EgoScale · Fig. 1 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<p>融合视觉和触觉前，按动作时间对齐传感器，只用决策当时可获得的观测。用同一组留出物体比较有无触觉的成功率，检验新增信号是否真的有帮助。</p>
       </section>
       <section id="task">
         <div class="kicker">07.05　/　实践</div>
@@ -113,6 +118,9 @@
 <li><a href="https://huggingface.co/datasets/lerobot/pusht"><span>LeRobot · PushT dataset</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://huggingface.co/lerobot/diffusion_pusht"><span>LeRobot · Diffusion Policy for PushT</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"><span>PyTorch · Optimisation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2410.23004"><span>DexGraspNet 2.0</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2507.12440"><span>EgoVLA</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2602.16710"><span>EgoScale</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="翻页"><a href="../06/">← 06 · 遥操作</a><a href="../08/">08 · 强化学习 →</a></nav>

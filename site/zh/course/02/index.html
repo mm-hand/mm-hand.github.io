@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="用 Codex 操作 SolidWorks，装配两个指节并导出 URDF。">
+  <meta name="description" content="关节、绳驱传动、机械设计与 URDF">
   <title>02 · 从指节到机器人模型 | 灵巧操作入门 | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/02/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/02/">
   <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=3">
   <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../../assets/js/course.js?v=1" defer></script>
+  <script src="../../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">跳到正文</a>
@@ -42,16 +42,18 @@
       <div>
         <div class="kicker">选修　/　机械设计　/　45 分钟</div>
         <h1>从指节到机器人模型</h1>
-        <p>两段指骨装在一起，怎样只留下一个可控的转动？</p>
         <a class="task-link" href="#task"><b>本课任务 ↓</b>用 Codex 操作 SolidWorks，装配两个指节并导出 URDF。</a>
       </div>
-      <figure class="lesson-photo art-16"><img src="../../../assets/images/modular-hand.png" width="1087" height="1446" alt="MM-Hand 指模组和掌部的分解视图" fetchpriority="high"><figcaption>MM-Hand 指模组和掌部的分解视图 · MM-Hand</figcaption></figure>
+      <figure class="lesson-photo art-16"><a href="../../../assets/images/modular-hand.png"><img src="../../../assets/images/modular-hand.png" width="1087" height="1446" alt="MM-Hand 指模组和掌部的分解视图" fetchpriority="high"></a><figcaption>MM-Hand 指模组和掌部的分解视图 · MM-Hand</figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
       <a href="#part-1">让一个关节只做一件事</a>
-      <a href="#part-2">一根绳能产生多大的力矩？</a>
-      <a href="#part-3">从 CAD 装配到 URDF</a>
-      <a href="#part-4">灵巧手的机械设计选择</a>
+      <a href="#part-2">从 3 N·m 到指尖力</a>
+      <a href="#part-3">为什么实测只有 27 N？</a>
+      <a href="#part-4">怎样让绳子路过另一个关节？</a>
+      <a href="#part-5">从 CAD 装配到 URDF</a>
+      <a href="#part-6">灵巧手的机械设计选择</a>
+      <a href="#part-7">远端驱动的历史</a>
       <a href="#task">本课任务</a>
       <a href="#references">参考资料</a>
       <a href="../#lessons">← 全部课程</a></nav>
@@ -67,16 +69,59 @@
       </section>
       <section id="part-2">
         <div class="kicker">02.02　/　基础知识</div>
-        <h2>一根绳能产生多大的力矩？</h2>
-        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>F</mi><mi>r</mi></mrow></math></div>
-<p>F 是绳张力，r 是关节轴到拉力作用线的垂直距离。若拉力为 10 N，力臂为 4 mm，力矩大小是 0.04 N·m。力臂越大，同一张力产生的力矩越大，但同一转角需要收进更多绳子。</p>
-<figure class="plate paper"><a href="../../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" aria-label="查看原图 · 沿着绳路找到关节轴。绳子经过导向点时，拉力的方向也随之改变。"><img src="../../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" width="1104" height="621" alt="沿着绳路找到关节轴。绳子经过导向点时，拉力的方向也随之改变。" loading="lazy" decoding="async"></a><figcaption>沿着绳路找到关节轴。绳子经过导向点时，拉力的方向也随之改变。 <span>MM-Hand</span></figcaption></figure>
+        <h2>从 3 N·m 到指尖力</h2>
+        <p>用 MM-Hand 的尺寸算一次理想静力上限。ST3215 的堵转扭矩取 3 N·m，线盘有效半径 5 mm。假定一根绳承担全部力矩，忽略摩擦、回位弹簧和对拉绳的影响。堵转值只用于估算瞬时上限，持续工作要另查热和电流限制。</p>
+<figure class="plate paper"><a href="../../../assets/course/finger.webp" aria-label="查看原图 · 食指根部的屈伸轴标为 MCP F–E。力臂是轴心到绳子作用线的垂距。"><img src="../../../assets/course/finger.webp" width="1357" height="600" alt="食指根部的屈伸轴标为 MCP F–E。力臂是轴心到绳子作用线的垂距。" loading="lazy" decoding="async"></a><figcaption>食指根部的屈伸轴标为 MCP F–E。力臂是轴心到绳子作用线的垂距。 <span><a href="https://arxiv.org/html/2604.17245v1#S3.F4">MM-Hand 1.0 · Fig. 4 ↗</a></span></figcaption></figure>
+<h3>第一步 · 线盘拉绳</h3>
+<div class="formula" id="eq-2-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>0.005</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>600</mn><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="公式 2-1" href="#eq-2-1">（2-1）</a></div>
+<h3>第二步 · 绳拉动关节</h3>
+<p>MCP 屈伸轴到绳子的力臂为 11 mm。若 600 N 全部传到关节，关节力矩为</p>
+<div class="formula" id="eq-2-2"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mn>0</mn></msub><msub><mi>r</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mn>600</mn><mi>&#x000D7;</mi><mn>0.011</mn><mo>&#x0003D;</mo><mn>6.6</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mspace width="0.167em" /><mi mathvariant="normal">m</mi></mrow></mrow></math></div><a class="eq-num" aria-label="公式 2-2" href="#eq-2-2">（2-2）</a></div>
+<h3>第三步 · 指尖顶住物体</h3>
+<p>把手指伸直，固定其余关节，指尖受力垂直于 95 mm 长的指段。</p>
+<div class="formula" id="eq-2-3"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>j</mi></msub></mrow><mrow><mi>L</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>6.6</mn></mrow><mrow><mn>0.095</mn></mrow></mfrac><mo>&#x02248;</mo><mn>69.47</mn><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="公式 2-3" href="#eq-2-3">（2-3）</a></div>
+<aside class="example"><b>为什么指尖只有几十牛？</b><p>指尖力臂是绳力臂的约 8.6 倍。即使完全无损，指尖每抵抗 1 N，绳子也要承受约 8.6 N。真实设计还要核算锚点、导向轮和轴承的载荷。</p></aside>
       </section>
       <section id="part-3">
         <div class="kicker">02.03　/　案例</div>
+        <h2>为什么实测只有 27 N？</h2>
+        <p>MM-Hand 1.5 最大指尖力为 27 N，约为这个理想估算的 39%。主要损失之一是绳与 Bowden 外管内壁的摩擦。这个比值还受姿态、实际电机扭矩和预紧力影响。要测传动效率，还需要在相同工况下测量输入和输出。</p>
+<figure class="plate paper"><a href="../../../assets/course/tendon.webp" aria-label="查看原图 · 取出一小段弯管。两端拉力方向的变化把绳压向内壁，接触压力又产生沿绳的摩擦。"><img src="../../../assets/course/tendon.webp" width="558" height="672" alt="取出一小段弯管。两端拉力方向的变化把绳压向内壁，接触压力又产生沿绳的摩擦。" loading="lazy" decoding="async"></a><figcaption>取出一小段弯管。两端拉力方向的变化把绳压向内壁，接触压力又产生沿绳的摩擦。 <span><a href="https://arxiv.org/html/2604.17245v1#S1.F3">MM-Hand 1.0 · Fig. 3 ↗</a></span></figcaption></figure>
+<h3>绞盘方程</h3>
+<p>即将滑动或按库仑模型稳定滑动时，绳两端的高、低张力由摩擦系数 μ 和累计包角 θ 决定。包角用弧度表示，连续反向弯曲也要累加绝对转角。静止且未达到滑动极限时，这个比值只给出上界。</p>
+<div class="formula" id="eq-2-4"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>T</mi><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi></mrow></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>&#x003BC;</mi><mi>&#x003B8;</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mo>&#x0222B;</mo><mo stretchy="false">&#x0007C;</mo><mi>&#x003BA;</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><mi>d</mi><mi>s</mi></mrow></math></div><a class="eq-num" aria-label="公式 2-4" href="#eq-2-4">（2-4）</a></div>
+<p>电机收绳时，近端是紧边。假设摩擦系数为 0.15，近端始终为 600 N，κ 为沿绳路径的曲率。</p>
+<div class="formula" id="eq-2-5"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>600</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0.15</mn><mi>&#x003B8;</mi></mrow></msup><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="公式 2-5" href="#eq-2-5">（2-5）</a></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">累计转角</th><th scope="col">远端张力</th><th scope="col">理想指尖力</th></tr></thead><tbody><tr><th scope="row">0°</th><td>600 N</td><td>69.5 N</td></tr>
+<tr><th scope="row">90°</th><td>474 N</td><td>54.9 N</td></tr>
+<tr><th scope="row">180°</th><td>375 N</td><td>43.4 N</td></tr>
+<tr><th scope="row">360°</th><td>234 N</td><td>27.1 N</td></tr>
+</tbody></table></div>
+<p>这些是示例参数。最后一行与实测值接近，不能据此反推出实机包角。理想绞盘模型里直线段长度本身不出现，真实长管还会引入额外接触、变形和路径变化。</p>
+<figure class="plate"><a href="../../../assets/course/rig.webp" aria-label="查看原图 · MM-Hand 1.0 的摩擦实验。改变弯折角，比较相同负载下的损失。"><img src="../../../assets/course/rig.webp" width="1536" height="1024" alt="MM-Hand 1.0 的摩擦实验。改变弯折角，比较相同负载下的损失。" loading="lazy" decoding="async"></a><figcaption>MM-Hand 1.0 的摩擦实验。改变弯折角，比较相同负载下的损失。 <span><a href="https://arxiv.org/html/2604.17245v1#S4.F7">MM-Hand 1.0 · Fig. 7 ↗</a></span></figcaption></figure>
+<figure class="plate paper"><a href="../../../assets/course/friction.webp" aria-label="查看原图 · 左图比较弯折角，右图固定 180° 比较管长与材料。不同传动副不能共用一个摩擦系数。"><img src="../../../assets/course/friction.webp" width="1650" height="761" alt="左图比较弯折角，右图固定 180° 比较管长与材料。不同传动副不能共用一个摩擦系数。" loading="lazy" decoding="async"></a><figcaption>左图比较弯折角，右图固定 180° 比较管长与材料。不同传动副不能共用一个摩擦系数。 <span><a href="https://arxiv.org/html/2604.17245v1#S4.F9">MM-Hand 1.0 · Fig. 9 ↗</a></span></figcaption></figure>
+<p>MM-Hand 1.0 论文图 10a 给出了实测对照。外管长 0.1 m 时峰值约 33 N，换成略有弯曲的 1 m 外管后约 25 N。两者同时改变了管长与走向。若想单独测量弯折的影响，应固定长度只改包角。</p>
+      </section>
+      <section id="part-4">
+        <div class="kicker">02.04　/　基础知识</div>
+        <h2>怎样让绳子路过另一个关节？</h2>
+        <p>一根通往指尖的绳经过近端关节时，若偏离转轴，就会拉动这个本应静止的关节。反过来，这个关节转动也会改变绳长。两种干扰由同一个有符号力臂决定。</p>
+<div class="formula" id="eq-2-6"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>&#x02113;</mi></mrow><mrow><mo>&#x02202;</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>T</mi><msub><mi>r</mi><mi>i</mi></msub></mrow></math></div><a class="eq-num" aria-label="公式 2-6" href="#eq-2-6">（2-6）</a></div>
+<p>若力臂近似恒定为 2 mm，600 N 就能产生 1.2 N·m 干扰力矩，转过 90° 又要补约 3.14 mm 绳长。</p>
+<div class="formula" id="eq-2-7"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x00394;</mi><mi>&#x02113;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02248;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>r</mi><mi>i</mi></msub><mi>&#x00394;</mi><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>&#x000D7;</mi><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></div><a class="eq-num" aria-label="公式 2-7" href="#eq-2-7">（2-7）</a></div>
+<dl><div><dt>外管承压</dt><dd>固定 Bowden 管两端，内绳拉、外管推，方向相反且作用线接近时，支座的净载荷大幅减小。NASA R2 的腱鞘测力设计利用了这种近似关系。外管中心线长度近似固定，弯曲时内绳仍会向内壁偏移。</dd></div>
+<div><dt>穿过转轴</dt><dd>让绳的作用线尽量穿过途经关节的转轴，减小力臂。到目标关节再留足偏置。检查整个行程，确保绳不会在极限位置跳出导向。</dd></div>
+</dl>
+<figure class="plate paper"><a href="../../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" aria-label="查看原图 · 沿实物找出绳索穿过关节和离开关节的位置。"><img src="../../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" width="1104" height="621" alt="沿实物找出绳索穿过关节和离开关节的位置。" loading="lazy" decoding="async"></a><figcaption>沿实物找出绳索穿过关节和离开关节的位置。 <span>MM-Hand</span></figcaption></figure>
+<p>若外管内径 D 大于绳径 d，贴内侧的绳路半径缩小了间隙的一半。设管中心线长度为 L，忽略伸长，弯曲段的一阶估算为</p>
+<div class="formula" id="eq-2-8"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo>&#x02248;</mo><mi>L</mi><mo>&#x02212;</mo><mfrac><mrow><mi>D</mi><mo>&#x02212;</mo><mi>d</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>&#x003B8;</mi></mrow></math></div><a class="eq-num" aria-label="公式 2-8" href="#eq-2-8">（2-8）</a></div>
+<p>所以即便外管长度不变，弯曲也可能导致指尖偏移。缩小间隙与减少弯折都能降低这种误差，还要兼顾摩擦和装配公差。</p>
+      </section>
+      <section id="part-5">
+        <div class="kicker">02.05　/　案例</div>
         <h2>从 CAD 装配到 URDF</h2>
         <h3>在谁的坐标系里？</h3>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mrow /><mrow><mi>B</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub></mrow></math></div>
+<div class="formula" id="eq-2-9"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mrow /><mrow><mi>B</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub></mrow></math></div><a class="eq-num" aria-label="公式 2-9" href="#eq-2-9">（2-9）</a></div>
 <p>把 A 放在掌心，B 放在近节指骨，C 放在指尖。右侧先把 C 中的坐标变换到 B，再由 B 变到 A。齐次变换矩阵把旋转和平移放在一起，乘法顺序决定了平移沿哪组轴发生。</p>
 <figure class="plate paper"><a href="../../../assets/course/frames.webp" aria-label="查看原图 · DexCo 的连杆坐标系。沿红、绿、蓝三轴看各局部坐标系相对掌部 S₀ 如何变化。"><img src="../../../assets/course/frames.webp" width="1027" height="1403" alt="DexCo 的连杆坐标系。沿红、绿、蓝三轴看各局部坐标系相对掌部 S₀ 如何变化。" loading="lazy" decoding="async"></a><figcaption>DexCo 的连杆坐标系。沿红、绿、蓝三轴看各局部坐标系相对掌部 S₀ 如何变化。 <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Zhou et al. (2025) · Fig. 3 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
 <dl><div><dt>link</dt><dd>刚体。外观网格用于显示，碰撞几何用于计算接触，二者可以不同。</dd></div>
@@ -84,8 +129,8 @@
 <div><dt>axis 与 limit</dt><dd>axis 在关节坐标系中表达转轴。旋转限位用弧度，90° 对应 π/2。平移用米，导出后检查毫米换算。</dd></div>
 </dl>
       </section>
-      <section id="part-4">
-        <div class="kicker">02.04　/　研究前沿</div>
+      <section id="part-6">
+        <div class="kicker">02.06　/　研究前沿</div>
         <h2>灵巧手的机械设计选择</h2>
         <p>选型时先分清三个问题。动力从哪里来？怎样改变速度和力矩？怎样把力送到指尖？同一个部件可以同时影响三者。</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">维度</th><th scope="col">常见方案</th><th scope="col">主要取舍</th></tr></thead><tbody><tr><th scope="row">电机</th><td>有刷、无刷、空心杯、无框</td><td>体积、散热与控制难度</td></tr>
@@ -96,20 +141,31 @@
 <tr><th scope="row">柔顺性</th><td>刚性、串联弹性、软体</td><td>定位精度和贴合能力</td></tr>
 </tbody></table></div>
 <p>有刷和无刷描述换向方式。空心杯描述绕组结构，无框描述集成方式，分类可以交叉。行星减速器由多个行星轮分担载荷，谐波减速器靠柔轮变形啮合，摆线机构利用偏心运动产生减速。</p>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C9;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x02248;</mo><mi>&#x003B7;</mi><mi>N</mi><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math></div>
-<p>减速比 N 为 10，效率 η 为 0.8 时，输出转速是电机转速的十分之一，力矩约为八倍。选更大的减速比还要看速度、反驱能力与回差。</p>
+<div class="formula" id="eq-2-10"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C9;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x02248;</mo><mi>&#x003B7;</mi><mi>N</mi><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math></div><a class="eq-num" aria-label="公式 2-10" href="#eq-2-10">（2-10）</a></div>
+<p>N 是减速比，η 是效率，ω 和 τ 分别表示角速度与力矩。减速器放大力矩的同时降低转速，选型还要看回差与反驱能力。</p>
 <figure class="plate"><a href="../../../assets/images/modular-01.png" aria-label="查看原图 · 把执行器移到远端可以减轻手上的运动质量，代价是要管理更长绳路的摩擦与松弛。"><img src="../../../assets/images/modular-01.png" width="1086" height="1448" alt="把执行器移到远端可以减轻手上的运动质量，代价是要管理更长绳路的摩擦与松弛。" loading="lazy" decoding="async"></a><figcaption>把执行器移到远端可以减轻手上的运动质量，代价是要管理更长绳路的摩擦与松弛。 <span>MM-Hand</span></figcaption></figure>
 <aside class="example"><b>看实物时先找电机</b><p>对照文末的实物项目。观察 LEAP Hand 和 Allegro Hand 的手内驱动布局，再沿 Shadow Dexterous Hand、ORCA Hand 与 MM-Hand 的腱路寻找执行器。试着判断更换一根绳和更换一个电机各需拆到哪里。</p></aside>
+<figure class="plate paper"><a href="../../../assets/course/orca-route.webp" aria-label="查看原图 · ORCA 的关节命名、自动标定与腱路剖面。注意屈肌腱与伸肌腱分居转轴两侧。"><img src="../../../assets/course/orca-route.webp" width="610" height="648" alt="ORCA 的关节命名、自动标定与腱路剖面。注意屈肌腱与伸肌腱分居转轴两侧。" loading="lazy" decoding="async"></a><figcaption>ORCA 的关节命名、自动标定与腱路剖面。注意屈肌腱与伸肌腱分居转轴两侧。 <span><a href="https://arxiv.org/html/2504.04259v1#S2.F3">ORCA · Fig. 3 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+      </section>
+      <section id="part-7">
+        <div class="kicker">02.07　/　研究前沿</div>
+        <h2>远端驱动的历史</h2>
+        <p>做结构设计前，先翻早期论文。把电机移出手部、通过柔性管传递拉力，在 20 世纪 80 年代就已有成熟的实验原型。读结构图时可以问两个问题。动力在哪里产生？换一根手指需要拆到哪一级？</p>
+<dl><div><dt>1982 · Stanford/JPL</dt><dd>独立电机单元通过柔性腱鞘连接手部。三个关节由四根主动腱驱动，多出的一个输入可管理张力。</dd></div>
+<div><dt>1986 · Utah/MIT</dt><dd>滑轮与滚动关节把手接到固定的气动驱动单元。16 个关节配 32 个执行器，每个关节用一对拮抗驱动。</dd></div>
+<div><dt>MM-Hand 1.0 → 1.5</dt><dd>沿用远端绳驱，改进重点放在多模态感知、关节反馈、模块化装配和更换后的标定。</dd></div>
+</dl>
+<figure class="plate"><a href="../../../assets/course/assembly.webp" aria-label="查看原图 · MM-Hand 1.5 的独立手指驱动模组与掌部接口。对比长指和拇指的更换边界。"><img src="../../../assets/course/assembly.webp" width="1562" height="1510" alt="MM-Hand 1.5 的独立手指驱动模组与掌部接口。对比长指和拇指的更换边界。" loading="lazy" decoding="async"></a><figcaption>MM-Hand 1.5 的独立手指驱动模组与掌部接口。对比长指和拇指的更换边界。 <span><a href="../../../assets/course/assembly.webp">MM-Hand 1.5 · Technical report ↗</a></span></figcaption></figure>
       </section>
       <section id="task">
-        <div class="kicker">02.05　/　实践</div>
+        <div class="kicker">02.08　/　实践</div>
         <h2>本课任务</h2>
         <p>让 Codex 通过 Python COM API 创建参数化指节，切出轴孔和绳孔。插入第二个指节，同心配合后约束轴向移动，添加 0° 至 90° 的限制角度配合。指定关节坐标系并导出 URDF。</p>
         <h3>如何验证</h3><p>在查看器里验证零位、正方向和两个端点，确认只剩一个自由度，网格尺寸与 CAD 一致。</p>
         <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
       </section>
       <section id="references">
-        <div class="kicker">02.06　/　资料</div>
+        <div class="kicker">02.09　/　资料</div>
         <h2>参考资料</h2>
         <ol class="sources"><li><a href="https://doi.org/10.1088/1748-3190/ade7e1"><span>Lin et al. · A comprehensive review of dexterous robotic hands (2025)</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://doi.org/10.3901/JME.2021.15.001"><span>Cai et al. · 机器人多指灵巧手的研究现状、趋势与挑战 (2021)</span><span aria-hidden="true">↗</span></a></li>
@@ -120,7 +176,13 @@
 <li><a href="https://leaphand.com/"><span>LEAP Hand</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.orcahand.com/"><span>ORCA Hand</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.shadowrobot.com/dexterous-hand-series/"><span>Shadow Dexterous Hand</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://www.allegrohand.com/"><span>Allegro Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/Wonikrobotics-git/allegro_hand_ros2_v5"><span>Allegro Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/html/2604.17245v1#S4.F10"><span>MM-Hand 1.0 · Design and tendon friction tests</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1016/j.mechmachtheory.2025.106257"><span>Gossen et al. · Tendon-driven hand design library</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1177/027836498200100102"><span>Salisbury &amp; Craig · Articulated Hands (1982)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://people.csail.mit.edu/edsinger/raw/jacobsen_design_utah_hand.pdf"><span>Jacobsen et al. · Design of the Utah/M.I.T. Dextrous Hand (1986)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://patentimages.storage.googleapis.com/pdfs/US8056423.pdf"><span>NASA · Measuring tendon tension through conduit reaction forces</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1177/0278364912468302"><span>Abdallah et al. · Conduit force measurement on R2</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="翻页"><a href="../01/">← 01 · 导论</a><a href="../03/">03 · 嵌入式硬件 →</a></nav>

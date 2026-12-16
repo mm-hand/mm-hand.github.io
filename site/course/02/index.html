@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050509">
-  <meta name="description" content="Use Codex to drive SolidWorks, assemble two links and export a URDF.">
+  <meta name="description" content="Joints, tendon drives, mechanical design and URDF">
   <title>02 · From a finger link to a robot model | Introduction to Dexterous Manipulation | MM-Hand</title>
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/02/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/02/">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
-  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=3">
   <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
-  <script src="../../assets/js/course.js?v=1" defer></script>
+  <script src="../../assets/js/course.js?v=3" defer></script>
 </head>
 <body class="course-page">
   <a class="course-skip" href="#main">Skip to content</a>
@@ -42,16 +42,18 @@
       <div>
         <div class="kicker">Elective　/　Mechanical design　/　45 min</div>
         <h1>From a finger link to a robot model</h1>
-        <p>How do you join two finger links and leave exactly one controlled rotation?</p>
         <a class="task-link" href="#task"><b>Your task ↓</b>Use Codex to drive SolidWorks, assemble two links and export a URDF.</a>
       </div>
-      <figure class="lesson-photo art-16"><img src="../../assets/images/modular-hand.png" width="1087" height="1446" alt="Exploded MM-Hand finger modules and palm" fetchpriority="high"><figcaption>Exploded MM-Hand finger modules and palm · MM-Hand</figcaption></figure>
+      <figure class="lesson-photo art-16"><a href="../../assets/images/modular-hand.png"><img src="../../assets/images/modular-hand.png" width="1087" height="1446" alt="Exploded MM-Hand finger modules and palm" fetchpriority="high"></a><figcaption>Exploded MM-Hand finger modules and palm · MM-Hand</figcaption></figure>
     </div>
     <div class="reading"><nav class="toc" aria-label="Lesson contents"><b>On this page</b>
       <a href="#part-1">Give a joint one job</a>
-      <a href="#part-2">How much torque can a tendon produce?</a>
-      <a href="#part-3">From CAD assembly to URDF</a>
-      <a href="#part-4">A field guide to hand design</a>
+      <a href="#part-2">From 3 N·m to fingertip force</a>
+      <a href="#part-3">Why does the hand reach 27 N?</a>
+      <a href="#part-4">Routing past another joint</a>
+      <a href="#part-5">From CAD assembly to URDF</a>
+      <a href="#part-6">A field guide to hand design</a>
+      <a href="#part-7">A short history of remote actuation</a>
       <a href="#task">Your task</a>
       <a href="#references">References</a>
       <a href="../#lessons">← All lessons</a></nav>
@@ -67,16 +69,59 @@
       </section>
       <section id="part-2">
         <div class="kicker">02.02　/　Fundamentals</div>
-        <h2>How much torque can a tendon produce?</h2>
-        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>F</mi><mi>r</mi></mrow></math></div>
-<p>F is tendon tension and r is the perpendicular distance from the axis to its line of action. At 10 N and 4 mm, the torque magnitude is 0.04 N·m. A longer moment arm gives more torque per unit tension but requires more tendon travel for a given rotation.</p>
-<figure class="plate paper"><a href="../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" aria-label="Open full image · Trace the tendon to the pivot. Its direction changes at each guide."><img src="../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" width="1104" height="621" alt="Trace the tendon to the pivot. Its direction changes at each guide." loading="lazy" decoding="async"></a><figcaption>Trace the tendon to the pivot. Its direction changes at each guide. <span>MM-Hand</span></figcaption></figure>
+        <h2>From 3 N·m to fingertip force</h2>
+        <p>Use MM-Hand dimensions to estimate an ideal static upper bound. Assume 3 N·m of ST3215 stall torque, a 5 mm effective spool radius and one tendon carrying the full torque. Ignore friction, return springs and antagonists. Continuous operation depends on thermal and current limits.</p>
+<figure class="plate paper"><a href="../../assets/course/finger.webp" aria-label="Open full image · Locate the MCP flexion axis (F–E). Its moment arm is the perpendicular distance to the tendon’s line of action."><img src="../../assets/course/finger.webp" width="1357" height="600" alt="Locate the MCP flexion axis (F–E). Its moment arm is the perpendicular distance to the tendon’s line of action." loading="lazy" decoding="async"></a><figcaption>Locate the MCP flexion axis (F–E). Its moment arm is the perpendicular distance to the tendon’s line of action. <span><a href="https://arxiv.org/html/2604.17245v1#S3.F4">MM-Hand 1.0 · Fig. 4 ↗</a></span></figcaption></figure>
+<h3>1 · Spool tension</h3>
+<div class="formula" id="eq-2-1"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>0.005</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>600</mn><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="Equation 2-1" href="#eq-2-1">（2-1）</a></div>
+<h3>2 · Joint torque</h3>
+<p>The MCP flexion moment arm is 11 mm. If the full tension reaches the joint, its torque is</p>
+<div class="formula" id="eq-2-2"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mn>0</mn></msub><msub><mi>r</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mn>600</mn><mi>&#x000D7;</mi><mn>0.011</mn><mo>&#x0003D;</mo><mn>6.6</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mspace width="0.167em" /><mi mathvariant="normal">m</mi></mrow></mrow></math></div><a class="eq-num" aria-label="Equation 2-2" href="#eq-2-2">（2-2）</a></div>
+<h3>3 · Fingertip load</h3>
+<p>Hold the other joints fixed with the finger straight. Apply a load perpendicular to the 95 mm span from MCP to fingertip.</p>
+<div class="formula" id="eq-2-3"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>j</mi></msub></mrow><mrow><mi>L</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>6.6</mn></mrow><mrow><mn>0.095</mn></mrow></mfrac><mo>&#x02248;</mo><mn>69.47</mn><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="Equation 2-3" href="#eq-2-3">（2-3）</a></div>
+<aside class="example"><b>Why only tens of newtons at the tip?</b><p>The tip lever arm is about 8.6 times the tendon arm. Even without losses, resisting 1 N at the tip requires about 8.6 N in the line. Anchors, guides and bearings all carry loads.</p></aside>
       </section>
       <section id="part-3">
         <div class="kicker">02.03　/　Case study</div>
+        <h2>Why does the hand reach 27 N?</h2>
+        <p>MM-Hand 1.5 reaches a maximum fingertip force of 27 N, about 39% of this ideal estimate. Sliding friction against the Bowden sheath is a major loss. Posture, actual motor torque and pretension also affect this ratio. Measuring transmission efficiency requires matched input and output measurements.</p>
+<figure class="plate paper"><a href="../../assets/course/tendon.webp" aria-label="Open full image · On a short curved segment, the change of direction presses the tendon against the wall, producing tangential friction."><img src="../../assets/course/tendon.webp" width="558" height="672" alt="On a short curved segment, the change of direction presses the tendon against the wall, producing tangential friction." loading="lazy" decoding="async"></a><figcaption>On a short curved segment, the change of direction presses the tendon against the wall, producing tangential friction. <span><a href="https://arxiv.org/html/2604.17245v1#S1.F3">MM-Hand 1.0 · Fig. 3 ↗</a></span></figcaption></figure>
+<h3>The capstan equation</h3>
+<p>At impending slip or steady sliding with Coulomb friction, the high and low tensions depend on friction coefficient μ and cumulative wrap θ. Sum absolute bends in radians, including opposing bends. Below the static slip threshold this ratio gives an upper bound.</p>
+<div class="formula" id="eq-2-4"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>T</mi><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi></mrow></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>&#x003BC;</mi><mi>&#x003B8;</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mo>&#x0222B;</mo><mo stretchy="false">&#x0007C;</mo><mi>&#x003BA;</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><mi>d</mi><mi>s</mi></mrow></math></div><a class="eq-num" aria-label="Equation 2-4" href="#eq-2-4">（2-4）</a></div>
+<p>During pull-in, the motor end is tight. Take an illustrative coefficient of 0.15 and 600 N at that end. Here κ is curvature along the route.</p>
+<div class="formula" id="eq-2-5"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>600</mn><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0.15</mn><mi>&#x003B8;</mi></mrow></msup><mspace width="0.167em" /><mi>&#x0004E;</mi></mrow></math></div><a class="eq-num" aria-label="Equation 2-5" href="#eq-2-5">（2-5）</a></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Total bend</th><th scope="col">Distal tension</th><th scope="col">Tip force</th></tr></thead><tbody><tr><th scope="row">0°</th><td>600 N</td><td>69.5 N</td></tr>
+<tr><th scope="row">90°</th><td>474 N</td><td>54.9 N</td></tr>
+<tr><th scope="row">180°</th><td>375 N</td><td>43.4 N</td></tr>
+<tr><th scope="row">360°</th><td>234 N</td><td>27.1 N</td></tr>
+</tbody></table></div>
+<p>These are illustrative parameters. Agreement in the last row cannot identify the hardware’s wrap angle. Straight length drops out of the ideal model. Real longer sheaths introduce additional contact, deformation and changes of route.</p>
+<figure class="plate"><a href="../../assets/course/rig.webp" aria-label="Open full image · The MM-Hand 1.0 friction rig changes bend angle to compare losses at a given load."><img src="../../assets/course/rig.webp" width="1536" height="1024" alt="The MM-Hand 1.0 friction rig changes bend angle to compare losses at a given load." loading="lazy" decoding="async"></a><figcaption>The MM-Hand 1.0 friction rig changes bend angle to compare losses at a given load. <span><a href="https://arxiv.org/html/2604.17245v1#S4.F7">MM-Hand 1.0 · Fig. 7 ↗</a></span></figcaption></figure>
+<figure class="plate paper"><a href="../../assets/course/friction.webp" aria-label="Open full image · Left, vary the bend. Right, hold 180° and compare length and material. Different surface pairs call for different friction coefficients."><img src="../../assets/course/friction.webp" width="1650" height="761" alt="Left, vary the bend. Right, hold 180° and compare length and material. Different surface pairs call for different friction coefficients." loading="lazy" decoding="async"></a><figcaption>Left, vary the bend. Right, hold 180° and compare length and material. Different surface pairs call for different friction coefficients. <span><a href="https://arxiv.org/html/2604.17245v1#S4.F9">MM-Hand 1.0 · Fig. 9 ↗</a></span></figcaption></figure>
+<p>Figure 10a in the MM-Hand 1.0 paper reports about 33 N with a 0.1 m sheath and about 25 N with a slightly curved 1 m sheath. Both length and routing changed. To isolate bending, hold length fixed and vary wrap alone.</p>
+      </section>
+      <section id="part-4">
+        <div class="kicker">02.04　/　Fundamentals</div>
+        <h2>Routing past another joint</h2>
+        <p>A line destined for the fingertip can torque an intermediate joint if it passes off axis. Conversely, motion of that joint changes the line length. Both effects depend on the same signed moment arm.</p>
+<div class="formula" id="eq-2-6"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>&#x02113;</mi></mrow><mrow><mo>&#x02202;</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>T</mi><msub><mi>r</mi><mi>i</mi></msub></mrow></math></div><a class="eq-num" aria-label="Equation 2-6" href="#eq-2-6">（2-6）</a></div>
+<p>At an approximately constant 2 mm offset, 600 N produces 1.2 N·m of parasitic torque. A 90° turn changes required length by about 3.14 mm.</p>
+<div class="formula" id="eq-2-7"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x00394;</mi><mi>&#x02113;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02248;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>r</mi><mi>i</mi></msub><mi>&#x00394;</mi><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>&#x000D7;</mi><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></div><a class="eq-num" aria-label="Equation 2-7" href="#eq-2-7">（2-7）</a></div>
+<dl><div><dt>Sheath compression</dt><dd>Seat both ends of a Bowden sheath. The line pulls while the housing pushes. Nearly opposed, collinear forces reduce the net load on the support. NASA R2’s conduit force sensing exploits this approximation. The sheath centreline keeps nearly constant length, but the tendon can move to the inner wall.</dd></div>
+<div><dt>Through the pivot</dt><dd>Bring the tendon close to the intermediate axis, then leave a useful offset at the intended joint. Check that the guide retains the line across the full range.</dd></div>
+</dl>
+<figure class="plate paper"><a href="../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" aria-label="Open full image · Follow the tendon into and out of each joint."><img src="../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" width="1104" height="621" alt="Follow the tendon into and out of each joint." loading="lazy" decoding="async"></a><figcaption>Follow the tendon into and out of each joint. <span>MM-Hand</span></figcaption></figure>
+<p>With bore D and line diameter d, contact at the inside of a bend shortens the radius by half the diametral clearance. For sheath centreline length L and negligible stretch, a first approximation gives</p>
+<div class="formula" id="eq-2-8"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo>&#x02248;</mo><mi>L</mi><mo>&#x02212;</mo><mfrac><mrow><mi>D</mi><mo>&#x02212;</mo><mi>d</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>&#x003B8;</mi></mrow></math></div><a class="eq-num" aria-label="Equation 2-8" href="#eq-2-8">（2-8）</a></div>
+<p>Even a fixed-length sheath can cause fingertip drift when bent. Reducing clearance and bends helps, subject to friction and manufacturing tolerances.</p>
+      </section>
+      <section id="part-5">
+        <div class="kicker">02.05　/　Case study</div>
         <h2>From CAD assembly to URDF</h2>
         <h3>Which frame are you using?</h3>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mrow /><mrow><mi>B</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub></mrow></math></div>
+<div class="formula" id="eq-2-9"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mrow /><mrow><mi>B</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub></mrow></math></div><a class="eq-num" aria-label="Equation 2-9" href="#eq-2-9">（2-9）</a></div>
 <p>Attach A to the palm, B to the proximal link and C to the fingertip. Starting on the right, express a point from C in B, then from B in A. A homogeneous transform combines rotation with translation. Order determines which axes the translation follows.</p>
 <figure class="plate paper"><a href="../../assets/course/frames.webp" aria-label="Open full image · DexCo link frames. Follow the red, green and blue axes to see how each local frame relates to the palm frame S₀."><img src="../../assets/course/frames.webp" width="1027" height="1403" alt="DexCo link frames. Follow the red, green and blue axes to see how each local frame relates to the palm frame S₀." loading="lazy" decoding="async"></a><figcaption>DexCo link frames. Follow the red, green and blue axes to see how each local frame relates to the palm frame S₀. <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Zhou et al. (2025) · Fig. 3 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
 <dl><div><dt>link</dt><dd>A rigid body. The visual mesh supports rendering. A simpler collision shape can be used for contact calculations.</dd></div>
@@ -84,8 +129,8 @@
 <div><dt>axis and limit</dt><dd>The axis is expressed in the joint frame. Rotational bounds use radians, so 90° becomes π/2. Translation uses metres. Check the conversion from CAD millimetres.</dd></div>
 </dl>
       </section>
-      <section id="part-4">
-        <div class="kicker">02.04　/　Research frontier</div>
+      <section id="part-6">
+        <div class="kicker">02.06　/　Research frontier</div>
         <h2>A field guide to hand design</h2>
         <p>Separate three decisions. Where is power generated? How are speed and torque traded? How does force reach the fingertip? A single component can affect all three.</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Examples</th><th scope="col">Trade-off</th></tr></thead><tbody><tr><th scope="row">Motor</th><td>Brushed, brushless, coreless, frameless</td><td>Volume, heat and drive electronics</td></tr>
@@ -96,20 +141,31 @@
 <tr><th scope="row">Compliance</th><td>Rigid, series elastic, soft</td><td>Precision and conformity</td></tr>
 </tbody></table></div>
 <p>Brushed and brushless describe commutation. Coreless describes winding construction and frameless describes packaging. The categories overlap. Planetary stages share load across planets, strain-wave drives flex a gear and cycloidal drives use eccentric motion.</p>
-<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C9;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x02248;</mo><mi>&#x003B7;</mi><mi>N</mi><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math></div>
-<p>At reduction ratio N = 10 and efficiency η = 0.8, output speed is one tenth of motor speed and torque is about eight times motor torque. Also consider speed, backdrivability and backlash.</p>
+<div class="formula" id="eq-2-10"><div class="equation" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C9;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x02248;</mo><mi>&#x003B7;</mi><mi>N</mi><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math></div><a class="eq-num" aria-label="Equation 2-10" href="#eq-2-10">（2-10）</a></div>
+<p>N is the reduction ratio and η the efficiency. A reducer trades angular speed ω for torque τ. Also consider backlash and backdrivability.</p>
 <figure class="plate"><a href="../../assets/images/modular-01.png" aria-label="Open full image · Moving actuators away from the hand reduces moving mass and makes friction and slack along longer tendons important."><img src="../../assets/images/modular-01.png" width="1086" height="1448" alt="Moving actuators away from the hand reduces moving mass and makes friction and slack along longer tendons important." loading="lazy" decoding="async"></a><figcaption>Moving actuators away from the hand reduces moving mass and makes friction and slack along longer tendons important. <span>MM-Hand</span></figcaption></figure>
 <aside class="example"><b>Find the motors first</b><p>Compare the project photos in the references. Locate the drives in LEAP Hand and Allegro Hand, then follow the tendons towards the actuators in Shadow Dexterous Hand, ORCA Hand and MM-Hand. Which parts would you remove to replace one tendon or motor?</p></aside>
+<figure class="plate paper"><a href="../../assets/course/orca-route.webp" aria-label="Open full image · ORCA joint names, automatic calibration and tendon routing. Notice the flexor and extensor on opposite sides of the pivot."><img src="../../assets/course/orca-route.webp" width="610" height="648" alt="ORCA joint names, automatic calibration and tendon routing. Notice the flexor and extensor on opposite sides of the pivot." loading="lazy" decoding="async"></a><figcaption>ORCA joint names, automatic calibration and tendon routing. Notice the flexor and extensor on opposite sides of the pivot. <span><a href="https://arxiv.org/html/2504.04259v1#S2.F3">ORCA · Fig. 3 · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+      </section>
+      <section id="part-7">
+        <div class="kicker">02.07　/　Research frontier</div>
+        <h2>A short history of remote actuation</h2>
+        <p>Look at earlier mechanisms before calling a design new. By the 1980s researchers were already placing motors away from the hand and transmitting force through flexible conduits. Ask where power originates and what must come apart to replace a finger.</p>
+<dl><div><dt>1982 · Stanford/JPL</dt><dd>Flexible conduits connect the hand to a separate motor unit. Four active tendons drive three joints, leaving an extra input for tension management.</dd></div>
+<div><dt>1986 · Utah/MIT</dt><dd>Pulleys and rolling joints connect the hand to a stationary pneumatic pack. Thirty-two actuators drive sixteen joints in antagonistic pairs.</dd></div>
+<div><dt>MM-Hand 1.0 → 1.5</dt><dd>The design retains remote tendon drives. Developments focus on multimodal sensing, joint feedback, modular assembly and recalibration after a swap.</dd></div>
+</dl>
+<figure class="plate"><a href="../../assets/course/assembly.webp" aria-label="Open full image · MM-Hand 1.5 finger drive modules and palm interfaces. Compare what comes off for a long finger and for a thumb."><img src="../../assets/course/assembly.webp" width="1562" height="1510" alt="MM-Hand 1.5 finger drive modules and palm interfaces. Compare what comes off for a long finger and for a thumb." loading="lazy" decoding="async"></a><figcaption>MM-Hand 1.5 finger drive modules and palm interfaces. Compare what comes off for a long finger and for a thumb. <span><a href="../../assets/course/assembly.webp">MM-Hand 1.5 · Technical report ↗</a></span></figcaption></figure>
       </section>
       <section id="task">
-        <div class="kicker">02.05　/　Hands-on</div>
+        <div class="kicker">02.08　/　Hands-on</div>
         <h2>Your task</h2>
         <p>Have Codex use the SolidWorks Python COM API to model a link with a pivot bore and a tendon guide. Add a second link, align the bores, constrain axial travel and apply a 0° to 90° limit angle mate. Define the joint frame and export a URDF.</p>
         <h3>What to show</h3><p>Verify zero, direction and both limits in a viewer. Confirm one degree of freedom and the same physical scale as in CAD.</p>
         <div class="coming"><b>Coming soon</b>　Walkthrough, screenshots and example files</div>
       </section>
       <section id="references">
-        <div class="kicker">02.06　/　Sources</div>
+        <div class="kicker">02.09　/　Sources</div>
         <h2>References</h2>
         <ol class="sources"><li><a href="https://doi.org/10.1088/1748-3190/ade7e1"><span>Lin et al. · A comprehensive review of dexterous robotic hands (2025)</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://doi.org/10.3901/JME.2021.15.001"><span>Cai et al. · 机器人多指灵巧手的研究现状、趋势与挑战 (2021)</span><span aria-hidden="true">↗</span></a></li>
@@ -120,7 +176,13 @@
 <li><a href="https://leaphand.com/"><span>LEAP Hand</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.orcahand.com/"><span>ORCA Hand</span><span aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.shadowrobot.com/dexterous-hand-series/"><span>Shadow Dexterous Hand</span><span aria-hidden="true">↗</span></a></li>
-<li><a href="https://www.allegrohand.com/"><span>Allegro Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/Wonikrobotics-git/allegro_hand_ros2_v5"><span>Allegro Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/html/2604.17245v1#S4.F10"><span>MM-Hand 1.0 · Design and tendon friction tests</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1016/j.mechmachtheory.2025.106257"><span>Gossen et al. · Tendon-driven hand design library</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1177/027836498200100102"><span>Salisbury &amp; Craig · Articulated Hands (1982)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://people.csail.mit.edu/edsinger/raw/jacobsen_design_utah_hand.pdf"><span>Jacobsen et al. · Design of the Utah/M.I.T. Dextrous Hand (1986)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://patentimages.storage.googleapis.com/pdfs/US8056423.pdf"><span>NASA · Measuring tendon tension through conduit reaction forces</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1177/0278364912468302"><span>Abdallah et al. · Conduit force measurement on R2</span><span aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
       <nav class="turn-page" aria-label="Lesson navigation"><a href="../01/">← 01 · Introduction</a><a href="../03/">03 · Embedded hardware →</a></nav>

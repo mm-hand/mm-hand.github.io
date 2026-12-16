@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 564" width="1000" height="564" font-family="Arial,Microsoft YaHei,sans-serif"><rect width="100%" height="100%" fill="white"/>
+<text x="35" y="52" font-size="29" fill="#13293f" text-anchor="start" font-weight="700">SPI  /  AS5047P  ·  Mode 1  ·  MSB first</text>
+<text x="32" y="124" font-size="19" fill="#13293f" text-anchor="start" font-weight="600">CS</text>
+<text x="32" y="190" font-size="19" fill="#13293f" text-anchor="start" font-weight="600">SCLK</text>
+<text x="32" y="256" font-size="19" fill="#13293f" text-anchor="start" font-weight="600">MOSI</text>
+<text x="32" y="322" font-size="19" fill="#13293f" text-anchor="start" font-weight="600">MISO</text>
+<path d="M116 100H134V129H923V100H967" fill="none" stroke="#13293f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M116 195H150v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24v-31h24v31h24H967" fill="none" stroke="#0867a3" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M174 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M150 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="174" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">P</text>
+<path d="M150 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="174" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">P</text>
+<path d="M222 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M198 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="222" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">R</text>
+<path d="M198 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="222" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">EF</text>
+<path d="M270 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M246 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="270" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A13</text>
+<path d="M246 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="270" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D13</text>
+<path d="M318 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M294 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="318" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A12</text>
+<path d="M294 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="318" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D12</text>
+<path d="M366 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M342 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="366" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A11</text>
+<path d="M342 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="366" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D11</text>
+<path d="M414 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M390 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="414" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A10</text>
+<path d="M390 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="414" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D10</text>
+<path d="M462 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M438 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="462" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A9</text>
+<path d="M438 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="462" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D9</text>
+<path d="M510 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M486 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="510" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A8</text>
+<path d="M486 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="510" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D8</text>
+<path d="M558 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M534 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="558" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A7</text>
+<path d="M534 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="558" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D7</text>
+<path d="M606 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M582 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="606" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A6</text>
+<path d="M582 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="606" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D6</text>
+<path d="M654 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M630 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="654" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A5</text>
+<path d="M630 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="654" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D5</text>
+<path d="M702 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M678 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="702" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A4</text>
+<path d="M678 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="702" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D4</text>
+<path d="M750 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M726 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="750" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A3</text>
+<path d="M726 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="750" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D3</text>
+<path d="M798 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M774 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="798" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A2</text>
+<path d="M774 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="798" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D2</text>
+<path d="M846 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M822 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="846" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A1</text>
+<path d="M822 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="846" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D1</text>
+<path d="M894 154V350" fill="none" stroke="#92a4b4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4,4"/>
+<path d="M870 231l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#0867a3" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="894" y="237" font-size="16" fill="#0867a3" text-anchor="middle" font-weight="600">A0</text>
+<path d="M870 297l6 -17h36l6 17l-6 17h-36Z" fill="none" stroke="#007764" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="894" y="303" font-size="16" fill="#007764" text-anchor="middle" font-weight="600">D0</text>
+<text x="500" y="376" font-size="19" fill="#13293f" text-anchor="middle" font-weight="600">P even parity  ·  R read/write  ·  EF error  ·  D13…D0 previous response</text>
+<rect x="36" y="401" width="228" height="54" rx="6" fill="#e5f3fc" stroke="none" stroke-width="2"/>
+<text x="150.0" y="435.0" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">0  ·  0 / 0  ↑</text>
+<rect x="268" y="401" width="228" height="54" rx="6" fill="#fff0da" stroke="none" stroke-width="2"/>
+<text x="382.0" y="435.0" font-size="19" fill="#aa4b0b" text-anchor="middle" font-weight="600">1  ·  0 / 1  ↓</text>
+<rect x="500" y="401" width="228" height="54" rx="6" fill="#fff0da" stroke="none" stroke-width="2"/>
+<text x="614.0" y="435.0" font-size="19" fill="#aa4b0b" text-anchor="middle" font-weight="600">2  ·  1 / 0  ↓</text>
+<rect x="732" y="401" width="228" height="54" rx="6" fill="#e5f3fc" stroke="none" stroke-width="2"/>
+<text x="846.0" y="435.0" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">3  ·  1 / 1  ↑</text>
+<text x="499" y="491" font-size="20" fill="#54667c" text-anchor="middle" font-weight="600">Mode  ·  CPOL / CPHA  ·  Sample edge</text>
+<text x="499" y="534" font-size="19" fill="#0867a3" text-anchor="middle" font-weight="600">CS active low  ·  MOSI controller out  ·  MISO sensor out</text>
+</svg>

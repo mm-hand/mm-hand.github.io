@@ -219,3 +219,46 @@
 @media (prefers-reduced-motion: reduce) {
   .flywheel svg g,.begin,.catalog-list a { transition: none; }
 }
+
+/* Course photography and source diagrams */
+.cover-art { background:none; aspect-ratio:1.06; max-width:472px; }
+.cover-art::before,.cover-art::after { display:none }
+.cover-art img { width:100%; height:100%; object-fit:cover; object-position:center 42%; border-radius:24px; transform:none; filter:none }
+.thumb:is(.art-p4,.art-50,.art-anatomy),.lesson-photo:is(.art-p4,.art-anatomy,.art-50) img { background:white }
+.thumb:is(.art-p4,.art-anatomy,.art-50) img,.lesson-photo:is(.art-p4,.art-anatomy,.art-50,.art-121) img { object-fit:contain; }
+.lesson-photo>a { display:block; cursor:zoom-in }
+.lesson-photo.art-p4 img { aspect-ratio:1.89; border-radius:12px; padding:9px }
+.lesson-photo.art-10 img { object-position:center 42% }
+.plate>a { cursor:zoom-in }
+.reader .catalog-cta { margin:26px 0; flex-wrap:wrap; gap:12px 24px; }
+.reader code { color:var(--mint); font: .92em var(--mono); }
+.reader .formula { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto; gap:10px; scroll-margin-top:112px; overflow:visible; }
+.formula:target { border-color:var(--mint) }
+.equation { overflow-x:auto; padding-block:7px; }
+.eq-num { color:var(--subtle); font: .91rem var(--mono); white-space:nowrap; }
+.eq-num:hover { color:var(--mint); }
+.flywheel .arc-label { font:18px system-ui,sans-serif; letter-spacing:0; fill:#ccdced }
+.flywheel .dim { opacity:.16; }
+.readout p:empty { display:none }
+.reader th,.reader td { overflow-wrap:anywhere; }
+.reader :is(th,td):first-child { min-width:6.6em }
+@media(max-width:680px) {
+ .cover-art { width:100%; max-width:450px; aspect-ratio:1.45; }
+ .cover-art img { border-radius:15px; }
+ .reader .formula { grid-template-columns:minmax(0,1fr); gap:4px; padding:12px 6px 9px }
+ .reader .eq-num { justify-self:end; font-size:.79rem }
+ .reader .formula math { font-size:1.01rem; }
+ .reader :is(th,td) { padding:10px 8px; }
+ .reader :is(th,td):first-child { min-width:5em; }
+ .reader table { table-layout:fixed; }
+ .reader th:first-child { width:27% }
+ .reader .flywheel svg text { font-size:23px; }
+ .reader .flywheel .arc-label { display:none; }
+ .reader .flywheel .target { stroke-width:50; }
+ .reader .plate { margin:20px 0 }
+}
+.checklist label small { display:block; color:var(--subtle); font-size:.91em; margin:.12em 0 .65em; }
+.reader .flywheel [data-edge] .target { pointer-events:stroke }
+:lang(en) .catalog-text>p { max-width:100%; text-wrap:balance; }
+.reader .equation:focus-visible { outline:1px solid var(--mint) }
+.reader td:only-child { white-space:normal }
