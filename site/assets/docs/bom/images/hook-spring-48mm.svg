@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">
+  <title>Middle phalanx spring · 0.6 × 5 × 48 mm</title>
+  <defs>
+    <linearGradient id="wire">
+      <stop stop-color="#202b39"/><stop offset=".3" stop-color="#748496"/>
+      <stop offset=".58" stop-color="#eff4fa"/><stop offset="1" stop-color="#243242"/>
+    </linearGradient>
+    <pattern id="coils" width="6" height="50" patternUnits="userSpaceOnUse" patternTransform="skewX(-5)">
+      <rect width="6" height="50" fill="url(#wire)"/>
+    </pattern>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#111d2c"/><stop offset=".28" stop-color="#fff" stop-opacity=".58"/>
+      <stop offset=".55" stop-color="#223247" stop-opacity=".1"/><stop offset=".84" stop-color="#111d2c" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#68788b"/>
+    </linearGradient>
+    <path id="bend" d="M37.2 11.4A19 19 0 1 1 37.2 -11.4Q40 -7 46 -7"/>
+    <g id="hook" fill="none" stroke-linecap="round">
+      <use href="#bend" stroke="#283747" stroke-width="6"/>
+      <use href="#bend" y="-1" stroke="#dee6f1" stroke-width="1.6"/>
+    </g>
+    <rect id="body" x="45" y="-25" width="390" height="50" rx="6"/>
+  </defs>
+  <rect width="200" height="200" fill="white"/>
+  <g transform="translate(100 83) rotate(-32) scale(.43) translate(-240 0)">
+    <use href="#hook"/><use href="#hook" transform="translate(480) scale(-1 1)"/>
+    <use href="#body" fill="url(#coils)"/><use href="#body" fill="url(#steel)"/>
+  </g>
+  <text x="100" y="179" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#16335a">48 mm</text>
+</svg>

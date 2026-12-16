@@ -551,7 +551,7 @@ python run.py --no-ros2
       <p>控制台把 15 个触觉模块映射到左手：5 根手指，每根 3 个模块。<code>2086495</code> 这版里，用 <code>Plot → Hand</code> 认模块、核对位置。<strong>桌面控制台没有改触觉 ID 的界面。</strong></p>
 
 
-      <p><strong>编号规则：所有手指都一样，指尖 0，远节指腹 1，近节指腹 2。</strong></p>
+      <p><strong>每根手指都独立编号：指尖 0、中节指腹 1、近节指腹 2。</strong></p>
 
 
       <div class="docs-table-wrap"><table class="docs-table">
@@ -569,9 +569,9 @@ python run.py --no-ros2
 <td>T</td>
 </tr>
 <tr>
-<td>远节指腹</td>
+<td>中节指腹</td>
 <td style="text-align: right;">1</td>
-<td>D</td>
+<td>M</td>
 </tr>
 <tr>
 <td>近节指腹</td>
@@ -588,7 +588,7 @@ python run.py --no-ros2
       <aside class="docs-note"><p><strong>别当成整只手连号。</strong> 编号是每根手指内部从 0 开始，不是小指 0–2、无名指 3–5 这样往下排。拇指指尖还是 0，不是 12。</p>
 </aside>
 
-      <p>完整的触觉 CSV 里，同一个模块用 <code>finger_name</code> 和 <code>sensor_index</code> 标识。<code>sensor_index</code> 就是上面的编号：0 = 指尖、1 = 远节指腹、2 = 近节指腹。</p>
+      <p>完整的触觉 CSV 里，同一个模块用 <code>finger_name</code> 和 <code>sensor_index</code> 标识。<code>sensor_index</code> 就是上面的编号：0 = 指尖、1 = 中节指腹、2 = 近节指腹。</p>
 
 
       <p>用到的模型：指尖 <code>DP-S2015-Elite PXSR-STDDP03G</code>（52 个测点），指腹 <code>IP-S1610-Elite PXSR-STDIP03B</code>（每个 25 个测点）。</p>
@@ -599,16 +599,13 @@ python run.py --no-ros2
 
       <ol>
 <li>先别开运动，打开 <code>Plot → Hand</code>。用桌面 S3 USB 连接的话，点 <code>S3</code> 的 <code>Connect</code>，确认 <code>Rx age</code> 会更新。</li>
-<li>一次只碰一个模块。从拇指或小指的指尖（编号 0）开始，再碰它的远节指腹（1）和近节指腹（2），然后换下一根手指。
+<li>一次只碰一个模块。从拇指或小指的指尖（编号 0）开始，再碰它的中节指腹（1）和近节指腹（2），然后换下一根手指。
    <strong>应该看到：</strong> 力箭头出现在对应的手指和指节上。有合法 FULL 数据时，还会显示逐点颜色和热力图。</li>
 <li>要留证据，在 <code>Save Data</code> 里勾上 <code>05_tactile_full</code>，在 FULL 数据可用时一个一个重碰。到 CSV 里看对应的 <code>finger_name</code> 和 <code>sensor_index</code> 行的力值有没有变化。summary CSV 给的是每根手指的读数。</li>
 </ol>
 
 
-      <p>（图 18）是掌侧示意图，用它对照位置。</p>
-
-
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-tactile-map.png" width="900" height="590" alt="掌侧逻辑编号示意图。用触摸测试核对对应位置。" loading="lazy" decoding="async"><figcaption>图 18. 掌侧逻辑编号示意图。用触摸测试核对对应位置。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="900" height="590" alt="左手掌侧：每根手指从指尖向掌心依次是指尖 0（T）、中节指腹 1（M）、近节指腹 2（P）。" loading="lazy" decoding="async"><figcaption>图 18. 左手掌侧的触觉模块位置。软件为每个模块分配独立的槽位，但每根手指上的模块编号始终是 0、1、2。</figcaption></figure>
 
       <p><strong>对不上时：</strong></p>
 

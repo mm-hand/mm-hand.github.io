@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="912" viewBox="0 0 720 456" lang="zh-CN">
+  <title>手指回位弹簧：线径 × 外径 × 自然状态下的带钩长度</title>
+  <style>
+    text { font: 17px Arial, "Microsoft YaHei", "PingFang SC", sans-serif; fill: #41556b }
+    .name, .size, .title { font-size: 21px; font-weight: bold; fill: #13283e }
+    .title { font-size: 24px }
+    .size, .length { fill: #155fba }
+    .wire, .od, .length { font-weight: bold; font-size: 18px }
+    .wire { fill: #b12c3c } .od { fill: #007460 }
+    .measure { fill: none; stroke: #155fba; stroke-width: 1.6 }
+    .bracket { fill: none; stroke: #8194a7; stroke-width: 1.4 }
+  </style>
+  <defs>
+    <pattern id="coil" width="6" height="60" patternUnits="userSpaceOnUse" patternTransform="skewX(-5)">
+      <rect width="6" height="60" fill="#30465a"/><rect x="2" width="2" height="60" fill="#a7b7c6"/>
+    </pattern>
+    <path id="shortHook" d="M264.4 179.8A23 23 0 1 1 264.4 152.2Q269 158 276 158"/>
+    <path id="longHook" d="M157.2 356.4A19 19 0 1 1 157.2 333.6Q160 338 166 338"/>
+    <path id="arrow" fill="#155fba" d="M0 0l10 -4v8z"/>
+    <path id="odArrow" fill="#007460" d="M0 0l-4 9h8z"/>
+    <path id="wireArrow" fill="#b12c3c" d="M0 0l-9 -4v3h-23v2h23v3z"/>
+  </defs>
+  <rect width="720" height="456" fill="white"/>
+  <text x="24" y="38" class="title">回位弹簧尺寸</text>
+  <text x="696" y="37" text-anchor="end">线径 × 外径 × 带钩长度</text>
+  <path d="M24 57H696M24 237H696M24 407H696" stroke="#ccd7e2"/>
+
+  <text class="name" x="24" y="89">手指近节弹簧</text>
+  <text class="size" x="696" y="89" text-anchor="end">0.6 × 6 × 28 mm</text>
+  <path class="measure" d="M220 159V111M500 159V111M220 119H321M399 119H500"/>
+  <use href="#arrow" x="220" y="119"/><use href="#arrow" transform="translate(500 119) scale(-1 1)"/>
+  <text class="length" x="360" y="125" text-anchor="middle">28 mm</text>
+  <g stroke="#30465a" stroke-width="6" fill="none" stroke-linecap="round">
+    <use href="#shortHook"/><use href="#shortHook" transform="translate(720 0) scale(-1 1)"/>
+  </g>
+  <rect x="273" y="136" width="174" height="60" rx="5" fill="url(#coil)"/>
+  <text class="wire" x="174" y="160" text-anchor="end">线径</text>
+  <text class="wire" x="174" y="181" text-anchor="end">0.6 mm</text>
+  <use href="#wireArrow" x="218" y="166"/>
+  <path d="M451 136H534M451 196H534M524 136V196" stroke="#007460" fill="none" stroke-width="1.4"/>
+  <use href="#odArrow" x="524" y="136"/><use href="#odArrow" transform="translate(524 196) scale(1 -1)"/>
+  <text class="od" x="545" y="160">外径</text><text class="od" x="545" y="181">6 mm</text>
+  <path class="bracket" d="M273 201V213H311M409 213H447V201"/>
+  <text x="360" y="219" text-anchor="middle">簧身</text>
+
+  <text class="name" x="24" y="269">手指中节弹簧</text>
+  <text class="size" x="696" y="269" text-anchor="end">0.6 × 5 × 48 mm</text>
+  <path class="measure" d="M120 338V293M600 338V293M120 301H321M399 301H600"/>
+  <use href="#arrow" x="120" y="301"/><use href="#arrow" transform="translate(600 301) scale(-1 1)"/>
+  <text class="length" x="360" y="307" text-anchor="middle">48 mm</text>
+  <g stroke="#30465a" stroke-width="6" fill="none" stroke-linecap="round">
+    <use href="#longHook"/><use href="#longHook" transform="translate(720 0) scale(-1 1)"/>
+  </g>
+  <rect x="165" y="320" width="390" height="50" rx="5" fill="url(#coil)"/>
+  <text class="wire" x="77" y="339" text-anchor="end">线径</text>
+  <text class="wire" x="77" y="360" text-anchor="end">0.6 mm</text>
+  <use href="#wireArrow" x="118" y="345"/>
+  <path d="M559 320H634M559 370H634M624 320V370" stroke="#007460" fill="none" stroke-width="1.4"/>
+  <use href="#odArrow" x="624" y="320"/><use href="#odArrow" transform="translate(624 370) scale(1 -1)"/>
+  <text class="od" x="645" y="339">外径</text><text class="od" x="645" y="360">5 mm</text>
+  <path class="bracket" d="M165 375V387H311M409 387H555V375"/>
+  <text x="360" y="393" text-anchor="middle">簧身</text>
+  <text x="360" y="437" text-anchor="middle">带钩长度是弹簧在自然状态下的总长，包含两端挂钩。</text>
+</svg>

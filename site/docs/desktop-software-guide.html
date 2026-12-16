@@ -428,7 +428,7 @@ python run.py --no-ros2
 
       <p>The console maps 15 tactile modules to the left hand: five fingers with three modules each. In revision <code>2086495</code>, use <strong>Plot → Hand</strong> to identify modules and verify their positions. The desktop console has no tactile ID editor.</p>
 
-      <p><strong>The numbering is the same on every finger: tip 0, distal pad 1, proximal pad 2.</strong></p>
+      <p><strong>The numbering is the same on every finger: tip 0, middle pad 1, proximal pad 2.</strong></p>
 
       <div class="docs-table-wrap"><table class="docs-table">
 <thead>
@@ -445,9 +445,9 @@ python run.py --no-ros2
 <td>T</td>
 </tr>
 <tr>
-<td>Distal pad</td>
+<td>Middle pad</td>
 <td>1</td>
-<td>D</td>
+<td>M</td>
 </tr>
 <tr>
 <td>Proximal pad</td>
@@ -460,15 +460,15 @@ python run.py --no-ros2
 
       <aside class="docs-note"><p><strong>The numbers are local to each finger.</strong> They do not run on from finger to finger: the thumb tip is 0, not 12.</p></aside>
 
-      <p>In the full tactile CSV, the same module is identified by <code>finger_name</code> and <code>sensor_index</code>. <code>sensor_index</code> is the number above: 0 = tip, 1 = distal pad, 2 = proximal pad. The configured models are <strong>DP-S2015-Elite PXSR-STDDP03G</strong> for the tip (52 sensing points) and <strong>IP-S1610-Elite PXSR-STDIP03B</strong> for the pads (25 sensing points each).</p>
+      <p>In the full tactile CSV, the same module is identified by <code>finger_name</code> and <code>sensor_index</code>. <code>sensor_index</code> is the number above: 0 = tip, 1 = middle pad, 2 = proximal pad. The configured models are <strong>DP-S2015-Elite PXSR-STDDP03G</strong> for the tip (52 sensing points) and <strong>IP-S1610-Elite PXSR-STDIP03B</strong> for the pads (25 sensing points each).</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-tactile-map.png" width="900" alt="Logical tactile module slots on the palm side of a left hand." height="590" loading="lazy" decoding="async"><figcaption>Figure 18. Logical tactile slots, palm-side schematic. Use the touch test to verify the corresponding locations on your hand.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="900" alt="Left palm. On each finger: tip 0 (T), middle pad 1 (M), proximal pad 2 (P)." height="590" loading="lazy" decoding="async"><figcaption>Figure 18. Tactile modules on the left hand, palm side. The software assigns a separate slot to each module, but the IDs on each finger are always 0, 1 and 2.</figcaption></figure>
 
       <p><strong>Check the feedback</strong></p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.2.'">
 <li>Keep motion disabled and open <strong>Plot → Hand</strong>. If using the desktop S3 USB connection, click <strong>Connect</strong> for S3 and confirm its <code>Rx age</code> updates.</li>
-<li>Lightly touch one module at a time. Start with the thumb or pinky tip (0), then its distal pad (1) and proximal pad (2), then move to the next finger. <strong>Expected:</strong> the responding force arrow appears on the matching finger and segment. With valid <code>FULL</code> data, the display also shows per-point colours and a heatmap.</li>
+<li>Lightly touch one module at a time. Start with the thumb or pinky tip (0), then its middle pad (1) and proximal pad (2), then move to the next finger. <strong>Expected:</strong> the responding force arrow appears on the matching finger and segment. With valid <code>FULL</code> data, the display also shows per-point colours and a heatmap.</li>
 <li>To capture evidence, enable <strong>05_tactile_full</strong> in <strong>Save Data</strong> and repeat one touch at a time while <code>FULL</code> data is available. Check the corresponding <code>finger_name</code> and <code>sensor_index</code> rows for a change in force. The summary CSV provides per-finger readings.</li>
 </ol>
 

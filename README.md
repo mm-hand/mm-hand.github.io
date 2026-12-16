@@ -50,4 +50,4 @@ The [English home](site/index.html) is always the default, regardless of IP or b
 
 **English is the source of truth.** Update the Chinese counterpart when changing an English page. Both editions are hand-maintained HTML.
 
-Tactile modules are numbered per finger on every hand: tip 0, distal pad 1, proximal pad 2. Do not reintroduce a running 0–14 numbering.
+Tactile modules are numbered per finger on every hand: tip 0 (T), middle pad 1 (M), proximal pad 2 (P). Do not use the software's 0–14 slot indices as module IDs.

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 900 590" lang="en">
+  <title>Left hand, palm side: tactile module IDs on each finger</title>
+  <desc>From the tip toward the palm, every finger has a tip sensor (0 T), a middle pad (1 M) and a proximal pad (2 P). The thumb is on the right.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #41556b }
+    .heading, .position, .finger { font-weight: bold; fill: #13283e }
+    .heading { font-size: 29px } .position { font-size: 21px }
+    .finger, .id { text-anchor: middle }
+    .id { font-size: 21px; font-weight: bold; fill: white }
+  </style>
+  <defs>
+    <rect id="sensor" x="-29" y="-22" width="58" height="44" rx="10"/>
+    <g id="tip"><use href="#sensor" fill="#b94c0c"/><text class="id" y="7">0 T</text></g>
+    <g id="middle"><use href="#sensor" fill="#1767b3"/><text class="id" y="7">1 M</text></g>
+    <g id="proximal"><use href="#sensor" fill="#007663"/><text class="id" y="7">2 P</text></g>
+    <g id="finger">
+      <use href="#tip"/>
+      <use href="#middle" y="70"/>
+      <use href="#proximal" y="140"/>
+    </g>
+  </defs>
+  <rect width="900" height="590" fill="white"/>
+  <text class="heading" x="32" y="54">Tactile modules</text>
+  <text x="32" y="84">Left hand · Palm view</text>
+  <path d="M32 108H321M32 419H321" stroke="#c3d0db"/>
+  <text class="position" x="32" y="148">IDs repeat on each finger</text>
+  <use href="#tip" x="61" y="201"/>
+  <text class="position" x="116" y="196">Tip</text>
+  <text x="116" y="220">S2015 · 52 taxels</text>
+  <use href="#middle" x="61" y="284"/>
+  <text class="position" x="116" y="279">Middle pad</text>
+  <text x="116" y="303">S1610 · 25 taxels</text>
+  <use href="#proximal" x="61" y="367"/>
+  <text class="position" x="116" y="362">Proximal pad</text>
+  <text x="116" y="386">S1610 · 25 taxels</text>
+  <text class="position" x="32" y="459">Software slots</text>
+  <text x="32" y="491">Slot = 3 × finger index + ID</text>
+  <text x="32" y="521">Finger index: 0 (pinky) to 4</text>
+  <text x="32" y="546">(thumb), from left to right.</text>
+
+  <path fill="#f0f5fa" stroke="#8395a9" stroke-width="2.5" d="M361 365V184a37 37 0 0 1 74 0v118a5 5 0 0 0 10 0V132a37 37 0 0 1 74 0v140a5 5 0 0 0 10 0V97a37 37 0 0 1 74 0v175a5 5 0 0 0 10 0V127a37 37 0 0 1 74 0v221q0 14 10 4l101 -101a37 37 0 0 1 53 52L722 453Q652 539 583 547H479Q361 543 361 365Z"/>
+  <g class="finger">
+    <text class="finger" x="398" y="128">Pinky</text>
+    <text class="finger" x="482" y="76">Ring</text>
+    <text class="finger" x="566" y="41">Middle</text>
+    <text class="finger" x="650" y="71">Index</text>
+    <text class="finger" x="824" y="221">Thumb</text>
+  </g>
+  <use href="#finger" x="398" y="188"/>
+  <use href="#finger" x="482" y="136"/>
+  <use href="#finger" x="566" y="101"/>
+  <use href="#finger" x="650" y="131"/>
+  <use href="#tip" x="821" y="281"/>
+  <use href="#middle" x="774" y="333"/>
+  <use href="#proximal" x="726" y="385"/>
+</svg>
