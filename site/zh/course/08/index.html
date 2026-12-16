@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="在仿真中运行 HIL-SERL，接管一次 Franka Panda 抓取。">
+  <title>08 · 从交互中学习操作 | 灵巧操作入门 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/08/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/08/">
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">文档</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../projects/">项目</a>
+        <a class="active" aria-current="location" href="../../course/">课程</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-language" href="../../../course/08/" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　灵巧操作入门</a>
+      <span>08　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">选修　/　强化学习　/　45 分钟</div>
+        <h1>从交互中学习操作</h1>
+        <p>机器人抓偏了，人接管几秒钟，怎样才能让它从中学习？</p>
+        <a class="task-link" href="#task"><b>本课任务 ↓</b>在仿真中运行 HIL-SERL，接管一次 Franka Panda 抓取。</a>
+      </div>
+      <figure class="lesson-photo art-11"><img src="../../../assets/images/gesture-09.jpg" width="1280" height="1600" alt="握住扳手" fetchpriority="high"><figcaption>握住扳手 · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
+      <a href="#part-1">一次抓取中的决策</a>
+      <a href="#part-2">算法到底在更新什么？</a>
+      <a href="#part-3">人类接管之后发生什么？</a>
+      <a href="#part-4">预测、规划与真实验证</a>
+      <a href="#flywheel">回到数据飞轮</a>
+      <a href="#task">本课任务</a>
+      <a href="#references">参考资料</a>
+      <a href="../#lessons">← 全部课程</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">08.01　/　基础知识</div>
+        <h2>一次抓取中的决策</h2>
+        <p>Franka Panda 伸向方块、合拢夹爪、提起。每一步，策略 π 根据观测选择动作 a，环境改变状态 s 并返回奖励 r。若给定当前状态和动作就足以描述下一步的分布，可以把它建模为马尔可夫决策过程。</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi mathvariant="double-struck">E</mi><mi>&#x003C0;</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msubsup><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><msup><mi>&#x003B3;</mi><mi>t</mi></msup><msub><mi>r</mi><mi>t</mi></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<p>目标 J 是期望折扣回报。γ 越接近 1，未来的奖励越重要。只在提起方块时给正奖励，前面许多步都没有直接反馈，这使探索和分配功劳变得困难。</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>Q</mi><mi>&#x003C0;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>r</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><msup><mi>Q</mi><mi>&#x003C0;</mi></msup><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><msup><mi>a</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></div>
+<p>动作价值 Q 表示先做 a、随后按策略 π 行动的预期回报。Bellman 方程把它分成即时奖励和下一步价值。若 r 为 0、γ 为 0.9、下一步价值为 0.8，本次估计的目标为 0.72。</p>
+      </section>
+      <section id="part-2">
+        <div class="kicker">08.02　/　基础知识</div>
+        <h2>算法到底在更新什么？</h2>
+        <dl><div><dt>Q-Learning</dt><dd>估计各动作价值，用下一状态的最大估计价值构造目标。离散动作少时可以直接比较。</dd></div>
+<div><dt>策略梯度</dt><dd>直接调整动作概率，提高带来较好回报的动作出现的可能性。</dd></div>
+<div><dt>Actor–Critic</dt><dd>Actor 选动作，Critic 估计价值，为策略更新提供反馈。</dd></div>
+<div><dt>PPO</dt><dd>用裁剪目标限制过大更新的收益，减少新策略突然偏离旧策略的风险。</dd></div>
+<div><dt>SAC</dt><dd>在回报之外奖励策略熵，鼓励探索。可以复用回放缓冲区内过去的交互，适合连续动作。</dd></div>
+</dl>
+      </section>
+      <section id="part-3">
+        <div class="kicker">08.03　/　案例</div>
+        <h2>人类接管之后发生什么？</h2>
+        <figure class="plate paper"><a href="../../../assets/course/hil.png" aria-label="查看原图 · 在 Gym HIL 中，策略或操作者都能提供动作。训练记录必须与环境实际执行的那一个对齐。"><img src="../../../assets/course/hil.png" width="1478" height="1553" alt="在 Gym HIL 中，策略或操作者都能提供动作。训练记录必须与环境实际执行的那一个对齐。" loading="lazy" decoding="async"></a><figcaption>在 Gym HIL 中，策略或操作者都能提供动作。训练记录必须与环境实际执行的那一个对齐。 <span><a href="https://github.com/huggingface/gym-hil">Hugging Face · gym-hil ↗</a> · <a href="../../../assets/course/Apache-2.0.txt">Apache 2.0</a></span></figcaption></figure>
+<dl><div><dt>示范</dt><dd>先录一条成功抓取，给学习器提供接近目标的状态和动作。</dd></div>
+<div><dt>接管</dt><dd>当夹爪偏向方块一侧时，用键盘短暂修正，再把控制权交还策略。分开记录策略提议、实际动作和干预标志。</dd></div>
+<div><dt>回放与更新</dt><dd>Actor 采集状态转移，Learner 从示范和在线经验中采样，更新后把策略权重送回 Actor。用任务成功条件判定抓取，不能把接管本身当作成功。</dd></div>
+</dl>
+<aside class="example"><b>同样的成功率，谁在操作？</b><p>如果十次抓取成功八次，其中五次有人接管，不能把 80% 当作自主成功率。另起一组禁止接管的测试，记录每次是否提起并保持方块。</p></aside>
+      </section>
+      <section id="part-4">
+        <div class="kicker">08.04　/　研究前沿</div>
+        <h2>预测、规划与真实验证</h2>
+        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>s</mi><mo stretchy="false">&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>模型 f 用当前状态和候选动作预测下一状态。无模型强化学习从交互中直接改进价值或策略。基于模型的方法还能比较几种候选动作的预测后果，再决定下一步。预测误差会在长时间推演中累积。</p>
+<p>Sim-to-Real 研究从仿真到真机的迁移。先用实测数据辨识摩擦、质量和时延，再在合理范围内随机化参数。把同一策略在不同物体、初始条件和真实硬件上分别评估，才能找到仿真遗漏的因素。</p>
+      </section>
+      <section id="flywheel">
+        <div class="kicker">08.05　/　研究前沿</div>
+        <h2>回到数据飞轮</h2>
+        <p>如果仿真提起了方块而真机滑落，先查接触记录和执行时序。把实测结果用于校准模型，重新试错和训练，再回到真机复测。沿着“模型改进”路径找出每一步需要保存的证据。</p>
+<div class="flywheel" data-wheel><div class="switches" role="group" aria-label="选择循环"><button type="button" data-loop="all" aria-pressed="true">全图</button><button type="button" data-loop="real" aria-pressed="false">真实世界</button><button type="button" data-loop="sim" aria-pressed="false">仿真学习</button><button type="button" data-loop="update" aria-pressed="false">模型改进</button><button type="button" data-loop="input" aria-pressed="false">示范与硬件</button></div><svg viewBox="0 0 886 584" role="group" aria-label="示范入口与真实、仿真两个相连的学习循环"><defs><marker id="tip-input" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path fill="#b4abff" d="M0 0L14 7L0 14L3.5 7Z"/></marker><marker id="tip-real" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path fill="#6ed0ff" d="M0 0L14 7L0 14L3.5 7Z"/></marker><marker id="tip-sim" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path fill="#c8a4ff" d="M0 0L14 7L0 14L3.5 7Z"/></marker><marker id="tip-update" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path fill="#ffca7c" d="M0 0L14 7L0 14L3.5 7Z"/></marker><marker id="tip-shared" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path fill="#6ef1d6" d="M0 0L14 7L0 14L3.5 7Z"/></marker></defs><g tabindex="0" role="button" data-edge="HT" data-loops="input" data-caption="人类示范 → 动作重定向" data-info="提取人手运动、物体位姿和接触线索" aria-label="人类示范 → 动作重定向 · 提取人手运动、物体位姿和接触线索"><title>人类示范 → 动作重定向 · 提取人手运动、物体位姿和接触线索</title><path class="target" d="M678 46H633"/><path class="flow" d="M678 46H633" stroke="#b4abff" marker-end="url(#tip-input)"/></g><g tabindex="0" role="button" data-edge="TA" data-loops="input" data-caption="动作重定向 → 参考动作" data-info="输出机器人参考轨迹，尚未执行" aria-label="动作重定向 → 参考动作 · 输出机器人参考轨迹，尚未执行"><title>动作重定向 → 参考动作 · 输出机器人参考轨迹，尚未执行</title><path class="target" d="M468 46H423"/><path class="flow" d="M468 46H423" stroke="#b4abff" marker-end="url(#tip-input)"/></g><g tabindex="0" role="button" data-edge="AR" data-loops="input" data-caption="参考动作 → 真机交互" data-info="控制器跟踪参考动作，产生真实交互" aria-label="参考动作 → 真机交互 · 控制器跟踪参考动作，产生真实交互"><title>参考动作 → 真机交互 · 控制器跟踪参考动作，产生真实交互</title><path class="target" d="M308 80Q284 137 161 221"/><path class="flow" d="M308 80Q284 137 161 221" stroke="#b4abff" marker-end="url(#tip-input)"/></g><g tabindex="0" role="button" data-edge="AW" data-loops="input" data-caption="参考动作 → 世界模型与物理仿真" data-info="在仿真器中跟踪参考动作" aria-label="参考动作 → 世界模型与物理仿真 · 在仿真器中跟踪参考动作"><title>参考动作 → 世界模型与物理仿真 · 在仿真器中跟踪参考动作</title><path class="target" d="M371 80C440 136 591 87 717 221"/><path class="flow" d="M371 80C440 136 591 87 717 221" stroke="#b4abff" marker-end="url(#tip-input)"/></g><g tabindex="0" role="button" data-edge="HW" data-loops="input" data-caption="人类示范 → 世界模型与物理仿真" data-info="用人手动作和观测训练交互预测模型" aria-label="人类示范 → 世界模型与物理仿真 · 用人手动作和观测训练交互预测模型"><title>人类示范 → 世界模型与物理仿真 · 用人手动作和观测训练交互预测模型</title><path class="target" d="M758 80V221"/><path class="flow" d="M758 80V221" stroke="#b4abff" marker-end="url(#tip-input)"/></g><g tabindex="0" role="button" data-edge="BR" data-loops="input" data-caption="硬件与控制 → 真机交互" data-info="执行器、传感器和控制器支持真机交互" aria-label="硬件与控制 → 真机交互 · 执行器、传感器和控制器支持真机交互"><title>硬件与控制 → 真机交互 · 执行器、传感器和控制器支持真机交互</title><path class="target" d="M128 80V221"/><path class="flow" d="M128 80V221" stroke="#b4abff" marker-end="url(#tip-input)"/></g><g tabindex="0" role="button" data-edge="RD" data-loops="real update" data-caption="真机交互 → 真实数据" data-info="记录实际状态、动作与结果" aria-label="真机交互 → 真实数据 · 记录实际状态、动作与结果"><title>真机交互 → 真实数据 · 记录实际状态、动作与结果</title><path class="target" d="M89 292C27 343 27 395 89 439"/><path class="flow" d="M89 292C27 343 27 395 89 439" stroke="#6ed0ff" marker-end="url(#tip-real)"/></g><g tabindex="0" role="button" data-edge="DW" data-loops="update" data-caption="真实数据 → 世界模型与物理仿真" data-info="用真实记录训练预测模型或辨识物理参数" aria-label="真实数据 → 世界模型与物理仿真 · 用真实记录训练预测模型或辨识物理参数"><title>真实数据 → 世界模型与物理仿真 · 用真实记录训练预测模型或辨识物理参数</title><path class="target" d="M194 446C291 376 372 401 443 369S604 292 669 281"/><path class="flow" d="M194 446C291 376 372 401 443 369S604 292 669 281" stroke="#ffca7c" marker-end="url(#tip-update)"/></g><g tabindex="0" role="button" data-edge="DL" data-loops="real" data-caption="真实数据 → 策略学习" data-info="用示范、纠错和试错记录更新策略" aria-label="真实数据 → 策略学习 · 用示范、纠错和试错记录更新策略"><title>真实数据 → 策略学习 · 用示范、纠错和试错记录更新策略</title><path class="target" d="M176 514Q270 596 393 536"/><path class="flow" d="M176 514Q270 596 393 536" stroke="#6ed0ff" marker-end="url(#tip-real)"/></g><g tabindex="0" role="button" data-edge="WS" data-loops="sim update" data-caption="世界模型与物理仿真 → 合成数据" data-info="记录仿真或模型产生的交互轨迹" aria-label="世界模型与物理仿真 → 合成数据 · 记录仿真或模型产生的交互轨迹"><title>世界模型与物理仿真 → 合成数据 · 记录仿真或模型产生的交互轨迹</title><path class="target" d="M797 292C859 343 859 395 797 439"/><path class="flow" d="M797 292C859 343 859 395 797 439" stroke="#c8a4ff" marker-end="url(#tip-sim)"/></g><g tabindex="0" role="button" data-edge="SL" data-loops="sim update" data-caption="合成数据 → 策略学习" data-info="筛选合成轨迹并用于训练" aria-label="合成数据 → 策略学习 · 筛选合成轨迹并用于训练"><title>合成数据 → 策略学习 · 筛选合成轨迹并用于训练</title><path class="target" d="M710 514Q616 596 493 536"/><path class="flow" d="M710 514Q616 596 493 536" stroke="#c8a4ff" marker-end="url(#tip-sim)"/></g><path class="bridge" d="M443 385V353"/><g tabindex="0" role="button" data-edge="LP" data-loops="real sim update" data-caption="策略学习 → 机器人策略" data-info="训练输出可执行的策略" aria-label="策略学习 → 机器人策略 · 训练输出可执行的策略"><title>策略学习 → 机器人策略 · 训练输出可执行的策略</title><path class="target" d="M443 462V279"/><path class="flow" d="M443 462V279" stroke="#6ef1d6" marker-end="url(#tip-shared)"/></g><g tabindex="0" role="button" data-edge="PR" data-loops="real update" data-caption="机器人策略 → 真机交互" data-info="控制器在真机执行策略给出的动作" aria-label="机器人策略 → 真机交互 · 控制器在真机执行策略给出的动作"><title>机器人策略 → 真机交互 · 控制器在真机执行策略给出的动作</title><path class="target" d="M392 208Q292 156 193 219"/><path class="flow" d="M392 208Q292 156 193 219" stroke="#6ed0ff" marker-end="url(#tip-real)"/></g><g tabindex="0" role="button" data-edge="PW" data-loops="sim" data-caption="机器人策略 → 世界模型与物理仿真" data-info="用策略动作在仿真中试错" aria-label="机器人策略 → 世界模型与物理仿真 · 用策略动作在仿真中试错"><title>机器人策略 → 世界模型与物理仿真 · 用策略动作在仿真中试错</title><path class="target" d="M494 208Q594 156 693 219"/><path class="flow" d="M494 208Q594 156 693 219" stroke="#c8a4ff" marker-end="url(#tip-sim)"/></g><g tabindex="0" role="button" class="physical" data-point="B" transform="translate(128 46)" aria-label="硬件与控制"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">硬件与控制</text></g><g tabindex="0" role="button" class="human" data-point="A" transform="translate(338 46)" aria-label="参考动作"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">参考动作</text></g><g tabindex="0" role="button" class="human" data-point="T" transform="translate(548 46)" aria-label="动作重定向"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">动作重定向</text></g><g tabindex="0" role="button" class="human" data-point="H" transform="translate(758 46)" aria-label="人类示范"><rect x="-80" y="-34" width="160" height="68" rx="34"/><text y="7">人类示范</text></g><g tabindex="0" role="button" class="physical" data-point="R" transform="translate(134 258)" aria-label="真机交互"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">真机交互</text></g><g tabindex="0" role="button" class="sim" data-point="W" transform="translate(752 258)" aria-label="世界模型与物理仿真"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="-5">世界模型</text><text y="19">与物理仿真</text></g><g tabindex="0" role="button" class="data" data-point="D" transform="translate(134 480)" aria-label="真实数据"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">真实数据</text></g><g tabindex="0" role="button" class="data" data-point="S" transform="translate(752 480)" aria-label="合成数据"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">合成数据</text></g><g tabindex="0" role="button" class="policy" data-point="P" transform="translate(443 242)" aria-label="机器人策略"><rect x="-80" y="-34" width="160" height="68" rx="34"/><text y="7">机器人策略</text></g><g tabindex="0" role="button" class="policy" data-point="L" transform="translate(443 496)" aria-label="策略学习"><rect x="-80" y="-34" width="160" height="68" rx="17"/><text y="7">策略学习</text></g><text class="arc-label" x="253" y="313">真机</text><text class="arc-label" x="620" y="445">仿真</text><text class="arc-label" x="212" y="135">跟踪</text><text class="arc-label" x="570" y="111">跟踪</text><text class="arc-label" x="815" y="145">预测</text><text class="arc-label" x="546" y="360">系统辨识</text><text class="arc-label" x="275" y="523">训练</text><text class="arc-label" x="611" y="523">训练</text></svg><div class="readout" aria-live="polite"><div data-panel="all"><strong>两种数据，一次策略更新</strong><p>点击箭头查看数据从哪里来、到哪里去。点击节点查看相关路径。</p><p>两条回路共享策略学习。外部的示范和硬件可以让系统启动。</p><div class="connections"><span>相关课程</span><a href="../01/">01 · 导论</a><a href="../06/">06 · 遥操作</a><a href="../07/">07 · 模仿学习</a><a href="../08/">08 · 强化学习</a></div></div><div data-panel="real" hidden><strong>真机交互 → 真实数据 → 策略学习 → 策略 → 真机交互</strong><p>记录一次成功或失败，把训练后的策略交还控制器。</p><p>硬件寿命、时间同步与跟踪精度决定可用的实验次数。</p><div class="connections"><span>相关课程</span><a href="../02/">02 · 机械设计</a><a href="../03/">03 · 嵌入式硬件</a><a href="../04/">04 · 嵌入式软件</a><a href="../05/">05 · 机器人控制</a><a href="../07/">07 · 模仿学习</a></div></div><div data-panel="sim" hidden><strong>仿真 → 合成数据 → 策略学习 → 策略 → 仿真</strong><p>让策略在不同物体和摩擦条件下试错，保存有来源标记的合成轨迹。</p><p>接触模型的误差可能让策略学会利用仿真漏洞。</p><div class="connections"><span>相关课程</span><a href="../03/">03 · 嵌入式硬件</a><a href="../05/">05 · 机器人控制</a><a href="../07/">07 · 模仿学习</a><a href="../08/">08 · 强化学习</a></div></div><div data-panel="update" hidden><strong>真机记录 → 模型校准 → 仿真试错 → 策略更新 → 真机复测</strong><p>用实测响应更新预测或辨识物理参数，在仿真中学习，再回到真机验证。</p><p>仅靠同一批训练轨迹难以判断改进，必须保留独立的真实测试。</p><div class="connections"><span>相关课程</span><a href="../04/">04 · 嵌入式软件</a><a href="../05/">05 · 机器人控制</a><a href="../06/">06 · 遥操作</a><a href="../08/">08 · 强化学习</a></div></div><div data-panel="input" hidden><strong>示范和硬件怎样进入飞轮？</strong><p>重定向给出参考动作。人类交互也可以直接监督预测。硬件负责把命令变成可观测的物理结果。</p><p>跨本体接触对齐、传感器覆盖和执行能力限制迁移。</p><div class="connections"><span>相关课程</span><a href="../02/">02 · 机械设计</a><a href="../03/">03 · 嵌入式硬件</a><a href="../04/">04 · 嵌入式软件</a><a href="../06/">06 · 遥操作</a></div></div></div></div>
+      </section>
+      <section id="task">
+        <div class="kicker">08.06　/　实践</div>
+        <h2>本课任务</h2>
+        <p>在有 NVIDIA GPU 的预配置环境中启动 MuJoCo 和 PandaPickCubeKeyboard-v0，录制成功示范。先启动 Learner，再启动 Actor。用键盘纠正一次偏离方块的动作，记录接管区间和策略更新。</p>
+        <h3>如何验证</h3><p>用同一组初始条件独立测试两个检查点，记录无接管成功率、回报和失败原因。</p>
+        <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
+      </section>
+      <section id="references">
+        <div class="kicker">08.07　/　资料</div>
+        <h2>参考资料</h2>
+        <ol class="sources"><li><a href="https://rail.eecs.berkeley.edu/deeprlcourse/"><span>Berkeley CS285 · Deep Reinforcement Learning</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2410.21845"><span>Luo et al. · HIL-SERL</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://huggingface.co/docs/lerobot/hilserl"><span>LeRobot · Train a robot with RL</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://huggingface.co/docs/lerobot/hilserl_sim"><span>LeRobot · Train RL in simulation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2605.00080"><span>World Model for Robot Learning · A Comprehensive Survey</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2606.00113"><span>World Models for Robotic Manipulation · Survey</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="翻页"><a href="../07/">← 07 · 模仿学习</a><a href="../#lessons">课程目录</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="用 Codex 操作 SolidWorks，装配两个指节并导出 URDF。">
+  <title>02 · 从指节到机器人模型 | 灵巧操作入门 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/02/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/02/">
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">文档</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../projects/">项目</a>
+        <a class="active" aria-current="location" href="../../course/">课程</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-language" href="../../../course/02/" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　灵巧操作入门</a>
+      <span>02　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">选修　/　机械设计　/　45 分钟</div>
+        <h1>从指节到机器人模型</h1>
+        <p>两段指骨装在一起，怎样只留下一个可控的转动？</p>
+        <a class="task-link" href="#task"><b>本课任务 ↓</b>用 Codex 操作 SolidWorks，装配两个指节并导出 URDF。</a>
+      </div>
+      <figure class="lesson-photo art-16"><img src="../../../assets/images/modular-hand.png" width="1087" height="1446" alt="MM-Hand 指模组和掌部的分解视图" fetchpriority="high"><figcaption>MM-Hand 指模组和掌部的分解视图 · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
+      <a href="#part-1">让一个关节只做一件事</a>
+      <a href="#part-2">一根绳能产生多大的力矩？</a>
+      <a href="#part-3">从 CAD 装配到 URDF</a>
+      <a href="#part-4">灵巧手的机械设计选择</a>
+      <a href="#task">本课任务</a>
+      <a href="#references">参考资料</a>
+      <a href="../#lessons">← 全部课程</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">02.01　/　基础知识</div>
+        <h2>让一个关节只做一件事</h2>
+        <p>把两段刚性指骨看作连杆。孤立的连杆能沿三轴平移、绕三轴旋转，共六个自由度。运动副限制连杆间的相对运动。理想转动副只保留绕一根轴的旋转，用一个角度 q 描述。</p>
+<p>在 SolidWorks 中，先用同心配合对齐两个轴孔，再用端面定位消除轴向滑动。若同时锁死旋转，手指也就无法弯曲。限制角度配合给出允许范围，拖动装配体检查两端是否干涉。</p>
+<figure class="plate paper"><a href="../../../assets/docs/images/assemble-the-pip-and-mcp-joints-07.png" aria-label="查看原图 · 观察照片里的轴孔和销轴。装配前先找出转轴，再判断哪些表面应当贴合。"><img src="../../../assets/docs/images/assemble-the-pip-and-mcp-joints-07.png" width="1104" height="621" alt="观察照片里的轴孔和销轴。装配前先找出转轴，再判断哪些表面应当贴合。" loading="lazy" decoding="async"></a><figcaption>观察照片里的轴孔和销轴。装配前先找出转轴，再判断哪些表面应当贴合。 <span>MM-Hand</span></figcaption></figure>
+<h3>把设计意图写进参数</h3>
+<p>把指节长度、轴径、壁厚和绳孔偏置命名。修改轴径后，相关孔应一起变化，中心距应保持不变。让 Codex 通过 Python COM API 连接 SolidWorks、选取基准面、创建草图与特征，每步重建后读回尺寸。</p>
+      </section>
+      <section id="part-2">
+        <div class="kicker">02.02　/　基础知识</div>
+        <h2>一根绳能产生多大的力矩？</h2>
+        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>F</mi><mi>r</mi></mrow></math></div>
+<p>F 是绳张力，r 是关节轴到拉力作用线的垂直距离。若拉力为 10 N，力臂为 4 mm，力矩大小是 0.04 N·m。力臂越大，同一张力产生的力矩越大，但同一转角需要收进更多绳子。</p>
+<figure class="plate paper"><a href="../../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" aria-label="查看原图 · 沿着绳路找到关节轴。绳子经过导向点时，拉力的方向也随之改变。"><img src="../../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" width="1104" height="621" alt="沿着绳路找到关节轴。绳子经过导向点时，拉力的方向也随之改变。" loading="lazy" decoding="async"></a><figcaption>沿着绳路找到关节轴。绳子经过导向点时，拉力的方向也随之改变。 <span>MM-Hand</span></figcaption></figure>
+      </section>
+      <section id="part-3">
+        <div class="kicker">02.03　/　案例</div>
+        <h2>从 CAD 装配到 URDF</h2>
+        <h3>在谁的坐标系里？</h3>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mrow /><mrow><mi>B</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub></mrow></math></div>
+<p>把 A 放在掌心，B 放在近节指骨，C 放在指尖。右侧先把 C 中的坐标变换到 B，再由 B 变到 A。齐次变换矩阵把旋转和平移放在一起，乘法顺序决定了平移沿哪组轴发生。</p>
+<figure class="plate paper"><a href="../../../assets/course/frames.webp" aria-label="查看原图 · DexCo 的连杆坐标系。沿红、绿、蓝三轴看各局部坐标系相对掌部 S₀ 如何变化。"><img src="../../../assets/course/frames.webp" width="1027" height="1403" alt="DexCo 的连杆坐标系。沿红、绿、蓝三轴看各局部坐标系相对掌部 S₀ 如何变化。" loading="lazy" decoding="async"></a><figcaption>DexCo 的连杆坐标系。沿红、绿、蓝三轴看各局部坐标系相对掌部 S₀ 如何变化。 <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Zhou et al. (2025) · Fig. 3 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<dl><div><dt>link</dt><dd>刚体。外观网格用于显示，碰撞几何用于计算接触，二者可以不同。</dd></div>
+<div><dt>joint 与 origin</dt><dd>joint 指定父子连杆关系，origin 指定关节零位相对父连杆的位置和姿态。</dd></div>
+<div><dt>axis 与 limit</dt><dd>axis 在关节坐标系中表达转轴。旋转限位用弧度，90° 对应 π/2。平移用米，导出后检查毫米换算。</dd></div>
+</dl>
+      </section>
+      <section id="part-4">
+        <div class="kicker">02.04　/　研究前沿</div>
+        <h2>灵巧手的机械设计选择</h2>
+        <p>选型时先分清三个问题。动力从哪里来？怎样改变速度和力矩？怎样把力送到指尖？同一个部件可以同时影响三者。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">维度</th><th scope="col">常见方案</th><th scope="col">主要取舍</th></tr></thead><tbody><tr><th scope="row">电机</th><td>有刷、无刷、空心杯、无框</td><td>体积、散热与控制难度</td></tr>
+<tr><th scope="row">减速器</th><td>平行轴、行星、谐波、摆线</td><td>减速比、回差、效率与尺寸</td></tr>
+<tr><th scope="row">传动</th><td>腱绳、连杆、齿轮、同步带、丝杠</td><td>刚度、摩擦与布置空间</td></tr>
+<tr><th scope="row">驱动位置</th><td>关节、掌内、前臂或远端</td><td>运动惯量、维护与散热</td></tr>
+<tr><th scope="row">驱动方式</th><td>全驱动、欠驱动、冗余驱动</td><td>独立控制能力、被动适应与预紧</td></tr>
+<tr><th scope="row">柔顺性</th><td>刚性、串联弹性、软体</td><td>定位精度和贴合能力</td></tr>
+</tbody></table></div>
+<p>有刷和无刷描述换向方式。空心杯描述绕组结构，无框描述集成方式，分类可以交叉。行星减速器由多个行星轮分担载荷，谐波减速器靠柔轮变形啮合，摆线机构利用偏心运动产生减速。</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C9;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x02248;</mo><mi>&#x003B7;</mi><mi>N</mi><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math></div>
+<p>减速比 N 为 10，效率 η 为 0.8 时，输出转速是电机转速的十分之一，力矩约为八倍。选更大的减速比还要看速度、反驱能力与回差。</p>
+<figure class="plate"><a href="../../../assets/images/modular-01.png" aria-label="查看原图 · 把执行器移到远端可以减轻手上的运动质量，代价是要管理更长绳路的摩擦与松弛。"><img src="../../../assets/images/modular-01.png" width="1086" height="1448" alt="把执行器移到远端可以减轻手上的运动质量，代价是要管理更长绳路的摩擦与松弛。" loading="lazy" decoding="async"></a><figcaption>把执行器移到远端可以减轻手上的运动质量，代价是要管理更长绳路的摩擦与松弛。 <span>MM-Hand</span></figcaption></figure>
+<aside class="example"><b>看实物时先找电机</b><p>对照文末的实物项目。观察 LEAP Hand 和 Allegro Hand 的手内驱动布局，再沿 Shadow Dexterous Hand、ORCA Hand 与 MM-Hand 的腱路寻找执行器。试着判断更换一根绳和更换一个电机各需拆到哪里。</p></aside>
+      </section>
+      <section id="task">
+        <div class="kicker">02.05　/　实践</div>
+        <h2>本课任务</h2>
+        <p>让 Codex 通过 Python COM API 创建参数化指节，切出轴孔和绳孔。插入第二个指节，同心配合后约束轴向移动，添加 0° 至 90° 的限制角度配合。指定关节坐标系并导出 URDF。</p>
+        <h3>如何验证</h3><p>在查看器里验证零位、正方向和两个端点，确认只剩一个自由度，网格尺寸与 CAD 一致。</p>
+        <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
+      </section>
+      <section id="references">
+        <div class="kicker">02.06　/　资料</div>
+        <h2>参考资料</h2>
+        <ol class="sources"><li><a href="https://doi.org/10.1088/1748-3190/ade7e1"><span>Lin et al. · A comprehensive review of dexterous robotic hands (2025)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.3901/JME.2021.15.001"><span>Cai et al. · 机器人多指灵巧手的研究现状、趋势与挑战 (2021)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-structure"><span>MM-Hand · Mechanical structure</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/"><span>Modern Robotics · Northwestern University</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/ros/solidworks_urdf_exporter"><span>SolidWorks URDF Exporter</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Building-a-Movable-Robot-Model-with-URDF.html"><span>ROS 2 · Building a movable robot model</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://leaphand.com/"><span>LEAP Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.orcahand.com/"><span>ORCA Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.shadowrobot.com/dexterous-hand-series/"><span>Shadow Dexterous Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.allegrohand.com/"><span>Allegro Hand</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="翻页"><a href="../01/">← 01 · 导论</a><a href="../03/">03 · 嵌入式硬件 →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

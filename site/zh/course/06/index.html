@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="求解七轴机械臂逆运动学，将一段人手动作映射到 MM-Hand。">
+  <title>06 · 从人体运动到机器人操作 | 灵巧操作入门 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/06/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/06/">
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">文档</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../projects/">项目</a>
+        <a class="active" aria-current="location" href="../../course/">课程</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-language" href="../../../course/06/" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　灵巧操作入门</a>
+      <span>06　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">选修　/　遥操作　/　45 分钟</div>
+        <h1>从人体运动到机器人操作</h1>
+        <p>手指看起来姿势相同，为什么机器人没能捏住笔？</p>
+        <a class="task-link" href="#task"><b>本课任务 ↓</b>求解七轴机械臂逆运动学，将一段人手动作映射到 MM-Hand。</a>
+      </div>
+      <figure class="lesson-photo art-117"><img src="../../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="720" height="540" alt="摄像头识别手部关键点" fetchpriority="high"><figcaption>摄像头识别手部关键点 · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
+      <a href="#part-1">先选要测的量</a>
+      <a href="#part-2">从末端位姿求关节角</a>
+      <a href="#part-3">七轴机械臂和 21 个手部关键点</a>
+      <a href="#part-4">TopoRetarget 如何保留接触</a>
+      <a href="#task">本课任务</a>
+      <a href="#references">参考资料</a>
+      <a href="../#lessons">← 全部课程</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">06.01　/　基础知识</div>
+        <h2>先选要测的量</h2>
+        <p>遥操作要回答两个问题。手腕要去哪里？手指如何相对手掌运动？只有指尖相对手背的位置，无法唯一确定整条手臂在房间里的位姿。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">设备</th><th scope="col">能看到什么</th><th scope="col">容易出错的地方</th></tr></thead><tbody><tr><th scope="row">电磁手套</th><td>MANUS Metagloves 测指尖相对位姿，WUJI 结合电磁与 IMU</td><td>周围金属和磁场</td></tr>
+<tr><th scope="row">惯性手套</th><td>IMU 测角速度和比力，再估计姿态</td><td>积分漂移与佩戴偏差</td></tr>
+<tr><th scope="row">光学动捕</th><td>多台相机三角定位标记点</td><td>遮挡与标记混淆</td></tr>
+<tr><th scope="row">无标记视觉</th><td>MediaPipe 或 WiLoR 估计人手关键点</td><td>深度、尺度和侧面遮挡</td></tr>
+<tr><th scope="row">VR 控制器</th><td>PICO 或 Quest 给出手持控制器位姿</td><td>控制器与腕部的偏移</td></tr>
+</tbody></table></div>
+<p>比较 MM-Glove、MANUS 或 WUJI 一类手套时，先看具体版本输出的是关键点、关节角还是接触信息。再确认单位、时间戳和参考系。</p>
+<figure class="plate"><a href="../../../assets/docs/desktop-software/teleop-console-overview.png" aria-label="查看原图 · 左侧的人手数据和右侧的机器人预览之间要经过标定与重定向。"><img src="../../../assets/docs/desktop-software/teleop-console-overview.png" width="1708" height="960" alt="左侧的人手数据和右侧的机器人预览之间要经过标定与重定向。" loading="lazy" decoding="async"></a><figcaption>左侧的人手数据和右侧的机器人预览之间要经过标定与重定向。 <span>MM-Hand</span></figcaption></figure>
+      </section>
+      <section id="part-2">
+        <div class="kicker">06.02　/　基础知识</div>
+        <h2>从末端位姿求关节角</h2>
+        <p>外参标定求的是追踪坐标系到机器人基座的刚体变换。让控制器沿一个已知方向移动 10 cm，先验证机器人中的方向和距离。正运动学从关节角求末端位姿，逆运动学（IK）则寻找能到达目标的关节角。</p>
+<h3>解析法与数值法</h3>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mi>arccos</mi><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x02212;</mo><msubsup><mi>l</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub></mrow></mfrac></mrow></math></div>
+<p>平面二连杆长度为 l₁ 和 l₂，末端目标是 (x, y)。余弦定理给出两种肘部构型。当目标距离大于两杆之和，反余弦的输入超过 1，说明目标不可达。</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>q</mi><mo>&#x0003D;</mo><msup><mi>J</mi><mi>T</mi></msup><mo stretchy="false">&#x00028;</mo><mi>J</mi><msup><mi>J</mi><mi>T</mi></msup><mo>&#x0002B;</mo><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mi>I</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>&#x00394;</mi><mi>x</mi></mrow></math></div>
+<p>阻尼最小二乘法把末端误差 Δx 换成一小步关节修正 Δq，更新姿态后重算 J。手臂伸直时，某些方向很难再移动，称为奇异位形。增加阻尼 λ 可以限制过大的关节步长，代价是残余误差。</p>
+      </section>
+      <section id="part-3">
+        <div class="kicker">06.03　/　案例</div>
+        <h2>七轴机械臂和 21 个手部关键点</h2>
+        <p>Nero 用七个关节完成六维位姿任务，通常还多一个自由度。工程先将法兰目标换到第七连杆坐标系，搜索冗余臂角确定肘部位置，几何求解前四轴，再分解剩余腕部姿态得到后三轴。剔除越界解，按连续性、位姿误差与限位余量选解。</p>
+<figure class="plate paper"><a href="../../../assets/docs/desktop-software/arm-main-ui.png" aria-label="查看原图 · 比较两侧机械臂的姿态。固定腕部目标，肘部仍可能有多种位置。"><img src="../../../assets/docs/desktop-software/arm-main-ui.png" width="1600" height="1200" alt="比较两侧机械臂的姿态。固定腕部目标，肘部仍可能有多种位置。" loading="lazy" decoding="async"></a><figcaption>比较两侧机械臂的姿态。固定腕部目标，肘部仍可能有多种位置。 <span>MM-Hand</span></figcaption></figure>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>q</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi></mrow><msub><mo>min</mo><mrow><msub><mi>q</mi><mrow><mo>min</mo></mrow></msub><mo>&#x02264;</mo><mi>q</mi><mo>&#x02264;</mo><msub><mi>q</mi><mrow><mo>max</mo></mrow></msub></mrow></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mo>&#x02016;</mo><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>y</mi><mi>k</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<p>在 MM-Hand 中，y 是从人手提取的特征，f 是机器人正运动学得到的对应量。用 SLSQP 在关节范围内匹配指尖向量、拇指弯曲与指腹方向。改变权重 w 会改变特征间的取舍。</p>
+<p>GeoRT 用可微的运动保持、工作空间覆盖、捏合和碰撞代价训练网络。训练后，输入人手关键点即可前向计算映射，适合低延迟遥操作。</p>
+      </section>
+      <section id="part-4">
+        <div class="kicker">06.04　/　研究前沿</div>
+        <h2>TopoRetarget 如何保留接触</h2>
+        <p>转笔时，人和机器人的手指长度不同。只对齐骨骼方向，拇指可能悬在笔外。TopoRetarget 把手部关键点和物体表面采样点连成稀疏交互图，比较每个点与附近节点的相对关系。</p>
+<figure class="plate paper"><a href="../../../assets/course/toporetarget.png" aria-label="查看原图 · 从左至右看初始方向对齐、交互网格和优化后的手物关系。"><img src="../../../assets/course/toporetarget.png" width="3711" height="1424" alt="从左至右看初始方向对齐、交互网格和优化后的手物关系。" loading="lazy" decoding="async"></a><figcaption>从左至右看初始方向对齐、交互网格和优化后的手物关系。 <span><a href="https://github.com/wuji-technology/toporetarget#method">Wuji Technology · TopoRetarget ↗</a> · <a href="../../../assets/course/MIT-Wuji.txt">MIT</a></span></figcaption></figure>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B4;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mi>i</mi></msub><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02208;</mo><mi mathvariant="script">N</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>j</mi></msub></mrow></math></div>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>min</mo><mi>q</mi></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mrow><mi>r</mi><mi>o</mi><mi>b</mi><mi>o</mi><mi>t</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mrow><mi>h</mi><mi>u</mi><mi>m</mi><mi>a</mi><mi>n</mi></mrow></msubsup><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<p>简化式中，δ 是点 v 与距离加权邻域中心的偏移。实际求解还要兼顾方向一致性、关节限制和防穿透。对照文末转笔和方块重定位演示，看指尖何时靠近、何时离开。参考动作还需要跟踪控制与真实执行验证。</p>
+<a class="source-link" href="https://toporetarget2026.github.io/TopoRetarget/">观看 Wuji Hand 真机转笔与方块重定位 ↗</a>
+      </section>
+      <section id="task">
+        <div class="kicker">06.05　/　实践</div>
+        <h2>本课任务</h2>
+        <p>在仿真中改变 Nero 的末端目标，用正运动学回算位姿。对同一段人手关键点分别提高指尖向量和指腹方向的权重，比较 MM-Hand 的捏合动作。</p>
+        <h3>如何验证</h3><p>记录末端位置误差、捏合间隙和每帧耗时，挑出一帧解释手指姿态与接触的差别。</p>
+        <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
+      </section>
+      <section id="references">
+        <div class="kicker">06.06　/　资料</div>
+        <h2>参考资料</h2>
+        <ol class="sources"><li><a href="https://github.com/mm-hand/mmhand-agilex-control"><span>MM-Hand · AgileX Nero control</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-teleop"><span>MM-Hand · Teleoperation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://zhaohengyin.github.io/geort/"><span>GeoRT · Geometric Retargeting</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2606.16272"><span>TopoRetarget · Paper</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://toporetarget2026.github.io/TopoRetarget/"><span>TopoRetarget · Pen spin and cube reorientation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/wuji-technology/toporetarget"><span>TopoRetarget · Code</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.manus-meta.com/blog/emf-hand-tracking-technology-in-manus-metagloves"><span>MANUS · Electromagnetic tracking</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.wuji.tech/"><span>WUJI Glove</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/"><span>Modern Robotics · Kinematics</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="翻页"><a href="../05/">← 05 · 机器人控制</a><a href="../07/">07 · 模仿学习 →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="用 Codex 和 KiCad 设计磁编码器板，核对嘉立创下单预览。">
+  <title>03 · 从磁编码器到触觉感知 | 灵巧操作入门 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/03/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/03/">
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">文档</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../projects/">项目</a>
+        <a class="active" aria-current="location" href="../../course/">课程</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-language" href="../../../course/03/" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　灵巧操作入门</a>
+      <span>03　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">选修　/　嵌入式硬件　/　45 分钟</div>
+        <h1>从磁编码器到触觉感知</h1>
+        <p>芯片能分辨 0.022°，装好之后也一定测得这么准吗？</p>
+        <a class="task-link" href="#task"><b>本课任务 ↓</b>用 Codex 和 KiCad 设计磁编码器板，核对嘉立创下单预览。</a>
+      </div>
+      <figure class="lesson-photo art-kicad"><img src="../../../assets/course/kicad.png" width="669" height="484" alt="KiCad 教材中的 ColdFire 电路板布线" fetchpriority="high"><figcaption>KiCad 教材中的 ColdFire 电路板布线 · <a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">KiCad 10 · Getting Started ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
+      <a href="#part-1">一个数字怎样代表角度？</a>
+      <a href="#part-2">从原理图到一块可装配的板</a>
+      <a href="#part-3">电子皮肤怎样感觉到滑动？</a>
+      <a href="#task">本课任务</a>
+      <a href="#references">参考资料</a>
+      <a href="../#lessons">← 全部课程</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">03.01　/　基础知识</div>
+        <h2>一个数字怎样代表角度？</h2>
+        <p>电压是两个节点之间的电势差，电流是单位时间流过的电荷。电阻限制电流，电容暂存电荷。芯片快速切换时，靠近供电引脚的去耦电容能就地提供瞬时电流，缩小电流回路。</p>
+<p>数字输入用电压阈值判断 0 和 1。把两个标着 SPI 的端口接起来之前，先查供电、逻辑电平和共地。接错电压可能损坏输入，错误的时钟边沿则会读错数据。</p>
+<p>磁铁随关节旋转，固定在板上的磁编码器测量磁场方向。绝对编码器上电即可报告一圈内的位置。把一圈分成 14 位的离散编码，单个计数对应的角度为</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>360</mn><mo>&#x02218;</mo></msup></mrow><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>&#x02248;</mo><msup><mn>0.022</mn><mo>&#x02218;</mo></msup></mrow></math></div>
+<dl><div><dt>分辨率</dt><dd>相邻两个数字码的间隔。</dd></div>
+<div><dt>准确度</dt><dd>与参考角度有多接近。磁铁偏心可能让读数始终偏离真值。</dd></div>
+<div><dt>重复性与噪声</dt><dd>多次回到同一位置看读数分散程度。固定不动时的波动反映噪声，取平均难以消除系统性偏差。</dd></div>
+</dl>
+<figure class="plate paper"><a href="../../../assets/docs/images/install-the-encoders-01.png" aria-label="查看原图 · 指内编码器之间的柔性电路要随关节弯曲。核对接点面和弯曲空间，再检查芯片中心、磁铁中心和旋转轴。"><img src="../../../assets/docs/images/install-the-encoders-01.png" width="1104" height="621" alt="指内编码器之间的柔性电路要随关节弯曲。核对接点面和弯曲空间，再检查芯片中心、磁铁中心和旋转轴。" loading="lazy" decoding="async"></a><figcaption>指内编码器之间的柔性电路要随关节弯曲。核对接点面和弯曲空间，再检查芯片中心、磁铁中心和旋转轴。 <span>MM-Hand</span></figcaption></figure>
+      </section>
+      <section id="part-2">
+        <div class="kicker">03.02　/　案例</div>
+        <h2>从原理图到一块可装配的板</h2>
+        <p>原理图记录电气连接，封装把引脚映射到真实焊盘，布局布线决定板上器件和铜箔的位置。ERC 检查电气规则，DRC 检查几何与制造约束。两者都无法发现你对着连接器背面读反了针脚。</p>
+<figure class="plate"><a href="../../../assets/course/kicad.png" aria-label="查看原图 · 顺着铜线从焊盘走到过孔，再找相邻参考层上的回流路径。示例来自 KiCad 教材。"><img src="../../../assets/course/kicad.png" width="669" height="484" alt="顺着铜线从焊盘走到过孔，再找相邻参考层上的回流路径。示例来自 KiCad 教材。" loading="lazy" decoding="async"></a><figcaption>顺着铜线从焊盘走到过孔，再找相邻参考层上的回流路径。示例来自 KiCad 教材。 <span><a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">KiCad 10 · Getting Started ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span></figcaption></figure>
+<p>电源完整性关注负载跳变时芯片脚上的电压。信号完整性关注接收端能否在正确时刻识别电平。让 SPI 时钟下方保持连续参考面，避免回流绕路。</p>
+<p>MM-Hand 的 encoder1 有两颗 AS5047P。沿 U1 和 U4 核对片选、方向和安装孔。Gerber 与钻孔决定裸板形状，BOM 列出贴装物料，CPL 给出坐标、板面和旋转角。客供件应单独核对，避免被重复采购或漏贴。</p>
+<div class="checklist"><div class="checkhead"><strong>PCB 检查清单</strong><output>0 / 35</output></div><p class="small">展开各组逐项复核。勾选仅用于当前页面。</p><details><summary>01　原理图 (8)</summary><label><input type="checkbox">ERC 错误已解决，警告逐条复核</label>
+<label><input type="checkbox">供电、电平、上下电时序与反灌风险已核对</label>
+<label><input type="checkbox">型号、阻容值、额定功率和耐压有足够裕量</label>
+<label><input type="checkbox">芯片每个引脚已对照数据手册</label>
+<label><input type="checkbox">接口针序、方向和极性与对端匹配</label>
+<label><input type="checkbox">上下拉、终端、滤波、去耦和保护符合参考设计</label>
+<label><input type="checkbox">已估算峰值电流、发热和供电预算</label>
+<label><input type="checkbox">通信与调试接口可达且符合协议</label>
+</details><details><summary>02　封装与三维模型 (8)</summary><label><input type="checkbox">封装后缀与 BOM 料号一致</label>
+<label><input type="checkbox">焊盘编号逐一匹配实际引脚</label>
+<label><input type="checkbox">焊盘尺寸、间距和阻焊符合推荐图</label>
+<label><input type="checkbox">封装符合工厂制造和贴装能力</label>
+<label><input type="checkbox">模型尺寸、旋转和偏移已核实</label>
+<label><input type="checkbox">连接器接触面、插入方向和锁扣余量正确</label>
+<label><input type="checkbox">Pin 1 和极性与装配方向一致</label>
+<label><input type="checkbox">器件高度及外壳间隙通过装配检查</label>
+</details><details><summary>03　PCB 布局 (6)</summary><label><input type="checkbox">连接器插拔不被遮挡，开口对齐</label>
+<label><input type="checkbox">端子极性和防呆方向可辨</label>
+<label><input type="checkbox">晶振靠近芯片，下方避开干扰</label>
+<label><input type="checkbox">散热路径、裸露焊盘和热敏器件位置合理</label>
+<label><input type="checkbox">屏蔽罩和高密度封装周边可返修</label>
+<label><input type="checkbox">装入结构后无碰撞，磁铁与传感器同轴</label>
+</details><details><summary>04　布线与电气规则 (7)</summary><label><input type="checkbox">DRC 已按板厂线宽、间距和钻孔规则配置</label>
+<label><input type="checkbox">差分对间距和长度符合接口要求</label>
+<label><input type="checkbox">高速走线参考面与回流连续</label>
+<label><input type="checkbox">去耦靠近供电引脚，回路紧凑</label>
+<label><input type="checkbox">大电流走线按铜厚与温升核算</label>
+<label><input type="checkbox">电源平面无意外窄颈</label>
+<label><input type="checkbox">敏感信号远离时钟和开关节点</label>
+</details><details><summary>05　制造与装配 (6)</summary><label><input type="checkbox">丝印位号、Pin 1 和极性清晰</label>
+<label><input type="checkbox">测试点可接触，间距适合探针</label>
+<label><input type="checkbox">检查测试点与散热焊盘的阻焊开窗</label>
+<label><input type="checkbox">拼板和分板方案符合工厂要求</label>
+<label><input type="checkbox">贴片预览逐位核对 BOM、CPL、板面、极性与客供件</label>
+<label><input type="checkbox">用独立查看器检查同版 Gerber、板框、层与钻孔</label>
+</details></div>
+      </section>
+      <section id="part-3">
+        <div class="kicker">03.03　/　研究前沿</div>
+        <h2>电子皮肤怎样感觉到滑动？</h2>
+        <figure class="plate"><a href="../../../assets/images/gesture-07.jpg" aria-label="查看原图 · 看指腹与果皮的接触区。法向力压向表面，切向力沿表面作用，两者对防滑都很重要。"><img src="../../../assets/images/gesture-07.jpg" width="1280" height="1601" alt="看指腹与果皮的接触区。法向力压向表面，切向力沿表面作用，两者对防滑都很重要。" loading="lazy" decoding="async"></a><figcaption>看指腹与果皮的接触区。法向力压向表面，切向力沿表面作用，两者对防滑都很重要。 <span>MM-Hand</span></figcaption></figure>
+<p>一次触摸可以改变材料的电阻、电极间距、局部磁场或光路。传感器首先测到这些变化，再借助标定估计力或形变。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">技术</th><th scope="col">直接测量</th><th scope="col">特点与限制</th></tr></thead><tbody><tr><th scope="row">压阻</th><td>形变改变导电网络的电阻</td><td>低成本，注意迟滞和漂移</td></tr>
+<tr><th scope="row">电容</th><td>极板间距或重叠面积变化</td><td>灵敏，需控制寄生电容</td></tr>
+<tr><th scope="row">磁式</th><td>霍尔元件测弹性磁体位移引起的磁场变化</td><td>可估多轴力，需抑制外磁场</td></tr>
+<tr><th scope="row">电感</th><td>导体位移改变线圈电感或涡流</td><td>内部位移可非接触测量</td></tr>
+<tr><th scope="row">压电</th><td>动态应力产生电荷</td><td>擅长振动与滑移，静态信号会衰减</td></tr>
+<tr><th scope="row">视触觉</th><td>相机追踪膜表面的形变</td><td>空间细节丰富，数据量大</td></tr>
+<tr><th scope="row">光纤</th><td>弯曲或应变改变光强、相位或波长</td><td>可用于强电磁干扰环境</td></tr>
+</tbody></table></div>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>&#x003C1;</mi><mfrac><mrow><mi>L</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B5;</mi><mi>A</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi mathvariant="bold">B</mi><mo>&#x0003D;</mo><mi mathvariant="bold">B</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>第一式中 ρ 是电阻率，L 是导电路径长度，A 是截面积。第二式中的 A 改指极板重叠面积，ε 是介电常数，d 是间距。第三式表示磁场随位置变化，要从磁场推回力还需要材料的形变模型。</p>
+<p>一个触觉单元称为 taxel。16 × 16 阵列若以 100 Hz 扫描，每秒就有 25,600 个单元读数。行列复用节省布线，也可能引入串扰。用已知位置逐点加载，检查邻点响应、标定误差和反复弯折后的漂移。</p>
+      </section>
+      <section id="task">
+        <div class="kicker">03.04　/　实践</div>
+        <h2>本课任务</h2>
+        <p>安装并配置 JLCPCB Tools。让 Codex 按立创料号用 easyeda2kicad 导入项目库，参考 encoder1 连接原理图、关联封装、布局布线并铺铜。用 KiCad CLI 复核 ERC 和 DRC，导出 Gerber、钻孔、BOM 和 CPL。</p>
+        <h3>如何验证</h3><p>以同一版文件完成嘉立创预览，标出磁铁中心、Pin 1 和客供件。练习到确认预览为止，无需付款。</p>
+        <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
+      </section>
+      <section id="references">
+        <div class="kicker">03.05　/　资料</div>
+        <h2>参考资料</h2>
+        <ol class="sources"><li><a href="https://github.com/mm-hand/mmhand-electronics"><span>MM-Hand · Electronics</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html"><span>Getting Started in KiCad 10</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/Bouni/kicad-jlcpcb-tools"><span>Bouni · KiCad JLCPCB Tools</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/uPesy/easyeda2kicad.py"><span>easyeda2kicad</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.gelsight.com/"><span>GelSight</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://digit.ml/"><span>DIGIT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.1038/s42256-024-00904-9"><span>Yan et al. · Nature Machine Intelligence (2024)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://jlcpcb.com/capabilities/pcb-capabilities"><span>JLCPCB · Manufacturing capabilities</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="翻页"><a href="../02/">← 02 · 机械设计</a><a href="../04/">04 · 嵌入式软件 →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

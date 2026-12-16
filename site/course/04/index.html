@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Run two FreeRTOS tasks on an ESP32 and measure sample age.">
+  <title>04 · Sensing in real time | Introduction to Dexterous Manipulation | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/04/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/04/">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">Docs</a>
+        <a href="../../order.html">Order</a>
+        <a href="../../projects/">Projects</a>
+        <a class="active" aria-current="location" href="../../course/">Course</a>
+        <a href="../../team.html">Team</a>
+        <a class="nav-language" href="../../zh/course/04/" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　Introduction to Dexterous Manipulation</a>
+      <span>04　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">Elective　/　Embedded software　/　45 min</div>
+        <h1>Sensing in real time</h1>
+        <p>Why might two samples produce just one message at the controller?</p>
+        <a class="task-link" href="#task"><b>Your task ↓</b>Run two FreeRTOS tasks on an ESP32 and measure sample age.</a>
+      </div>
+      <figure class="lesson-photo art-5"><img src="../../assets/images/gesture-03.jpg" width="1754" height="2193" alt="Palm electronics" fetchpriority="high"><figcaption>Palm electronics · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="Lesson contents"><b>On this page</b>
+      <a href="#part-1">From pins to tasks</a>
+      <a href="#part-2">Choosing a bus</a>
+      <a href="#part-3">How the palm S3 splits the work</a>
+      <a href="#part-4">Estimating state across sensors</a>
+      <a href="#task">Your task</a>
+      <a href="#references">References</a>
+      <a href="../#lessons">← All lessons</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">04.01　/　Fundamentals</div>
+        <h2>From pins to tasks</h2>
+        <p>A microcontroller (MCU) combines a processor, memory and peripherals. GPIO reads or drives digital levels. An ADC converts a voltage to a number. PWM changes the duty cycle of a pulse train to vary its average drive. Check pin voltage and current limits first.</p>
+<p>Install Espressif’s ESP32 board package in Arduino IDE and select the matching S3 board and port. Compilation turns a sketch and libraries into firmware. Flashing writes it to non-volatile memory. After reset, setup() initialises the application and loop() repeats.</p>
+<p>Arduino-ESP32 includes the FreeRTOS scheduler. Separate periodic acquisition from potentially blocking logs so the sampler does not wait for every serial line.</p>
+<dl><div><dt>Task</dt><dd>The scheduler selects runnable work. While one task is blocked on a message, another can run.</dd></div>
+<div><dt>Queue</dt><dd>Transfers fixed-size items by value. The reader receives a copy. When full, decide whether to wait, drop or overwrite.</dd></div>
+<div><dt>Semaphores and notifications</dt><dd>A semaphore tracks resource availability or events. A direct notification can signal a specific task, for example to request zeroing.</dd></div>
+</dl>
+<figure class="plate paper"><a href="../../assets/course/queue.png" aria-label="Open full image · Read the head and tail of this ordinary FIFO. Notice how earlier values wait ahead of newer ones."><img src="../../assets/course/queue.png" width="721" height="923" alt="Read the head and tail of this ordinary FIFO. Notice how earlier values wait ahead of newer ones." loading="lazy" decoding="async"></a><figcaption>Read the head and tail of this ordinary FIFO. Notice how earlier values wait ahead of newer ones. <span><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch05.md">FreeRTOS Kernel Book · Fig. 5.1 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+      </section>
+      <section id="part-2">
+        <div class="kicker">04.02　/　Fundamentals</div>
+        <h2>Choosing a bus</h2>
+        <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Bus</th><th scope="col">How it is shared</th><th scope="col">Check first</th></tr></thead><tbody><tr><th scope="row">I²C</th><td>Shared SDA and SCL, devices addressed by number</td><td>Pull-ups, capacitance and address conflicts on slow peripherals</td></tr>
+<tr><th scope="row">SPI</th><td>Common clock and data, chip select per device</td><td>Clock mode and select timing for encoders and ADCs</td></tr>
+<tr><th scope="row">CAN</th><td>Nodes arbitrate by message identifier on a differential bus</td><td>Transceiver, termination at both ends and bus load</td></tr>
+</tbody></table></div>
+      </section>
+      <section id="part-3">
+        <div class="kicker">04.03　/　Case study</div>
+        <h2>How the palm S3 splits the work</h2>
+        <dl><div><dt>EncTask</dt><dd>Samples 21 encoder channels on a nominal 2 ms period and writes a one-slot snapshot with xQueueOverwrite.</dd></div>
+<div><dt>CanTask</dt><dd>Attempts to take the latest snapshot every 4 ms and send it to the P4 over CAN. It also receives commands and notifies the tactile task of zeroing requests.</dd></div>
+<div><dt>TacTask</dt><dd>When enabled, scans tactile modules, handles zeroing notifications and reports summaries and results.</dd></div>
+</dl>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math></div>
+<p>Suppose writes finish at 0, 2 and 4 ms, with the first read at 5 ms. The overwrite queue delivers the 4 ms sample, just 1 ms old. A FIFO delivers the 0 ms sample, now 5 ms old. Use a separate recorder if every sample matters.</p>
+      </section>
+      <section id="part-4">
+        <div class="kicker">04.04　/　Research frontier</div>
+        <h2>Estimating state across sensors</h2>
+        <figure class="plate paper"><a href="../../assets/docs/desktop-software/core-tactile-map.png" aria-label="Open full image · A tactile map groups measurements by location on the hand. Check when each module was sampled before comparing neighbouring regions."><img src="../../assets/docs/desktop-software/core-tactile-map.png" width="1800" height="1180" alt="A tactile map groups measurements by location on the hand. Check when each module was sampled before comparing neighbouring regions." loading="lazy" decoding="async"></a><figcaption>A tactile map groups measurements by location on the hand. Check when each module was sampled before comparing neighbouring regions. <span>MM-Hand</span></figcaption></figure>
+<p>Encoders measure joint pose, touch senses local contact, vision estimates object motion and an IMU measures angular rate and specific force. Calibrate frames and clocks, then match observations by sampling time. Pairing by arrival time can assign a delayed image of slip to the wrong action.</p>
+<figure class="plate paper"><a href="../../assets/course/vision.webp" aria-label="Open full image · Vision-guided assembly. Compare the camera view, the estimated object pose and the final insertion."><img src="../../assets/course/vision.webp" width="1244" height="1303" alt="Vision-guided assembly. Compare the camera view, the estimated object pose and the final insertion." loading="lazy" decoding="async"></a><figcaption>Vision-guided assembly. Compare the camera view, the estimated object pose and the final insertion. <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Morgan et al. (2021) · Fig. 10 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+      </section>
+      <section id="task">
+        <div class="kicker">04.05　/　Hands-on</div>
+        <h2>Your task</h2>
+        <p>In Arduino, create a producer and consumer on an ESP32-S3. Write a simulated angle with sequence number and timestamp every 2 ms. Read one every 4 ms. Compare a FIFO with a one-slot overwrite queue. Buffer results before printing at a lower rate.</p>
+        <h3>What to show</h3><p>Use ten records to explain gaps in sequence numbers and compute the maximum sample age for each queue.</p>
+        <div class="coming"><b>Coming soon</b>　Walkthrough, screenshots and example files</div>
+      </section>
+      <section id="references">
+        <div class="kicker">04.06　/　Sources</div>
+        <h2>References</h2>
+        <ol class="sources"><li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/"><span>Arduino core for ESP32</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book"><span>Mastering the FreeRTOS Real Time Kernel</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-core-software"><span>MM-Hand · Core Software</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-core-software/tree/main/ESP32-S3/src/tasks"><span>MM-Hand · ESP32-S3 tasks</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://manipulation.csail.mit.edu/pose.html"><span>MIT · Geometric pose estimation</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="Lesson navigation"><a href="../03/">← 03 · Embedded hardware</a><a href="../05/">05 · Robot control →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

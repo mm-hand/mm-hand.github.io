@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="用 LeRobot 的 PushT 数据训练小网络，再运行预训练策略。">
+  <title>07 · 从示范中学习操作 | 灵巧操作入门 | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/07/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/07/">
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../../assets/css/course.css?v=1">
+  <script src="../../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="主导航">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/"><img class="site-logo-image" src="../../../assets/images/slai-logo-zh-white.svg" width="174" height="42" alt="深圳河套学院"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">文档</a>
+        <a href="../../order.html">订购</a>
+        <a href="../../projects/">项目</a>
+        <a class="active" aria-current="location" href="../../course/">课程</a>
+        <a href="../../team.html">团队</a>
+        <a class="nav-language" href="../../../course/07/" hreflang="en" lang="en" data-lang-switch>English</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　灵巧操作入门</a>
+      <span>07　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">选修　/　模仿学习　/　45 分钟</div>
+        <h1>从示范中学习操作</h1>
+        <p>预测动作的误差更小，机器人就更容易推到目标吗？</p>
+        <a class="task-link" href="#task"><b>本课任务 ↓</b>用 LeRobot 的 PushT 数据训练小网络，再运行预训练策略。</a>
+      </div>
+      <figure class="lesson-photo art-121"><img src="../../../assets/projects/grip.webp" width="1200" height="960" alt="MM-Hand 在仿真中抓取圆柱" fetchpriority="high"><figcaption>MM-Hand 在仿真中抓取圆柱 · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="本页目录"><b>本页目录</b>
+      <a href="#part-1">把一次示范拆成样本</a>
+      <a href="#part-2">从误差到参数更新</a>
+      <a href="#part-3">PushT 的两种成绩</a>
+      <a href="#part-4">从行为克隆到世界动作模型</a>
+      <a href="#task">本课任务</a>
+      <a href="#references">参考资料</a>
+      <a href="../#lessons">← 全部课程</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">07.01　/　基础知识</div>
+        <h2>把一次示范拆成样本</h2>
+        <p>PushT 中，机器人用一个推杆把 T 形物体移到目标区域。一次从重置到结束的过程是一个 episode。每一帧都有观测 o，例如图像与推杆位置，以及专家从这里发出的动作 a。模型的任务是根据观测预测动作。</p>
+<figure class="plate"><a href="../../../assets/projects/approach.webp" aria-label="查看原图 · 这组 MM-Hand 仿真图展示抓取时序。接近圆柱时的观测和之后合拢的动作要按时间配对。"><img src="../../../assets/projects/approach.webp" width="664" height="577" alt="这组 MM-Hand 仿真图展示抓取时序。接近圆柱时的观测和之后合拢的动作要按时间配对。" loading="lazy" decoding="async"></a><figcaption>这组 MM-Hand 仿真图展示抓取时序。接近圆柱时的观测和之后合拢的动作要按时间配对。 <span>MM-Hand</span></figcaption></figure>
+<h3>网络怎样计算动作？</h3>
+<p>Tensor 是带形状和数据类型的多维数组。把 32 个样本的 d 个特征堆起来，输入形状就是 32 × d。第一层权重 W₁ 和偏置 b₁ 混合特征，ReLU 把负值置零，再由第二层输出动作。</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mi>W</mi><mn>2</mn></msub><mo>ReLU</mo><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></div>
+<p>只有推杆坐标时，同一个位置可能对应两种完全不同的物体朝向。加入图像或物体特征，模型才有机会区分这两种情况。</p>
+      </section>
+      <section id="part-2">
+        <div class="kicker">07.02　/　基础知识</div>
+        <h2>从误差到参数更新</h2>
+        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="script">L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msub><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02190;</mo><mi>&#x003B8;</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mo>&#x02207;</mo><mi>&#x003B8;</mi></msub><mi mathvariant="script">L</mi></mrow></math></div>
+<p>前向传播得到预测，损失函数比较 N 个预测与专家动作。反向传播用链式法则算出每个参数 θ 对损失的梯度。优化器才真正更新参数，η 是学习率。</p>
+<figure class="plate paper"><a href="../../../assets/course/graph.svg" aria-label="查看原图 · 沿箭头读前向数值，反向跟踪梯度。图中的红色数字标出局部变化如何影响最终损失。"><img src="../../../assets/course/graph.svg" width="712" height="288" alt="沿箭头读前向数值，反向跟踪梯度。图中的红色数字标出局部变化如何影响最终损失。" loading="lazy" decoding="async"></a><figcaption>沿箭头读前向数值，反向跟踪梯度。图中的红色数字标出局部变化如何影响最终损失。 <span><a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">Dive into Deep Learning · Fig. 4.3.3 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+<dl><div><dt>一次更新</dt><dd>先清除旧梯度，再做前向计算和损失计算。loss.backward() 填入梯度，optimizer.step() 更新权重。</dd></div>
+<div><dt>SGD 与 Adam</dt><dd>SGD 根据一批样本的梯度更新，Adam 还跟踪梯度及其平方的移动平均，自适应调节各参数的步长。</dd></div>
+<div><dt>Batch 与 epoch</dt><dd>一批样本参与一次更新。完整遍历一遍训练数据称为一个 epoch。学习率过大时，损失可能来回振荡。</dd></div>
+</dl>
+      </section>
+      <section id="part-3">
+        <div class="kicker">07.03　/　案例</div>
+        <h2>PushT 的两种成绩</h2>
+        <p>将视频帧随机打散后切分，会把几乎相同的相邻画面分给训练和测试，造成数据泄漏。先按整条轨迹分组，再切分。归一化统计量只从训练集计算。训练误差下降，留出误差上升，提示过拟合。</p>
+<p>离线评估问的是在专家走过的状态上，动作差多少。闭环评估让策略执行自己的动作，统计最终达标率。一次推偏会产生示范中少见的画面，下一步又可能推得更偏。这就是分布偏移造成的误差累积。</p>
+<aside class="example"><b>一个简单的检查</b><p>给同一张图像两条绕行示范，一条从左走，一条从右走。平方误差偏好两者的均值。若中间正好有障碍，平均动作反而不可行。</p></aside>
+<figure class="plate paper"><a href="../../../assets/course/ddgc.webp" aria-label="查看原图 · 另一种任务是从杂乱场景生成抓取姿态。DDGC 用深度图和物体掩码提出并优化抓取，可与直接预测动作的 PushT 策略对比。"><img src="../../../assets/course/ddgc.webp" width="1243" height="584" alt="另一种任务是从杂乱场景生成抓取姿态。DDGC 用深度图和物体掩码提出并优化抓取，可与直接预测动作的 PushT 策略对比。" loading="lazy" decoding="async"></a><figcaption>另一种任务是从杂乱场景生成抓取姿态。DDGC 用深度图和物体掩码提出并优化抓取，可与直接预测动作的 PushT 策略对比。 <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Lundell, Verdoja & Kyrki (2021) · Fig. 13 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+      </section>
+      <section id="part-4">
+        <div class="kicker">07.04　/　研究前沿</div>
+        <h2>从行为克隆到世界动作模型</h2>
+        <dl><div><dt>行为克隆 BC</dt><dd>在专家观测和动作对上做监督学习。</dd></div>
+<div><dt>ACT</dt><dd>一次预测一小段未来动作，让相邻时刻共享计划。</dd></div>
+<div><dt>Diffusion Policy</dt><dd>从噪声开始迭代生成动作序列，表达左绕和右绕等多种可行策略。</dd></div>
+<div><dt>VLA</dt><dd>将视觉和语言指令一同映射到动作。相同场景下指令决定操作哪个目标。</dd></div>
+<div><dt>世界动作模型</dt><dd>联合建模动作和未来观测。既要检查预测是否可信，也要测试执行是否成功。</dd></div>
+</dl>
+      </section>
+      <section id="task">
+        <div class="kicker">07.05　/　实践</div>
+        <h2>本课任务</h2>
+        <p>从官方 PushT 数据集中选几条示范，按轨迹拆分训练与测试集，训练小型行为克隆网络。再加载官方 Diffusion Policy，在 PushT-v0 中用固定的一组初始条件执行。</p>
+        <h3>如何验证</h3><p>展示留出轨迹的预测误差、闭环成功次数及总次数。注明分别评估的模型，解释一次失败如何累积。</p>
+        <div class="coming"><b>正在制作</b>　分步操作、实验截图与示例文件</div>
+      </section>
+      <section id="references">
+        <div class="kicker">07.06　/　资料</div>
+        <h2>参考资料</h2>
+        <ol class="sources"><li><a href="https://cs224r.stanford.edu/"><span>Stanford CS224R · Deep Reinforcement Learning</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"><span>Dive into Deep Learning · Backpropagation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2304.13705"><span>Learning Fine-Grained Bimanual Manipulation · ACT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://diffusion-policy.cs.columbia.edu/"><span>Diffusion Policy</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://huggingface.co/datasets/lerobot/pusht"><span>LeRobot · PushT dataset</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://huggingface.co/lerobot/diffusion_pusht"><span>LeRobot · Diffusion Policy for PushT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"><span>PyTorch · Optimisation</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="翻页"><a href="../06/">← 06 · 遥操作</a><a href="../08/">08 · 强化学习 →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

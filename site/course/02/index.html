@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Use Codex to drive SolidWorks, assemble two links and export a URDF.">
+  <title>02 · From a finger link to a robot model | Introduction to Dexterous Manipulation | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/02/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/02/">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">Docs</a>
+        <a href="../../order.html">Order</a>
+        <a href="../../projects/">Projects</a>
+        <a class="active" aria-current="location" href="../../course/">Course</a>
+        <a href="../../team.html">Team</a>
+        <a class="nav-language" href="../../zh/course/02/" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　Introduction to Dexterous Manipulation</a>
+      <span>02　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">Elective　/　Mechanical design　/　45 min</div>
+        <h1>From a finger link to a robot model</h1>
+        <p>How do you join two finger links and leave exactly one controlled rotation?</p>
+        <a class="task-link" href="#task"><b>Your task ↓</b>Use Codex to drive SolidWorks, assemble two links and export a URDF.</a>
+      </div>
+      <figure class="lesson-photo art-16"><img src="../../assets/images/modular-hand.png" width="1087" height="1446" alt="Exploded MM-Hand finger modules and palm" fetchpriority="high"><figcaption>Exploded MM-Hand finger modules and palm · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="Lesson contents"><b>On this page</b>
+      <a href="#part-1">Give a joint one job</a>
+      <a href="#part-2">How much torque can a tendon produce?</a>
+      <a href="#part-3">From CAD assembly to URDF</a>
+      <a href="#part-4">A field guide to hand design</a>
+      <a href="#task">Your task</a>
+      <a href="#references">References</a>
+      <a href="../#lessons">← All lessons</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">02.01　/　Fundamentals</div>
+        <h2>Give a joint one job</h2>
+        <p>Treat the finger bones as rigid links. A free link can translate along three axes and rotate about three axes, giving six degrees of freedom. A joint constrains relative motion. An ideal revolute joint leaves just one rotation, described by an angle q.</p>
+<p>In SolidWorks, align the bores with a concentric mate, then locate the end faces to remove axial sliding. Locking rotation as well would freeze the finger. A limit angle mate bounds travel. Drag the assembly to check for interference at both ends.</p>
+<figure class="plate paper"><a href="../../assets/docs/images/assemble-the-pip-and-mcp-joints-07.png" aria-label="Open full image · Locate the bore and pin in the assembly photos. Identify the rotation axis before deciding which faces to mate."><img src="../../assets/docs/images/assemble-the-pip-and-mcp-joints-07.png" width="1104" height="621" alt="Locate the bore and pin in the assembly photos. Identify the rotation axis before deciding which faces to mate." loading="lazy" decoding="async"></a><figcaption>Locate the bore and pin in the assembly photos. Identify the rotation axis before deciding which faces to mate. <span>MM-Hand</span></figcaption></figure>
+<h3>Capture design intent in parameters</h3>
+<p>Name the link length, pin diameter, wall thickness and tendon offset. A change to pin diameter should resize the mating bores without changing their spacing. Have Codex drive SolidWorks through Python COM, selecting reference planes, creating sketches and features, then rebuilding and reading back dimensions.</p>
+      </section>
+      <section id="part-2">
+        <div class="kicker">02.02　/　Fundamentals</div>
+        <h2>How much torque can a tendon produce?</h2>
+        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>F</mi><mi>r</mi></mrow></math></div>
+<p>F is tendon tension and r is the perpendicular distance from the axis to its line of action. At 10 N and 4 mm, the torque magnitude is 0.04 N·m. A longer moment arm gives more torque per unit tension but requires more tendon travel for a given rotation.</p>
+<figure class="plate paper"><a href="../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" aria-label="Open full image · Trace the tendon to the pivot. Its direction changes at each guide."><img src="../../assets/docs/images/route-tendons-through-the-mcp-joint-04.png" width="1104" height="621" alt="Trace the tendon to the pivot. Its direction changes at each guide." loading="lazy" decoding="async"></a><figcaption>Trace the tendon to the pivot. Its direction changes at each guide. <span>MM-Hand</span></figcaption></figure>
+      </section>
+      <section id="part-3">
+        <div class="kicker">02.03　/　Case study</div>
+        <h2>From CAD assembly to URDF</h2>
+        <h3>Which frame are you using?</h3>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mrow /><mrow><mi>A</mi></mrow></msup><msub><mi>T</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mrow /><mrow><mi>B</mi></mrow></msup><msub><mi>T</mi><mi>C</mi></msub></mrow></math></div>
+<p>Attach A to the palm, B to the proximal link and C to the fingertip. Starting on the right, express a point from C in B, then from B in A. A homogeneous transform combines rotation with translation. Order determines which axes the translation follows.</p>
+<figure class="plate paper"><a href="../../assets/course/frames.webp" aria-label="Open full image · DexCo link frames. Follow the red, green and blue axes to see how each local frame relates to the palm frame S₀."><img src="../../assets/course/frames.webp" width="1027" height="1403" alt="DexCo link frames. Follow the red, green and blue axes to see how each local frame relates to the palm frame S₀." loading="lazy" decoding="async"></a><figcaption>DexCo link frames. Follow the red, green and blue axes to see how each local frame relates to the palm frame S₀. <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Zhou et al. (2025) · Fig. 3 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+<dl><div><dt>link</dt><dd>A rigid body. The visual mesh supports rendering. A simpler collision shape can be used for contact calculations.</dd></div>
+<div><dt>joint and origin</dt><dd>The joint connects a parent and child. Its origin places the zero configuration in the parent frame.</dd></div>
+<div><dt>axis and limit</dt><dd>The axis is expressed in the joint frame. Rotational bounds use radians, so 90° becomes π/2. Translation uses metres. Check the conversion from CAD millimetres.</dd></div>
+</dl>
+      </section>
+      <section id="part-4">
+        <div class="kicker">02.04　/　Research frontier</div>
+        <h2>A field guide to hand design</h2>
+        <p>Separate three decisions. Where is power generated? How are speed and torque traded? How does force reach the fingertip? A single component can affect all three.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Examples</th><th scope="col">Trade-off</th></tr></thead><tbody><tr><th scope="row">Motor</th><td>Brushed, brushless, coreless, frameless</td><td>Volume, heat and drive electronics</td></tr>
+<tr><th scope="row">Reducer</th><td>Parallel shaft, planetary, strain wave, cycloidal</td><td>Ratio, backlash, efficiency and size</td></tr>
+<tr><th scope="row">Transmission</th><td>Tendons, links, gears, timing belts, screws</td><td>Stiffness, friction and routing</td></tr>
+<tr><th scope="row">Location</th><td>Joint, palm, forearm or remote</td><td>Moving inertia, service and cooling</td></tr>
+<tr><th scope="row">Actuation</th><td>Fully actuated, underactuated, redundant</td><td>Independent motion, adaptation and preload</td></tr>
+<tr><th scope="row">Compliance</th><td>Rigid, series elastic, soft</td><td>Precision and conformity</td></tr>
+</tbody></table></div>
+<p>Brushed and brushless describe commutation. Coreless describes winding construction and frameless describes packaging. The categories overlap. Planetary stages share load across planets, strain-wave drives flex a gear and cycloidal drives use eccentric motion.</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C9;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C4;</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x02248;</mo><mi>&#x003B7;</mi><mi>N</mi><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math></div>
+<p>At reduction ratio N = 10 and efficiency η = 0.8, output speed is one tenth of motor speed and torque is about eight times motor torque. Also consider speed, backdrivability and backlash.</p>
+<figure class="plate"><a href="../../assets/images/modular-01.png" aria-label="Open full image · Moving actuators away from the hand reduces moving mass and makes friction and slack along longer tendons important."><img src="../../assets/images/modular-01.png" width="1086" height="1448" alt="Moving actuators away from the hand reduces moving mass and makes friction and slack along longer tendons important." loading="lazy" decoding="async"></a><figcaption>Moving actuators away from the hand reduces moving mass and makes friction and slack along longer tendons important. <span>MM-Hand</span></figcaption></figure>
+<aside class="example"><b>Find the motors first</b><p>Compare the project photos in the references. Locate the drives in LEAP Hand and Allegro Hand, then follow the tendons towards the actuators in Shadow Dexterous Hand, ORCA Hand and MM-Hand. Which parts would you remove to replace one tendon or motor?</p></aside>
+      </section>
+      <section id="task">
+        <div class="kicker">02.05　/　Hands-on</div>
+        <h2>Your task</h2>
+        <p>Have Codex use the SolidWorks Python COM API to model a link with a pivot bore and a tendon guide. Add a second link, align the bores, constrain axial travel and apply a 0° to 90° limit angle mate. Define the joint frame and export a URDF.</p>
+        <h3>What to show</h3><p>Verify zero, direction and both limits in a viewer. Confirm one degree of freedom and the same physical scale as in CAD.</p>
+        <div class="coming"><b>Coming soon</b>　Walkthrough, screenshots and example files</div>
+      </section>
+      <section id="references">
+        <div class="kicker">02.06　/　Sources</div>
+        <h2>References</h2>
+        <ol class="sources"><li><a href="https://doi.org/10.1088/1748-3190/ade7e1"><span>Lin et al. · A comprehensive review of dexterous robotic hands (2025)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://doi.org/10.3901/JME.2021.15.001"><span>Cai et al. · 机器人多指灵巧手的研究现状、趋势与挑战 (2021)</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/mm-hand/mmhand-structure"><span>MM-Hand · Mechanical structure</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/"><span>Modern Robotics · Northwestern University</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/ros/solidworks_urdf_exporter"><span>SolidWorks URDF Exporter</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Building-a-Movable-Robot-Model-with-URDF.html"><span>ROS 2 · Building a movable robot model</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://leaphand.com/"><span>LEAP Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.orcahand.com/"><span>ORCA Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.shadowrobot.com/dexterous-hand-series/"><span>Shadow Dexterous Hand</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.allegrohand.com/"><span>Allegro Hand</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="Lesson navigation"><a href="../01/">← 01 · Introduction</a><a href="../03/">03 · Embedded hardware →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Train a small network on LeRobot PushT and run a pretrained policy.">
+  <title>07 · Learning from demonstrations | Introduction to Dexterous Manipulation | MM-Hand</title>
+  <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/course/07/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/course/07/">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=feature-type">
+  <link rel="stylesheet" href="../../assets/css/course.css?v=1">
+  <script src="../../assets/js/main-v3.js?v=site-i18n" defer></script>
+  <script src="../../assets/js/course.js?v=1" defer></script>
+</head>
+<body class="course-page">
+  <a class="course-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav site-shell" aria-label="Main navigation">
+      <div class="site-brands">
+        <a class="site-logo" href="https://mmlab.hk/"><img class="site-logo-image" src="../../assets/images/mmlab-logo-white.png" width="2138" height="636" alt="HKU MMLAB"></a>
+        <a class="site-logo" href="https://www.slai.edu.cn/en"><img class="site-logo-image" src="../../assets/images/slai-logo-en-white.svg" width="174" height="42" alt="Shenzhen Loop Area Institute"></a>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" data-nav-links>
+        <a href="../../">MM-Hand</a>
+        <a href="../../doc.html">Docs</a>
+        <a href="../../order.html">Order</a>
+        <a href="../../projects/">Projects</a>
+        <a class="active" aria-current="location" href="../../course/">Course</a>
+        <a href="../../team.html">Team</a>
+        <a class="nav-language" href="../../zh/course/07/" hreflang="zh-CN" lang="zh-CN" data-lang-switch>中文</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="site-shell">
+    <div class="lesson-top">
+      <a href="../#lessons">←　Introduction to Dexterous Manipulation</a>
+      <span>07　/　08</span>
+    </div>
+    <div class="lesson-hero">
+      <div>
+        <div class="kicker">Elective　/　Imitation learning　/　45 min</div>
+        <h1>Learning from demonstrations</h1>
+        <p>Does a smaller action error mean the robot will reach the target more often?</p>
+        <a class="task-link" href="#task"><b>Your task ↓</b>Train a small network on LeRobot PushT and run a pretrained policy.</a>
+      </div>
+      <figure class="lesson-photo art-121"><img src="../../assets/projects/grip.webp" width="1200" height="960" alt="A simulated MM-Hand grasping a cylinder" fetchpriority="high"><figcaption>A simulated MM-Hand grasping a cylinder · MM-Hand</figcaption></figure>
+    </div>
+    <div class="reading"><nav class="toc" aria-label="Lesson contents"><b>On this page</b>
+      <a href="#part-1">Turn a demonstration into examples</a>
+      <a href="#part-2">From error to a weight update</a>
+      <a href="#part-3">Two different scores on PushT</a>
+      <a href="#part-4">From cloning to world-action models</a>
+      <a href="#task">Your task</a>
+      <a href="#references">References</a>
+      <a href="../#lessons">← All lessons</a></nav>
+    <article class="reader">
+      <section id="part-1">
+        <div class="kicker">07.01　/　Fundamentals</div>
+        <h2>Turn a demonstration into examples</h2>
+        <p>In PushT, a pusher moves a T-shaped block onto a target. One run from reset to termination is an episode. Each step pairs an observation o, such as the image and pusher position, with an expert action a. The model predicts the action from the observation.</p>
+<figure class="plate"><a href="../../assets/projects/approach.webp" aria-label="Open full image · This MM-Hand simulation illustrates timing. Pair the observation on approach with the subsequent command to close."><img src="../../assets/projects/approach.webp" width="664" height="577" alt="This MM-Hand simulation illustrates timing. Pair the observation on approach with the subsequent command to close." loading="lazy" decoding="async"></a><figcaption>This MM-Hand simulation illustrates timing. Pair the observation on approach with the subsequent command to close. <span>MM-Hand</span></figcaption></figure>
+<h3>How does a network produce an action?</h3>
+<p>A tensor is a multidimensional array with a shape and data type. Stack d features for 32 samples to get a 32 × d input. Weights W₁ and bias b₁ mix the features. ReLU replaces negative values with zero. A second layer produces the action.</p>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mi>W</mi><mn>2</mn></msub><mo>ReLU</mo><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></div>
+<p>Pusher coordinates alone can be identical for two very different block orientations. Images or object features give the model a chance to distinguish them.</p>
+      </section>
+      <section id="part-2">
+        <div class="kicker">07.02　/　Fundamentals</div>
+        <h2>From error to a weight update</h2>
+        <div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="script">L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>&#x02016;</mo><msub><mover><mi>a</mi><mo stretchy="false">&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<div class="formula" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02190;</mo><mi>&#x003B8;</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mo>&#x02207;</mo><mi>&#x003B8;</mi></msub><mi mathvariant="script">L</mi></mrow></math></div>
+<p>A forward pass predicts actions. The loss compares N predictions to their expert targets. Backpropagation uses the chain rule to compute gradients with respect to parameters θ. The optimiser then updates the parameters at learning rate η.</p>
+<figure class="plate paper"><a href="../../assets/course/graph.svg" aria-label="Open full image · Trace the forward values and follow gradients backwards. The red annotations show how local changes influence the final loss."><img src="../../assets/course/graph.svg" width="712" height="288" alt="Trace the forward values and follow gradients backwards. The red annotations show how local changes influence the final loss." loading="lazy" decoding="async"></a><figcaption>Trace the forward values and follow gradients backwards. The red annotations show how local changes influence the final loss. <span><a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">Dive into Deep Learning · Fig. 4.3.3 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
+<dl><div><dt>One update</dt><dd>Clear old gradients, run the forward pass and evaluate the loss. loss.backward() fills gradients. optimizer.step() changes the weights.</dd></div>
+<div><dt>SGD and Adam</dt><dd>SGD steps along the negative minibatch gradient. Adam tracks moving averages of gradients and their squares to adapt the step per parameter.</dd></div>
+<div><dt>Batch and epoch</dt><dd>A batch contributes to one update. An epoch is one pass over the training set. Excessive learning rates can make the loss oscillate.</dd></div>
+</dl>
+      </section>
+      <section id="part-3">
+        <div class="kicker">07.03　/　Case study</div>
+        <h2>Two different scores on PushT</h2>
+        <p>Splitting shuffled video frames can place near-identical neighbours in training and test sets. Prevent leakage by splitting whole episodes first and fitting normalisation on training data only. Falling training error and rising held-out error suggest overfitting.</p>
+<p>Offline error measures action prediction at states visited by the expert. Closed-loop evaluation lets the policy act and measures task success. A bad push creates a view rarely seen in demonstrations, making the next push worse. This is compounding error under distribution shift.</p>
+<aside class="example"><b>A quick check</b><p>Imagine two demonstrations for one observation, one going left and one right. Squared error favours their mean. If an obstacle occupies the middle, the average action is infeasible.</p></aside>
+<figure class="plate paper"><a href="../../assets/course/ddgc.webp" aria-label="Open full image · A different task is to generate grasps in clutter. DDGC proposes and refines grasps using depth and an object mask. Compare its output with the actions of a PushT policy."><img src="../../assets/course/ddgc.webp" width="1243" height="584" alt="A different task is to generate grasps in clutter. DDGC proposes and refines grasps using depth and an object mask. Compare its output with the actions of a PushT policy." loading="lazy" decoding="async"></a><figcaption>A different task is to generate grasps in clutter. DDGC proposes and refines grasps using depth and an object mask. Compare its output with the actions of a PushT policy. <span><a href="https://doi.org/10.1088/1748-3190/ade7e1">Lundell, Verdoja & Kyrki (2021) · Fig. 13 in Lin et al. (2025) · A comprehensive review of dexterous robotic hands · WebP ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure>
+      </section>
+      <section id="part-4">
+        <div class="kicker">07.04　/　Research frontier</div>
+        <h2>From cloning to world-action models</h2>
+        <dl><div><dt>Behaviour cloning (BC)</dt><dd>Learn from supervised observation and action pairs.</dd></div>
+<div><dt>ACT</dt><dd>Predict a chunk of future actions so nearby steps share a plan.</dd></div>
+<div><dt>Diffusion Policy</dt><dd>Denoise an action sequence to represent different valid modes such as going left or right.</dd></div>
+<div><dt>VLA</dt><dd>Condition actions on vision and language. The instruction can select a different target in the same scene.</dd></div>
+<div><dt>World-action models</dt><dd>Model actions and future observations together. Test both predictive accuracy and task success.</dd></div>
+</dl>
+      </section>
+      <section id="task">
+        <div class="kicker">07.05　/　Hands-on</div>
+        <h2>Your task</h2>
+        <p>Select demonstrations from the official PushT dataset. Split by episode and train a small behaviour cloning network. Separately load the published Diffusion Policy and run PushT-v0 on a fixed set of initial conditions.</p>
+        <h3>What to show</h3><p>Show prediction error on held-out episodes and closed-loop successes out of total attempts. Name the model for each measure and trace one failure.</p>
+        <div class="coming"><b>Coming soon</b>　Walkthrough, screenshots and example files</div>
+      </section>
+      <section id="references">
+        <div class="kicker">07.06　/　Sources</div>
+        <h2>References</h2>
+        <ol class="sources"><li><a href="https://cs224r.stanford.edu/"><span>Stanford CS224R · Deep Reinforcement Learning</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"><span>Dive into Deep Learning · Backpropagation</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://arxiv.org/abs/2304.13705"><span>Learning Fine-Grained Bimanual Manipulation · ACT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://diffusion-policy.cs.columbia.edu/"><span>Diffusion Policy</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://huggingface.co/datasets/lerobot/pusht"><span>LeRobot · PushT dataset</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://huggingface.co/lerobot/diffusion_pusht"><span>LeRobot · Diffusion Policy for PushT</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"><span>PyTorch · Optimisation</span><span aria-hidden="true">↗</span></a></li>
+</ol>
+      </section>
+      <nav class="turn-page" aria-label="Lesson navigation"><a href="../06/">← 06 · Teleoperation</a><a href="../08/">08 · Reinforcement learning →</a></nav>
+    </article></div>
+  </main>
+  <footer class="site-shell course-footer"><span>© HKU MMLab · MM-Hand</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
