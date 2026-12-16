@@ -262,3 +262,8 @@
 :lang(en) .catalog-text>p { max-width:100%; text-wrap:balance; }
 .reader .equation:focus-visible { outline:1px solid var(--mint) }
 .reader td:only-child { white-space:normal }
+/* Compact equations */
+@media (max-width: 410px) {
+  .reader .formula math { font-size: min(1.01rem, 4.65vw); }
+  .reader :is([id$="eq-5-6"],[id$="eq-6-10"]) math { font-size: min(1.01rem, 4.07vw); }
+}
