@@ -332,6 +332,20 @@ img { max-width: 100%; }
 .gallery-layout .grasp-gallery-frame { width: min(100%, 480px); justify-self: end; }
 .grasp-gallery-frame img { display: block; width: 100%; height: auto; border-radius: 21px; }
 
+.gallery-section .grasp-gallery-heading { margin-bottom: clamp(18px, 3vw, 36px); }
+.grasp-gallery-images {
+  display: grid;
+  grid-template-columns: minmax(0, .642fr) minmax(0, .75fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+}
+.grasp-gallery-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .contact { padding: clamp(28px, 4.5vw, 56px) 0; }
 .contact h2 { margin: 0 0 clamp(18px, 3vw, 32px); font-weight: 680; }
 .contact-grid {
