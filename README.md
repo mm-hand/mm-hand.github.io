@@ -32,6 +32,10 @@ The [Pages workflow](.github/workflows/pages.yml) publishes `site/` at the websi
 
 Keep internal links and asset paths relative. This allows the same site files to be served under a different path prefix (with a trailing slash at the mount point) without changes to the HTML or JavaScript.
 
+### mmlab.hk path mount
+
+The [Cloudflare Worker](cloudflare/README.md) serves the same files at <https://mmlab.hk/research/MM-Hand/> while keeping visitors on `mmlab.hk`. Content publishing is unchanged: push to `main`, GitHub Pages deploys, and the Worker picks up the new site on demand. The MMLAB website repository does not need a rebuild or any edit when this site changes. The Worker code lives here and only needs redeploying if the routing itself changes.
+
 ## Documentation
 
 The [Docs directory](site/doc.html) links to the [published guides](site/docs/). Edit the static HTML there and keep tutorial images in `site/assets/docs/`; the pages do not fetch content or images from the old Wiki. When adding a section, give its heading a stable ID and add the same number and title to the page's “On this page” navigation. Keep existing IDs when renumbering sections.
