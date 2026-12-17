@@ -333,6 +333,7 @@ img { max-width: 100%; }
 .grasp-gallery-frame img { display: block; width: 100%; height: auto; border-radius: 21px; }
 
 .gallery-section .grasp-gallery-heading { margin-bottom: clamp(18px, 3vw, 36px); }
+.grasp-gallery-name { color: var(--text); }
 .grasp-gallery-images {
   display: grid;
   grid-template-columns: minmax(0, .642fr) minmax(0, .75fr) minmax(0, 1.5fr);
