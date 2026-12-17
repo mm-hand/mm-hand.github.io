@@ -93,7 +93,7 @@
         <h1 class="docs-title" id="guide" tabindex="-1"><span class="heading-gradient">Desktop Software Guide</span></h1>
       </header>
 
-      <p>The hand console runs in a browser on the Linux computer connected to the left MM-Hand. Choose a section for your task.</p>
+      <p>Use this browser-based console on your Linux computer to connect, calibrate, and operate the left MM-Hand. Pick the section that matches what you want to do.</p>
 
       <div class="docs-table-wrap"><table class="docs-table">
 <thead>
@@ -105,11 +105,11 @@
 <tbody>
 <tr>
 <td><a href="#connect-and-test-the-hand">1. Connect and test the hand</a></td>
-<td>Install the core console, connect the P4, and move one joint.</td>
+<td>Install the core console, connect the P4 controller, and move one joint.</td>
 </tr>
 <tr>
 <td><a href="#calibrate-the-hand">2. Calibrate the hand</a></td>
-<td>Verify motor IDs and tactile module mapping, then calibrate the hand or restore a saved calibration.</td>
+<td>Verify motor IDs and tactile module mapping, calibrate the hand, or restore a saved calibration.</td>
 </tr>
 <tr>
 <td><a href="#camera-and-glove-teleoperation">3. Camera and glove teleoperation</a></td>
@@ -129,11 +129,20 @@
 
       <h2 id="connect-and-test-the-hand" tabindex="-1"><span class="docs-anchor-alias" id="1-connect-and-test-the-hand" aria-hidden="true"></span><span class="docs-number">1</span> Connect and test the hand</h2>
 
-      <p>Use the core console for this test. You need the assembled left hand, its power supply, a USB data cable and an Ubuntu 24.04 computer. The hand's P4 and S3 firmware must match core revision <code>2086495</code>. Feetech servos require firmware 3.10 or later.</p>
+      <p>By the end of this section, you will be able to open the control console and move one joint safely. Use the core console for this first test.</p>
+
+      <p><strong>Before you start, make sure you have:</strong></p>
+      <ul>
+        <li>The assembled left hand and its power supply.</li>
+        <li>A USB data cable (charge-only cables will not work).</li>
+        <li>A computer running Ubuntu 24.04.</li>
+      </ul>
+
+      <p><strong>Required versions:</strong> the hand's P4 (main controller) and S3 firmware must match core revision <code>2086495</code>. Feetech servos require firmware 3.10 or later.</p>
 
       <h3 id="install-once" tabindex="-1"><span class="docs-number">1.1</span> Install once</h3>
 
-      <p>Open a terminal. These commands place the core software in your home folder.</p>
+      <p>You only need to do this setup once on a computer. Open a terminal and run the commands below to install system tools, download the core software to your home folder, create a Python virtual environment, verify dependencies, and grant your user account permission to talk over USB serial (<code>dialout</code>).</p>
 
       <pre tabindex="0"><code class="language-bash">sudo apt update
 sudo apt install -y git usbutils python3.12-venv libegl1 libopengl0
@@ -149,41 +158,51 @@ python -c "import serial, numpy, cv2, nicegui, PIL, scipy; print('Python deps OK
 sudo usermod -aG dialout "$USER"
 </code></pre>
 
-      <p><strong>Expected:</strong> the revision starts with <code>2086495</code> and Python prints <code>Python deps OK</code>. Log out of Ubuntu and back in. Run <code>id -nG</code> in a new terminal and check for <code>dialout</code>.</p>
+      <p><strong>What you should see:</strong></p>
+      <ul>
+        <li>The revision printed by Git starts with <code>2086495</code>.</li>
+        <li>Python prints <code>Python deps OK</code>.</li>
+      </ul>
+
+      <p><strong>Finish the USB permission step:</strong> log out of Ubuntu and log back in so the permission change takes effect. Then open a new terminal, run <code>id -nG</code>, and check that <code>dialout</code> appears in the list.</p>
 
       <h3 id="open-the-console-and-connect-p4" tabindex="-1"><span class="docs-number">1.2</span> Open the console and connect P4</h3>
+
+      <p>Start the console from your terminal and keep that terminal window open while you use the hand:</p>
 
       <pre tabindex="0"><code class="language-bash">cd ~/mmhand-core-software
 source .venv/bin/activate
 python run.py --no-ros2
 </code></pre>
 
-      <p>Open the URL printed in the terminal. Leave the terminal running. <strong>Expected:</strong> the browser opens <code>MM-Hand Console</code>. Offline badges show <code>UNKNOWN</code>, as in the figures below.</p>
+      <p>Open the URL printed in the terminal in your browser. <strong>What you should see:</strong> the <code>MM-Hand Console</code> page opens. Before a hand is connected, the status badges show <code>UNKNOWN</code>, as shown below.</p>
 
       <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-overview.png" width="1000" alt="MM-Hand console top bar, status badges, and tabs." height="139" loading="lazy" decoding="async"><figcaption>Figure 3. Console top bar: device pickers, Errors, Save Data, STOP. The status badges and page tabs sit below the bar. Screenshots were taken without a hand connected, so states show UNKNOWN.</figcaption></figure>
 
-      <p>1 P4 device and Connect · 2 S3 device and Connect · 3 palm camera and Connect · 4 Errors · 5 Save Data · 6 STOP.</p>
+      <p>Top bar guide: 1 P4 device and Connect · 2 S3 device and Connect · 3 palm camera and Connect · 4 Errors · 5 Save Data · 6 STOP.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.2.'">
-<li>Support the hand, clear the fingers and locate <strong>■ STOP</strong>. Power the hand and connect the computer to the <strong>P4 native USB</strong> port.</li>
-<li>In the top bar, select the P4 serial device and click its <strong>Connect</strong> button. <strong>Expected:</strong> the button changes to <code>Disconnect</code> and <code>Online · Rx age</code> refreshes. If it stays blank or stale, use the <a href="#connection-and-motion">connection checks</a>.</li>
-<li>Check calibration. For a new hand, changed tendons or motors, missing calibration, or unresolved warnings, follow <a href="#calibrate-the-hand">Calibrate the hand</a> before enabling control. For a hand with its verified calibration loaded, check the tested joint is <code>READY</code> and its feedback is live.</li>
+<li><strong>Get ready safely.</strong> Support the hand, clear space around the fingers, and locate the <strong>■ STOP</strong> button in the top bar. Then power on the hand and plug the USB data cable into the <strong>P4 native USB</strong> port.</li>
+<li><strong>Connect the hand.</strong> In the top bar, choose the P4 serial device and click its <strong>Connect</strong> button. <strong>What you should see:</strong> the button changes to <code>Disconnect</code> and <code>Online · Rx age</code> keeps refreshing. If it stays blank or stops updating, check the <a href="#connection-and-motion">connection checks</a>.</li>
+<li><strong>Confirm calibration before moving anything.</strong> If this is a new hand, if tendons or motors were changed, if calibration is missing, or if warnings are unresolved, complete <a href="#calibrate-the-hand">Calibrate the hand</a> first. If a verified calibration is already loaded, check that the joint you want to test shows <code>READY</code> and its feedback is updating live.</li>
 </ol>
 
       <h3 id="move-one-joint-and-stop" tabindex="-1"><span class="docs-number">1.3</span> Move one joint and stop</h3>
 
+      <p>Test one joint at a time first so you can confirm movement and stop quickly if anything looks off.</p>
+
       <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-feedback-control.png" width="900" alt="Feedback Control detail: top buttons and the CMC joint row." height="376" loading="lazy" decoding="async"><figcaption>Figure 7. Feedback Control detail: top buttons and one complete joint row (CMC J20). The other joints use the same layout.</figcaption></figure>
 
-      <p>1 ENABLE Selected · 2 ENABLE All · 3 Send Selected · 4 ROS2 INPUT · 5 joint checkbox · 6 per-joint readouts (Enc, Current, ROS2 Target, Raw, Control ABS) · 7 Target field and slider (releasing the slider sends) · 8 Send · 9 Min/Max range.</p>
+      <p>Control layout: 1 ENABLE Selected · 2 ENABLE All · 3 Send Selected · 4 ROS2 INPUT · 5 joint checkbox · 6 per-joint readouts (Enc, Current, ROS2 Target, Raw, Control ABS) · 7 Target field and slider (releasing the slider sends) · 8 Send · 9 Min/Max range.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.3.'">
-<li>Open <strong>Control → Feedback Control</strong>. Tick <strong>one joint</strong> (⑤), then click <strong>ENABLE Selected</strong> (①). <strong>Expected:</strong> that row shows <code>ENABLED</code>, mode shows <code>FEEDBACK</code> and the hand holds its pose.</li>
-<li>Read <strong>Current</strong> (⑥), the measured angle in degrees. Enter a nearby angle inside the row's <strong>Min/Max</strong> limits (⑨) in <strong>Target (°)</strong> (⑦). Click that row's <strong>Send</strong> (⑧). The slider also sends on release.</li>
-<li><strong>Expected:</strong> the selected joint moves smoothly and <code>Current</code> approaches the target. If motion is unexpected, feedback stops updating, or a fault appears, click <strong>■ STOP</strong> and inspect <strong>Errors</strong>.</li>
-<li>Click <strong>■ STOP</strong> to end the test. <strong>Expected:</strong> motion stops and the stop latches. When finished, press <code>Ctrl+C</code> in the core terminal and power off the hand. Closing the browser alone leaves the console running.</li>
+<li><strong>Enable one joint.</strong> Open <strong>Control → Feedback Control</strong>. Tick <strong>one joint</strong> (⑤), then click <strong>ENABLE Selected</strong> (①). <strong>What you should see:</strong> that row shows <code>ENABLED</code>, the mode shows <code>FEEDBACK</code>, and the hand holds its current pose.</li>
+<li><strong>Send a small move.</strong> Read <strong>Current</strong> (⑥), which shows the measured joint angle in degrees. In <strong>Target (°)</strong> (⑦), enter a nearby angle inside the row's <strong>Min/Max</strong> limits (⑨), then click that row's <strong>Send</strong> button (⑧). (Dragging and releasing the slider also sends immediately.)</li>
+<li><strong>Watch the movement.</strong> <strong>What you should see:</strong> the selected joint moves smoothly and <code>Current</code> approaches your target angle. If movement looks unexpected, feedback stops updating, or a fault appears, click <strong>■ STOP</strong> right away and open <strong>Errors</strong>.</li>
+<li><strong>Stop and shut down cleanly.</strong> Click <strong>■ STOP</strong> to end the test. <strong>What you should see:</strong> motion stops and the stop latches. When you are done, press <code>Ctrl+C</code> in the core terminal and power off the hand. Closing the browser tab alone leaves the console running in the background.</li>
 </ol>
 
-      <p>To drive the tested hand from a camera or glove, continue to <a href="#camera-and-glove-teleoperation">Camera and glove teleoperation</a>.</p>
+      <p>Once this single-joint test works, continue to <a href="#camera-and-glove-teleoperation">Camera and glove teleoperation</a> to drive the hand from a camera or glove.</p>
 
       <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-anchor-alias" id="2-calibrate-the-hand" aria-hidden="true"></span><span class="docs-number">2</span> Calibrate the hand</h2>
 
