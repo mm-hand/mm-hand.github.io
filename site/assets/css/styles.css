@@ -399,10 +399,10 @@ img { max-width: 100%; }
   .feature { min-height: 210px; }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .menu-toggle { display: block; }
   .nav-links { position: absolute; top: 100%; right: 18px; left: 18px; display: none; align-items: stretch; flex-direction: column; gap: 2px; padding: 10px; border-radius: 22px; background: rgba(12,13,19,.96); box-shadow: 0 24px 60px rgba(0,0,0,.48); }
-  .nav-links.open { display: flex; }
+  .nav-links.open { display: flex; max-height: calc(100dvh - var(--site-header-height) - 12px); overflow-y: auto; }
   .nav-links a { padding: 13px 16px; }
 }
 

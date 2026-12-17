@@ -1,0 +1,11 @@
+name = "mm-hand-path-proxy"
+main = "mm-hand-proxy.js"
+compatibility_date = "2026-12-17"
+workers_dev = false
+
+# Only this prefix on the lab zone is handled (it covers both the mount point
+# and its descendants). The site itself stays static on GitHub Pages; content
+# edits need no Worker deployment.
+routes = [
+  { pattern = "mmlab.hk/research/MM-Hand*", zone_name = "mmlab.hk" },
+]
