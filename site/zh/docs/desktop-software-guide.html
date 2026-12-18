@@ -152,7 +152,7 @@
 
       <p>准备工作：装配好的 MM-Hand（左手或右手）及配套电源、USB 数据线（不要用纯充电线），以及装有 Conda（<a href="https://github.com/conda-forge/miniforge#install">Miniforge</a> 或 Anaconda）的 <strong>Linux 或 Windows</strong> 电脑。</p>
 
-      <p><strong>固件说明：</strong>请保持 P4 主控板和 S3 固件与当前核心软件版本一致；Feetech 舵机固件需 3.10 及以上。</p>
+      <p><strong>固件说明：</strong>请保持 P4 主控板和 S3 固件与当前核心软件版本一致；Feetech 舵机固件需 3.10 及以上。烧录与调试接线见<a href="#example-ports">图 2a</a>。</p>
 
       <h3 id="install-once" tabindex="-1"><span class="docs-number">1.1</span> 首次安装（Linux / Windows）</h3>
 
@@ -191,10 +191,14 @@ python run.py
       <p>1 P4 设备与连接 · 2 S3 设备与连接 · 3 掌心相机与连接 · 4 Errors · 5 Save Data · 6 STOP。</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.2.'">
-<li>固定好灵巧手，清空手指行程空间，先看清顶栏 <strong>■ STOP</strong> 的位置。给手部上电，把 USB 数据线接到 <strong>P4 原生 USB</strong> 口。</li>
-<li>在顶栏选择 P4 串口（Linux 为 <code>/dev/ttyACM*</code>，Windows 为 <code>COMx</code>），点击 <strong>Connect</strong>。<strong>预期：</strong>按钮变为 <code>Disconnect</code>，<code>Online · Rx age</code> 持续刷新；若无反应，见 <a href="#connection-and-motion">连接与运动排查</a>。</li>
+<li>固定好灵巧手，清空手指行程空间，先看清顶栏 <strong>■ STOP</strong> 的位置。给手部上电，把 USB 数据线接到 <strong>P4 原生 USB</strong> 口。日常控制接绿板上的 USB 口，黑色开发板上的 CH343 口用于烧录恢复。 <a href="#example-usb">图 2 ①②</a></li>
+<li>在顶栏选择 P4 串口（Linux 为 <code>/dev/ttyACM*</code>，Windows 为 <code>COMx</code>），点击 <strong>Connect</strong>。<strong>预期：</strong>按钮变为 <code>Disconnect</code>，<code>Online · Rx age</code> 持续刷新；若无反应，见 <a href="#connection-and-motion">连接与运动排查</a>。 <a href="#example-usb">图 2 ③④⑤⑥</a></li>
 <li>新装手，或更换过电机、传感器、腱绳后，请先完成 <a href="#set-ids">设置 ID</a> 与 <a href="#calibrate-the-hand">标定</a>。</li>
 </ol>
+
+      <figure class="docs-figure" id="example-usb"><img src="../../assets/docs/desktop-software/guide-usb.webp" width="900" height="496" alt="P4 接口与连接状态（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 2. P4 接口与连接状态（软件数据为模拟值）。① 绿板原生 USB 口　② 黑板 CH343 烧录口　③ 已选串口　④ Disconnect　⑤ 接收间隔　⑥ P4 状态。</figcaption></figure>
+
+      <figure class="docs-figure" id="example-ports"><img src="../../assets/docs/desktop-software/guide-ports.webp" width="900" height="534" alt="左图为 S3 直连，右图为 P4 的 CH343 和原生 USB 接口" loading="lazy" decoding="async"><figcaption>图 2a. 烧录与调试接口。左图白线接 ① S3 原生 USB，可用于烧录和 USB Serial/JTAG 调试。右图白线接 ② P4 的 CH343 口，用于烧录恢复和串口调试。使用上位机控制 P4 或进行 JTAG 断点调试时，请改接绿板上空着的 ③ 原生 USB 口。</figcaption></figure>
 
       <h3 id="move-one-joint-and-stop" tabindex="-1"><span class="docs-number">1.3</span> 单关节测试（Direct Control）</h3>
 
@@ -202,10 +206,12 @@ python run.py
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.3.'">
 <li>打开 <strong>Control → Direct Control</strong>，确认手部已固定且周围无遮挡。</li>
-<li>选中<strong>单个电机</strong>，基于当前读数发送一个小幅步进，观察对应手指是否朝预期方向平稳移动。</li>
-<li>如果出现卡顿、反向或报错，立刻点击 <strong>■ STOP</strong>，再进 <strong>Errors</strong> 查看原因。</li>
+<li>仅选中一颗电机，点击 <strong>ENABLE Selected</strong>，核对当前读数。用 − 或 + 将草稿值微调 1 count，再点 <strong>Send</strong>。滑块松手即发送。观察手指是否朝预期方向平稳移动。 <a href="#example-direct">图 3 ④①⑤⑥⑦</a></li>
+<li>如果出现卡顿、反向或报错，立刻点击 <strong>■ STOP</strong>，再进 <strong>Errors</strong> 查看原因。 <a href="#example-direct">图 3 ⑧</a></li>
 <li>测试结束先点 <strong>■ STOP</strong>，回终端按 <code>Ctrl+C</code> 退出，再断电（只关浏览器标签页不会停掉后台进程）。</li>
 </ol>
+
+      <figure class="docs-figure" id="example-direct"><img src="../../assets/docs/desktop-software/guide-direct.png" width="900" height="561" alt="M15 单电机测试与首次初始化弹窗（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 3. M15 单电机测试与首次初始化弹窗（软件数据为模拟值）。① 使能所选　② 全部使能　③ 发送所选　④ 选中电机　⑤ 实时读数　⑥ 目标滑块　⑦ 微调与发送　⑧ 错误与急停。下方为未加载电机标定时的弹窗，确认初始化会将所有在线电机的当前位置设为 ABS 2048，并清除已保存的电机标定。</figcaption></figure>
 
       <h2 id="set-ids" tabindex="-1"><span class="docs-anchor-alias" id="2-calibrate-the-hand" aria-hidden="true"></span><span class="docs-number">2</span> 设置 ID</h2>
 
@@ -217,9 +223,7 @@ python run.py
 
       <p><strong>不要把整个电机盒全部接上一起设 ID。</strong>请<strong>每次只接一条 BUS</strong>：接单条总线 → 扫描 → 用 <strong>Buzz</strong> 确认对应哪颗实物电机 → 填入目标 ID 并写入 → 复扫无误后再换下一条。</p>
 
-      <aside class="docs-note">
-        <p><strong>待补充板子实拍图与接线图：</strong>这里需要放上 P4 / 舵机转接板实拍图（标清 <code>BUS0–BUS3</code> 接口）以及手部线束接线图，方便按实物接口核对后再扫描。</p>
-      </aside>
+      <figure class="docs-figure" id="example-bus"><img src="../../assets/docs/desktop-software/guide-bus.webp" width="900" height="726" alt="P4 与仅接一根舵机线的 V1.5 转接板" loading="lazy" decoding="async"><figcaption>图 4. P4 与仅接一根舵机线的 V1.5 转接板。① P4 主控板和 XT60 电源输入　② 按板背丝印划分的插座组（黄色 XT60 朝下）　③ 单根舵机线束。插拔前必须断电。软件 BUS 号以逐组扫描结果为准。此布局仅适用于图示的 22 座版本。</figcaption></figure>
 
       <p>控制台只驱动地址在 <code>0–26</code> 范围内的舵机。对话框虽允许输入到 <code>252</code>，但大于 <code>26</code> 的地址不会参与映射。整手共 27 颗舵机，需唯一对应 ID <code>0–26</code>。</p>
 
@@ -255,17 +259,17 @@ python run.py
 <tr>
 <td>装配目标 ID</td>
 <td>软件内关节-电机编号图上的数字，等于电机号 <code>M</code>。</td>
-<td>图 3</td>
+<td>图 6</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-renumber-controls.png" width="900" height="523" alt="设置 → Renumber Motor：扫描按钮、警告、ID 表头和 Buzz 说明。" loading="lazy" decoding="async"><figcaption>图 2. Settings → Renumber Motor：扫描按钮、警告提示、ID 表头与 Buzz 说明。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-renumber-controls.png" width="900" height="523" alt="设置 → Renumber Motor：扫描按钮、警告、ID 表头和 Buzz 说明。" loading="lazy" decoding="async"><figcaption>图 5. Settings → Renumber Motor：扫描按钮、警告提示、ID 表头与 Buzz 说明。</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-joint-motor-ids.png" width="900" height="506" alt="关节与电机编号图。数字是装配目标 ID，腱绳标签对应关节，不显示 BUS 号。" loading="lazy" decoding="async"><figcaption>图 3. 关节-电机编号图。数字即目标 ID，腱绳标签对应具体关节；图中不显示 BUS 号。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-joint-motor-ids.png" width="900" height="506" alt="关节与电机编号图。数字是装配目标 ID，腱绳标签对应关节，不显示 BUS 号。" loading="lazy" decoding="async"><figcaption>图 6. 关节-电机编号图。数字即目标 ID，腱绳标签对应具体关节；图中不显示 BUS 号。</figcaption></figure>
 
-      <p>图 3 与下表及 <code>desktop/resources/config/robot_model.json</code> 一一对应：</p>
+      <p>图 6 与下表及 <code>desktop/resources/config/robot_model.json</code> 一一对应：</p>
 
       <div class="docs-table-wrap"><table class="docs-table">
 <thead>
@@ -304,14 +308,16 @@ python run.py
 </div>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.1.'">
-<li><strong>只接一条 BUS。</strong>断电后仅在转接板上插一条总线（例如先插 <code>BUS0</code>），再上电连接 P4，打开 <strong>Settings → Renumber Motor</strong>。</li>
-<li><strong>扫描当前总线。</strong>点击 <strong>Scan (0–30)</strong>；若有电机未扫到或怀疑出厂 ID 偏高，改点 <strong>Scan (0–253)</strong>。</li>
-<li><strong>用 Buzz 辨认实物电机。</strong>按住某行的 <strong>Buzz</strong>，看哪颗电机微动（向松腱方向转约 11.25° 再回位），对照图 3 和上表确定它的 <code>M</code> 号。</li>
+<li><strong>只接一条 BUS。</strong>断电后仅在转接板上插一条总线，再上电连接 P4，打开 <strong>Settings → Renumber Motor</strong>。 <a href="#example-bus">图 4 ①②③</a></li>
+<li><strong>扫描当前总线。</strong>点击 <strong>Scan (0–30)</strong>；若有电机未扫到或怀疑出厂 ID 偏高，改点 <strong>Scan (0–253)</strong>。 <a href="#example-scan">图 7 ①②</a></li>
+<li><strong>用 Buzz 辨认实物电机。</strong>按住某行的 <strong>Buzz</strong>，看哪颗电机微动（向松腱方向转约 11.25° 再回位），对照图 6 和上表确定它的 <code>M</code> 号。 <a href="#example-scan">图 7 ⑦</a></li>
 <li><strong>排查重号。</strong>若按一次 <strong>Buzz</strong> 有多颗电机同时动，说明它们在同一条 BUS 上重号。断电后只留其中一颗，单独扫出并改好 ID，再接回另一颗重复。</li>
-<li><strong>写入目标 ID。</strong>把各行 <strong>New ID</strong> 改为对应的 <code>M</code> 号（<code>0–26</code>），点 <strong>Renumber All</strong>，等待提示 <code>Motor IDs verified.</code></li>
-<li><strong>复扫并切换下一条。</strong>再点一次 <strong>Scan (0–30)</strong> 确认无重号、无漏扫，记录每颗电机的 BUS 号，断电后依次重复 <code>BUS1</code>、<code>BUS2</code>、<code>BUS3</code>。</li>
-<li><strong>整手复扫确认。</strong>断电接齐 4 条总线，上电运行 <strong>Scan (0–30)</strong>。<strong>预期：</strong>显示 <code>Found 27 servos.</code>，<code>0–26</code> 一一对应且无重号。</li>
+<li><strong>写入目标 ID。</strong>把各行 <strong>New ID</strong> 改为对应的 <code>M</code> 号（<code>0–26</code>），点 <strong>Renumber All</strong>，等待提示 <code>Motor IDs verified.</code> <a href="#example-scan">图 7 ⑥③④</a></li>
+<li><strong>复扫并切换下一条。</strong>再点一次 <strong>Scan (0–30)</strong> 确认无重号、无漏扫，记录每颗电机的 BUS 号，断电后依次重复 <code>BUS1</code>、<code>BUS2</code>、<code>BUS3</code>。 <a href="#example-scan">图 7 ⑤</a></li>
+<li><strong>整手复扫确认。</strong>断电接齐 4 条总线，上电运行 <strong>Scan (0–30)</strong>。<strong>预期：</strong>显示 <code>Found 27 servos.</code>，<code>0–26</code> 一一对应且无重号。 <a href="#example-scan">图 7 ④</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-scan"><img src="../../assets/docs/desktop-software/guide-scan.png" width="900" height="480" alt="单总线扫描、Buzz 与改号校验（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 7. 单总线扫描、Buzz 与改号校验（软件数据为模拟值）。① 常规扫描　② 扩展扫描　③ 批量改号　④ 状态　⑤ 总线和当前 ID　⑥ 新 ID　⑦ Buzz。按住 Buzz 才会持续往复微动，松手即停。</figcaption></figure>
 
       <ul>
 <li><strong>ID 规则：</strong><code>0–252</code> 的整数，4 条总线全局唯一。不要使用 <code>253</code>（交换 ID 时的临时地址）。</li>
@@ -321,7 +327,7 @@ python run.py
 
       <h3 id="tactile-sensor-ids-and-mapping" tabindex="-1"><span class="docs-number">2.2</span> 触觉传感器 ID（PaXini 上位机）</h3>
 
-      <p>每只手有 15 块 <strong>PaXini GEN4</strong> 触觉模块（5 根手指 × 3 块）。请在装手前使用 <strong>PaXini 官方上位机 + USB 转接器</strong>设置模块 ID——接线与截图见 <a href="assembly-guide.html#install-the-tactile-sensors">装配指南 §3.6.7（图 95–97）</a>。MM-Hand 桌面控制台本身不提供触觉 ID 修改功能。</p>
+      <p>每只手有 15 块 <strong>PaXini GEN4</strong> 触觉模块（5 根手指 × 3 块）。由于每根手指的 3 块模块共享通信总线，且 MM-Hand 桌面控制台本身不提供触觉 ID 修改功能，<strong>必须在装手和串联线束前</strong>，使用 <strong>PaXini 官方上位机 + PaXini USB 转接器</strong>逐块写入模块 ID（接线参考 <a href="assembly-guide.html#install-the-tactile-sensors">装配指南 §3.6.7 图 94–96</a>）。</p>
 
       <p><strong>每根手指编号规则相同：指尖 0、中指腹 1、近指腹 2。</strong>每根手指都从 0 开始计（拇指指尖是 <code>0</code>，不是 <code>12</code>）。</p>
 
@@ -329,27 +335,42 @@ python run.py
 <thead>
 <tr>
 <th scope="col">位置</th>
-<th scope="col">ID</th>
+<th scope="col">目标 ID</th>
 <th scope="col">简称</th>
-<th scope="col">型号</th>
+<th scope="col">传感器型号（PaXini 上位机选项）</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>指尖</td><td><code>0</code></td><td>T</td><td><code>DP-S2015-Elite PXSR-STDDP03G</code>（52 测点）</td></tr>
-<tr><td>中指腹</td><td><code>1</code></td><td>M</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code>（25 测点）</td></tr>
-<tr><td>近指腹</td><td><code>2</code></td><td>P</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code>（25 测点）</td></tr>
+<tr><td>指尖</td><td><code>0</code></td><td>T</td><td><code>DP-S2015-Elite PXSR-STDDP03G</code>（<code>DP-S2015</code>，52 测点）</td></tr>
+<tr><td>中指腹</td><td><code>1</code></td><td>M</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code>（<code>IP-S1610</code>，25 测点）</td></tr>
+<tr><td>近指腹</td><td><code>2</code></td><td>P</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code>（<code>IP-S1610</code>，25 测点）</td></tr>
 </tbody>
 </table>
 </div>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="900" height="590" alt="左手掌侧：每根手指从指尖向掌心依次是指尖 0（T）、中指腹 1（M）、近指腹 2（P）。" loading="lazy" decoding="async"><figcaption>图 4. 触觉模块排布示意（以左手掌侧为例；右手镜像对称，每根手指 ID 均为 0、1、2）。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="900" height="590" alt="左手掌侧：每根手指从指尖向掌心依次是指尖 0（T）、中指腹 1（M）、近指腹 2（P）。" loading="lazy" decoding="async"><figcaption>图 8. 触觉模块排布示意（以左手掌侧为例；右手镜像对称，每根手指 ID 均为 0、1、2）。</figcaption></figure>
 
-      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.2.'">
-<li>保持电机未使能，打开 <strong>Plot → Hand</strong>。若 S3 直连电脑 USB，点击 S3 <strong>Connect</strong> 并确认 <code>Rx age</code> 持续刷新。</li>
-<li>按指尖 <code>0</code> → 中指腹 <code>1</code> → 近指腹 <code>2</code> 顺序逐个轻触。<strong>预期：</strong>对应手指与指节亮起力箭头；收到 <code>FULL</code> 数据时同时显示点阵颜色与热力图。</li>
-<li>如果亮错位置或某块无反应，先检查线束顺序，再回 PaXini 上位机核对该模块 ID。</li>
-<li>如需留档验证，在 <strong>Save Data</strong> 勾选 <strong>05_tactile_full</strong>，查看 CSV 里对应 <code>finger_name</code> 和 <code>sensor_index</code> 是否有力值变化。</li>
+      <h4 id="set-paxini-tactile-ids" tabindex="-1"><span class="docs-number">2.2.1</span> 用 PaXini 上位机设置模块 ID</h4>
+
+      <ol class="docs-steps" data-depth="3" style="--step-prefix: '2.2.1.'">
+<li><strong>单块直连 USB 转接器。</strong>将<strong>单块</strong>触觉传感器通过线束接到 PaXini USB 转接器，再插到电脑 USB 口。<strong>不要</strong>把未改号的多个模块串联在同一转接器上（同 ID 会冲突，无法单独改号；若同时使用两个 USB 转接器，请记清各自的 <code>COM</code> 口）。 <a href="#example-paxini">图 8a ①</a></li>
+<li><strong>选对系列、型号并打开串口。</strong>打开 PaXini 官方上位机，顶部系列选择 <strong>Elite</strong>；右上角协议切换到 <strong>USB</strong>，在串口下拉框选择对应的 <code>COM</code> 口后点击 <strong>Open</strong>（绿灯亮起，下方会显示 <code>Firmware Version</code>）。在右侧型号栏选择对应型号：指尖选 <strong>DP-S2015</strong>，指腹选 <strong>IP-S1610</strong>。轻按传感器表面确认左侧测点云有响应，并留意 <strong>Module 0–7</strong> 指示条当前亮起的编号。 <a href="#example-paxini">图 8a ②③④</a></li>
+<li><strong>写入并保存目标模块 ID。</strong>点击右上角<strong>齿轮设置图标</strong>打开 <strong>Setting</strong> 弹窗，在 <strong>Module number setting</strong> 下拉框中按上表选择目标 ID——指尖 <code>DP-S2015</code> 选 <strong>0</strong>，中指腹 <code>IP-S1610</code> 选 <strong>1</strong>，近指腹 <code>IP-S1610</code> 选 <strong>2</strong>（<strong>不要照抄装配指南旧截图里的示例数字 2 和 0</strong>）。先点右侧 <strong>Setting</strong> 按钮写入，再点底部 <strong>Save</strong> 保存。 <a href="#example-paxini">图 8a ⑤⑥⑦</a></li>
+<li><strong>复核断电生效并分组贴标。</strong>关闭 <code>Setting</code> 弹窗，在主界面点 <strong>Close</strong> 后重新点 <strong>Open</strong>（或重插 USB 转接器），确认 <strong>Module 0–7</strong> 指示条亮在刚才设定的目标 ID 上。全部 15 块（5 组 <code>0 / 1 / 2</code>）设置完成后按手指分组标记，再按 <a href="assembly-guide.html#install-the-tactile-sensors">装配指南 §3.6.7</a> 装入手指并串联线束。 <a href="#example-paxini">图 8a ③④</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-paxini"><img src="../../assets/docs/desktop-software/guide-paxini.png" width="900" height="936" alt="PaXini GEN4 单块传感器接线、Elite 型号列表、当前编号与设置弹窗。指尖设 0，中指腹设 1，近指腹设 2。" loading="lazy" decoding="async"><figcaption>图 8a. PaXini GEN4 模块编号设置（截图拼合）。每次只接一块未改号的传感器①，选择型号②并打开 USB 串口③。示例中④亮起的 2 是改号前的读数，指尖目标 ID 为 0。点击齿轮⑤，先点 <strong>Setting</strong> ⑥ 写入，再点 <strong>Save</strong> ⑦ 保存。关闭并重新打开串口③，确认 Module 指示条④亮起目标编号。</figcaption></figure>
+
+      <h4 id="verify-tactile-mapping" tabindex="-1"><span class="docs-number">2.2.2</span> 在 MM-Hand 控制台中验证映射</h4>
+
+      <ol class="docs-steps" data-depth="3" style="--step-prefix: '2.2.2.'">
+<li>保持电机未使能，打开 <strong>Plot → Hand</strong>。若用<a href="#example-ports">图 2a ①</a> 的 USB 口将 S3 直连电脑，点击 S3 <strong>Connect</strong> 并确认 <code>Rx age</code> 持续刷新。 <a href="#example-touch">图 9 ①</a></li>
+<li>按指尖 <code>0</code> → 中指腹 <code>1</code> → 近指腹 <code>2</code> 顺序逐个轻触。<strong>预期：</strong>对应手指与指节显示红色合力线；收到 <code>FULL</code> 数据时同时显示点阵颜色与热力图。 <a href="#example-touch">图 9 ②③④</a></li>
+<li>如果亮错位置或某块无反应，先检查线束串联顺序与 S3 接线，再拆回 PaXini 上位机按 <a href="#set-paxini-tactile-ids">§2.2.1</a> 核对是否有同指重号或 ID 设反。</li>
+<li>如需留档验证，在 <strong>Save Data</strong> 勾选 <strong>05_tactile_full</strong>，查看 CSV 里对应 <code>finger_name</code> 和 <code>sensor_index</code> 是否有力值变化。 <a href="#example-touch">图 9 ⑤</a></li>
+</ol>
+
+      <figure class="docs-figure" id="example-touch"><img src="../../assets/docs/desktop-software/guide-touch.webp" width="900" height="519" alt="S3 板与食指指尖受力示例（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 9. S3 板与食指指尖受力示例（软件数据为模拟值）。① S3 连接　② Tactile FULL 状态　③ 红色合力线　④ 测点和热力图　⑤ 保存数据。压力超过显示阈值才会出现合力线，松开后合力线和热力图消失，测点恢复灰色。</figcaption></figure>
 
       <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-number">3</span> 标定</h2>
 
@@ -357,57 +378,67 @@ python run.py
 
       <h3 id="capture-the-joint-endpoints" tabindex="-1"><span class="docs-number">3.1</span> 手动采集关节上下限</h3>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-joint-calibration.png" width="820" height="356" alt="关节标定页。图中展开的是拇指组，其余手指布局相同。" loading="lazy" decoding="async"><figcaption>图 5. 关节标定页（图中展开拇指组，其余手指布局相同）。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-joint-calibration.png" width="820" height="356" alt="关节标定页。图中展开的是拇指组，其余手指布局相同。" loading="lazy" decoding="async"><figcaption>图 10. 关节标定页（图中展开拇指组，其余手指布局相同）。</figcaption></figure>
 
       <p>1 工具栏（Load / Clear Manual / Release tendons） · 2 Manual 计数 · 3 手指分组勾选 · 4 关节行（勾选、名称、UNKNOWN、Raw） · 5 Manual Min / Set Min · 6 Manual Max / Set Max · 7 手动行程、URDF 行程与 JSON 状态。</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.1.'">
 <li>打开 <strong>Calibration → Joint Calibration</strong>，逐个关节采集。先用手轻拨关节，确认 <strong>Raw</strong> 读数有变化；若读数不变，先查编码器与接线。</li>
-<li>将关节拨到 <strong>URDF 最小角度</strong>机械限位并点 <strong>Set Min</strong>，再拨到 <strong>URDF 最大角度</strong>机械限位并点 <strong>Set Max</strong>。</li>
-<li>相等或反向的上下限会被自动拒绝。对比 <strong>Manual Span</strong> 与 <strong>URDF Span</strong>，如有 <code>OFFSET</code> 告警，先排查再进行电机自动标定。</li>
-<li>全部完成直至显示 <code>Manual: 21/21</code>。常规标定不要点 <strong>Release Tendons</strong>——它会驱动机构并清空电机标定与多圈锚点。</li>
+<li>轻拨关节至 <strong>URDF 最小角度</strong>机械限位，保持该姿态，在对应关节行点 <strong>Set Min</strong>。再拨到最大角度机械限位，保持并点 <strong>Set Max</strong>。 <a href="#example-joint">图 11 ①②</a></li>
+<li>相等或反向的上下限会被自动拒绝。对比 <strong>Manual Span</strong> 与 <strong>URDF Span</strong>，如有 <code>OFFSET</code> 告警，先排查再进行电机自动标定。 <a href="#example-joint">图 11 ③</a></li>
+<li>全部完成直至显示 <code>Manual: 21/21</code>。常规标定不要点 <strong>Release Tendons</strong>——它会驱动机构并清空电机标定与多圈锚点。 <a href="#example-joint">图 11 ④</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-joint"><img src="../../assets/docs/desktop-software/guide-joint.webp" width="900" height="797" alt="关节最小限位 Set Min（左）与最大限位 Set Max（右）（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 11. 关节最小限位 Set Min（左）与最大限位 Set Max（右）（软件数据为模拟值）。① 保持在最小限位，点击 Set Min　② 保持在最大限位，点击 Set Max　③ 对比行程　④ 核对完成数。软件以食指 PIP（J14）为例。到达止挡即停，切勿硬掰。</figcaption></figure>
 
       <h3 id="refine-fingertip-contact-optional" tabindex="-1"><span class="docs-number">3.2</span> 触觉标定（可选）</h3>
 
       <p>常规标定可跳过本节，直接进入 <a href="#run-the-motor-sweep">电机自动标定</a>。如需进行双指尖触觉标定，请将 S3 通过 USB 接入电脑并确认 <code>Rx age</code> 持续刷新。</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-contact-calibration.png" width="900" height="523" alt="触觉标定页：触觉置零、记录滑动、求解、保存。" loading="lazy" decoding="async"><figcaption>图 6. 触觉标定页：触觉置零、记录滑动、求解并保存。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-contact-calibration.png" width="900" height="523" alt="触觉标定页：触觉置零、记录滑动、求解、保存。" loading="lazy" decoding="async"><figcaption>图 12. 触觉标定页：触觉置零、记录滑动、求解并保存。</figcaption></figure>
 
       <p>1 触觉置零 · 2 开始 / 停止 / 删除记录 · 3 求解 / 保存 / 清空 · 4 修正项勾选 · 5 前置条件 · 6 已录样本 · 7 3D 姿态预览。</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.2.'">
-<li>打开 <strong>Calibration → Contact Calibration</strong>。指尖悬空无受力时，点 <strong>Tactile sensor force zeroing</strong>，再点 <strong>Start recording</strong>，静止约 2 秒等待显示 <code>Dual tactile · Ready</code>。</li>
-<li>让两块指尖传感器轻贴并相对滑动约 1 cm 后抬起，看到 <code>Trajectory N captured</code> 后点 <strong>Stop recording</strong>。</li>
-<li>勾选 <strong>Encoder correction (k/b)</strong>，点击 <strong>Solve</strong>；出现 <code>Fit complete</code> 后点 <strong>Save Contact Calibration</strong>，然后跑一次电机自动标定使修正生效。</li>
+<li>打开 <strong>Calibration → Contact Calibration</strong>。要保存整手标定，请选择 <strong>All fingers</strong>。两指尖悬空且不接触任何物体时，点 <strong>Tactile sensor force zeroing</strong>。 <a href="#example-contact">图 13 ①</a></li>
+<li>让两块指尖传感器正面轻贴，平稳滑动约 1 cm 后抬起，确认显示 <code>Trajectory N captured</code>。若界面有录制按钮，接触前先点 <strong>Start recording</strong> 并等待 <code>Ready</code>，采集后点 <strong>Stop recording</strong>。 <a href="#example-contact">图 13 ②</a></li>
+<li>勾选 <strong>Encoder correction (k/b)</strong>，点击 <strong>Solve</strong> 并核对拟合结果。整手标定时点 <strong>Save Contact Calibration</strong>，再执行电机自动标定使修正生效。 <a href="#example-contact">图 13 ③</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-contact"><img src="../../assets/docs/desktop-software/guide-contact.png" width="900" height="342" alt="滑动轨迹自动采集与拟合结果（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 13. 滑动轨迹自动采集与拟合结果（软件数据为模拟值）。① 双指尖悬空置零　② 确认已捕获轨迹　③ 查看拟合前后的间隙和通过数。图中的双指实验仅导出文件，不会更新当前标定。</figcaption></figure>
 
       <h3 id="run-the-motor-sweep" tabindex="-1"><span class="docs-number">3.3</span> 电机自动标定</h3>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-motor-calibration.png" width="900" height="523" alt="电机自动标定页：含每关节端点、ABS 限位、回位偏移和行程不足。" loading="lazy" decoding="async"><figcaption>图 7. 电机自动标定页：自动扫掠结果、ABS 限位、回位偏移与行程不足。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-motor-calibration.png" width="900" height="523" alt="电机自动标定页：含每关节端点、ABS 限位、回位偏移和行程不足。" loading="lazy" decoding="async"><figcaption>图 14. 电机自动标定页：自动扫掠结果、ABS 限位、回位偏移与行程不足。</figcaption></figure>
 
       <p>1 Load Joint &amp; Motor Calibration · 2 Calibrate Selected / Calibrate All · 3 已选数量 · 4 手指分组与关节勾选 · 5 Motor / ABS / Load 表 · 6 Auto Min/Max/Span 与限位/偏移/行程。</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.3.'">
 <li>确认 P4 在线且空闲、<code>Manual: 21/21</code> 已完成、控制参数状态为 <code>APPLIED</code>。</li>
 <li>清空手部行程空间，随时准备按 <strong>■ STOP</strong>。打开 <strong>Calibration → Motor Calibration</strong>，勾选关节点击 <strong>Calibrate Selected</strong>（整手点 <strong>Calibrate All</strong>），关节会自动完成扫掠。</li>
-<li><strong>预期：</strong>显示 <code>READY 21/21</code>、<code>Motor multi-turn position: KNOWN</code>，且无 <code>FAILED</code> 行。若有失败项，先看 <strong>Errors</strong> 排查原因再重试。</li>
+<li><strong>预期：</strong>显示 <code>READY 21/21</code>、<code>Motor multi-turn position: KNOWN</code>，且无 <code>FAILED</code> 行。若有失败项，先看 <strong>Errors</strong> 排查原因再重试。 <a href="#example-motor">图 15 ①②③④⑤</a></li>
 <li>将 <code>calibration_bundle.mmcal.json</code>（默认在 <code>desktop/resources/config</code>）备份到仓库目录之外。</li>
 </ol>
 
+      <figure class="docs-figure" id="example-motor"><img src="../../assets/docs/desktop-software/guide-motor.png" width="900" height="567" alt="自动扫掠通过与独立的错误示例（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 15. 自动扫掠通过与独立的错误示例（软件数据为模拟值）。① 整手标定和多圈状态　② 关节就绪　③ 电机读数　④ 自动端点与偏差　⑤ 历史错误。Return offset ≥ 350 或 Travel shortfall ≥ 300 counts 会触发告警。</figcaption></figure>
+
       <h3 id="restore-a-saved-calibration" tabindex="-1"><span class="docs-number">3.4</span> 恢复已有标定</h3>
 
-      <p>确认 P4 在线且空闲后，点击 <strong>Load Joint &amp; Motor Calibration</strong>，选择该手对应的 <code>.mmcal.json</code>，核对校验范围后点 <strong>Load to P4</strong>。旧标定包会自动备份到数据目录的 <code>backups/</code> 下。</p>
+      <p>确认 P4 在线且空闲后，点击 <strong>Load Joint &amp; Motor Calibration</strong>，选择该手对应的 <code>.mmcal.json</code>，核对校验范围后点 <strong>Load to P4</strong>。旧标定包会自动备份到数据目录的 <code>backups/</code> 下。 <a href="#example-import">图 16 ②③④①</a></p>
+
+      <figure class="docs-figure" id="example-import"><img src="../../assets/docs/desktop-software/guide-import.png" width="900" height="609" alt="标定包校验预览（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 16. 标定包校验预览（软件数据为模拟值）。① 数据目录　② 文件选择　③ 校验范围与结果　④ Load to P4。选中文件后自动校验，出现 Validation: Passed 后才能写入。</figcaption></figure>
 
       <h2 id="replay" tabindex="-1"><span class="docs-number">4</span> Replay 回放</h2>
 
       <p>标定完成后，先用 <strong>Replay</strong> 回放一段录制轨迹，确认整手运动顺畅无误，再切到实时控制或遥操作。</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '4.'">
-<li>固定好灵巧手，清空全部手指行程，保持 <strong>■ STOP</strong> 随时可点。</li>
-<li>打开 <strong>Replay</strong> 控件，加载 <code>logs/recordings_*/</code> 下的录制 CSV，勾选需要回放的关节。</li>
-<li>开始回放并观察动作；如有异常或卡顿，立刻点 <strong>■ STOP</strong>。</li>
+<li>固定好灵巧手，清空全部手指行程，保持 <strong>■ STOP</strong> 随时可点。 <a href="#example-replay">图 17 ⑦</a></li>
+<li>打开 <strong>Control → Replay</strong>，点 <strong>Import CSV</strong>，从 <code>logs/recordings_*/</code> 选择录制文件后自动导入。点 <strong>Close</strong>，核对帧数、时长和告警，再勾选要回放的关节。 <a href="#example-replay">图 17 ①③④</a></li>
+<li>开始回放并观察动作；如有异常或卡顿，立刻点 <strong>■ STOP</strong>。 <a href="#example-replay">图 17 ②⑤⑥⑦</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-replay"><img src="../../assets/docs/desktop-software/guide-replay.png" width="900" height="622" alt="勾选食指关节后的 CSV 回放（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 17. 勾选食指关节后的 CSV 回放（软件数据为模拟值）。① 导入 CSV　② 播放　③ 文件信息和告警　④ 关节选择　⑤ 目标与误差　⑥ 帧数与进度　⑦ 急停。点击 Play 会驱动实体手。</figcaption></figure>
 
       <p><strong>注意：</strong>Replay 会主动驱动实体手，运行时不要将手或线束放在行程范围内。</p>
 
@@ -415,7 +446,7 @@ python run.py
 
       <p>在 <strong>Feedback Control</strong> 中使能已标定关节，按目标角度进行闭环控制并实时观察编码器反馈。</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-feedback-control.png" width="900" height="376" alt="反馈控制页：顶部按钮和一个完整关节行（CMC J20）。其余关节布局相同。" loading="lazy" decoding="async"><figcaption>图 8. 反馈控制页：顶部按钮与单个关节行（CMC J20）。其余关节布局相同。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-feedback-control.png" width="900" height="376" alt="反馈控制页：顶部按钮和一个完整关节行（CMC J20）。其余关节布局相同。" loading="lazy" decoding="async"><figcaption>图 18. 反馈控制页：顶部按钮与单个关节行（CMC J20）。其余关节布局相同。</figcaption></figure>
 
       <p>1 ENABLE Selected · 2 ENABLE All · 3 Send Selected · 4 ROS2 INPUT · 5 关节勾选 · 6 实时读数（Enc、Current、ROS2 Target、Raw、Control ABS） · 7 目标角度框与滑块（松开即发送） · 8 Send · 9 Min/Max 限位。</p>
 
@@ -482,11 +513,11 @@ python track.py --no-ros
 
       <p>在浏览器打开终端输出的网址，在 <strong>Input</strong> 下选 <code>mediapipe</code>、<code>wilor</code> 或 <code>manus</code>；用相机时再选摄像头，点 <strong>Connect</strong>。对着镜头伸手（或动一下已标定的手套），确认 3D 重定向模型能流畅跟随。</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/teleop-console-overview.png" width="900" height="506" alt="遥操作控制台：顶部连接栏、状态栏、手势相机和三维面板。" loading="lazy" decoding="async"><figcaption>图 9. 遥操作控制台：连接栏、状态栏、手势相机与三维面板。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/teleop-console-overview.png" width="900" height="506" alt="遥操作控制台：顶部连接栏、状态栏、手势相机和三维面板。" loading="lazy" decoding="async"><figcaption>图 19. 遥操作控制台：连接栏、状态栏、手势相机与三维面板。</figcaption></figure>
 
       <p>1 Input · 2 Camera · 3 Connect/Disconnect · 4 Palm camera · 5 Palm Connect · 6 ROS output · 7 状态栏 · 8 手势相机 · 9 掌心双目 · 10 输入手 · 11 重定向 MMHand。</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="520" height="390" alt="MediaPipe 成功识别示例。" loading="lazy" decoding="async"><figcaption>图 10. MediaPipe 21 点识别示例（图中为左手）。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="520" height="390" alt="MediaPipe 成功识别示例。" loading="lazy" decoding="async"><figcaption>图 20. MediaPipe 21 点识别示例（图中为左手）。</figcaption></figure>
 
       <h3 id="drive-the-tested-hand" tabindex="-1"><span class="docs-number">6.3</span> 通过 ROS 2 驱动灵巧手</h3>
 
@@ -508,10 +539,12 @@ python track.py
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '6.3.'">
 <li>打开两个页面。在核心控制台连接 P4；在跟踪界面连好输入源，确认 <strong>ROS output</strong> 已开启。</li>
-<li>固定好灵巧手、清空行程空间，尽量让输入手势接近实体手当前姿态。在 <strong>Control → Feedback Control</strong> 使能一个已标定关节，开启 <strong>ROS2 INPUT</strong>。</li>
-<li><strong>预期：</strong>小幅活动输入手时，<code>ROS2 Target</code> 与 <code>Current</code> 同步跟随。否则按 <strong>■ STOP</strong> 并排查 <a href="#ros-2">ROS 2</a>。</li>
+<li>固定好灵巧手、清空行程空间，尽量让输入手势接近实体手当前姿态。在 <strong>Control → Feedback Control</strong> 使能一个已标定关节，开启 <strong>ROS2 INPUT</strong>。 <a href="#example-ros">图 21 ②①</a></li>
+<li><strong>预期：</strong>小幅活动输入手时，<code>ROS2 Target</code> 与 <code>Current</code> 同步跟随。否则按 <strong>■ STOP</strong> 并排查 <a href="#ros-2">ROS 2</a>。 <a href="#example-ros">图 21 ③④</a></li>
 <li>结束时先按 <strong>■ STOP</strong>，在两个终端按 <code>Ctrl+C</code> 退出并断电。</li>
 </ol>
+
+      <figure class="docs-figure" id="example-ros"><img src="../../assets/docs/desktop-software/guide-ros.png" width="900" height="388" alt="单关节 ROS 2 遥操作跟随（软件数据为模拟值）" loading="lazy" decoding="async"><figcaption>图 21. 单关节 ROS 2 遥操作跟随（软件数据为模拟值）。① ROS2 INPUT 和 ② ENABLED 必须同时开启。③ 对比目标角度与当前角度。切换页签不会停止跟随，停机请按 ④ STOP。</figcaption></figure>
 
       <h2 id="agilex-arm-with-pico" tabindex="-1"><span class="docs-anchor-alias" id="4-agilex-arm-with-pico" aria-hidden="true"></span><span class="docs-number">7</span> AgileX 机械臂 + PICO</h2>
 
@@ -545,7 +578,7 @@ python run.py
 
       <h3 id="match-the-simulated-and-physical-base" tabindex="-1"><span class="docs-number">7.2</span> 核对仿真与实物基座朝向</h3>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-main-ui.png" width="860" height="645" alt="机械臂控制台：Connect Arms、ROS 2 输出、STOP、页签、状态栏、图例、系统日志。" loading="lazy" decoding="async"><figcaption>图 11. 机械臂控制台：1 Connect Arms、2 ROS 2 Output、3 STOP、4 页签、5 状态栏、6 图例、7 System Log。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-main-ui.png" width="860" height="645" alt="机械臂控制台：Connect Arms、ROS 2 输出、STOP、页签、状态栏、图例、系统日志。" loading="lazy" decoding="async"><figcaption>图 22. 机械臂控制台：1 Connect Arms、2 ROS 2 Output、3 STOP、4 页签、5 状态栏、6 图例、7 System Log。</figcaption></figure>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '7.2.'">
 <li>点击 <strong>STOP</strong>，直到显示 <code>System: STOPPED</code> 且出现 <strong>Start</strong> 按钮。</li>
@@ -553,13 +586,13 @@ python run.py
 <li>点击 <strong>Apply</strong>，确认 <strong>Arm Simulation</strong> 中的品红标记与实物电源口方向一致。</li>
 </ol>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-settings.png" width="860" height="645" alt="设置页：启动姿态、基座坐标、电源口朝向、应用、恢复默认。" loading="lazy" decoding="async"><figcaption>图 12. Settings：1 Startup Pose、2 Base Frames、3 Power Port Facing、4 Apply、5 Restore Defaults。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-settings.png" width="860" height="645" alt="设置页：启动姿态、基座坐标、电源口朝向、应用、恢复默认。" loading="lazy" decoding="async"><figcaption>图 23. Settings：1 Startup Pose、2 Base Frames、3 Power Port Facing、4 Apply、5 Restore Defaults。</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-orientation.png" width="820" height="445" alt="Front 和 Down 两种电源口朝向示意。" loading="lazy" decoding="async"><figcaption>图 13. Front / Down 电源口朝向示意图。启动前务必核对实物与品红标记。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-orientation.png" width="820" height="445" alt="Front 和 Down 两种电源口朝向示意。" loading="lazy" decoding="async"><figcaption>图 24. Front / Down 电源口朝向示意图。启动前务必核对实物与品红标记。</figcaption></figure>
 
       <h3 id="connect-follow-and-stop" tabindex="-1"><span class="docs-number">7.3</span> 连接、跟随与停止</h3>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-connect-dialog.png" width="820" height="615" alt="连接机械臂：机械臂列表、通道、连接/断开、关闭。" loading="lazy" decoding="async"><figcaption>图 14. Connect Arms：1 机械臂行、2 CAN 通道、3 Connect/Disconnect、4 Close。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-connect-dialog.png" width="820" height="615" alt="连接机械臂：机械臂列表、通道、连接/断开、关闭。" loading="lazy" decoding="async"><figcaption>图 25. Connect Arms：1 机械臂行、2 CAN 通道、3 Connect/Disconnect、4 Close。</figcaption></figure>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '7.3.'">
 <li>托住机械臂、清空启动路径、手边备好急停开关。打开 <strong>Connect Arms</strong>，选好机械臂与 CAN 通道后点 <strong>Connect</strong>。</li>
@@ -567,7 +600,7 @@ python run.py
 <li>缓慢移动手柄，确认实物与仿真运动方向一致；反馈卡顿时立即停止。</li>
 </ol>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-start-dialog.png" width="820" height="615" alt="启动对话框：提示、取消、启动。" loading="lazy" decoding="async"><figcaption>图 15. Start 对话框：1 提示信息、2 Cancel、3 Start。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/arm-start-dialog.png" width="820" height="615" alt="启动对话框：提示、取消、启动。" loading="lazy" decoding="async"><figcaption>图 26. Start 对话框：1 提示信息、2 Cancel、3 Start。</figcaption></figure>
 
       <p>点击 <strong>STOP</strong> 结束跟随（机械臂保持上电锁位）。退出进程前请先支撑机械臂。排查见 <a href="#arm-and-headset">机械臂与头显排查</a>。</p>
 
@@ -587,7 +620,7 @@ python run.py
 <tbody>
 <tr>
 <td>找不到 P4 设备</td>
-<td>Linux：查 <code>lsusb</code> / <code>ls /dev/ttyACM*</code>（原生 USB 为 <code>303a:1001</code>，CH343 烧录口为 <code>1a86:55d3</code>）与 <code>dialout</code> 权限。Windows：查“设备管理器 → 端口”并确认使用的是数据线。</td>
+<td>Linux：查 <code>lsusb</code> / <code>ls /dev/ttyACM*</code>（原生 USB 为 <code>303a:1001</code>，CH343 烧录口为 <code>1a86:55d3</code>）与 <code>dialout</code> 权限。Windows：查“设备管理器 → 端口”并确认使用的是数据线。<a href="#example-ports">图 2a ②③ 对照 P4 接口</a>。</td>
 </tr>
 <tr>
 <td>串口能打开但数据不刷新</td>
@@ -683,11 +716,11 @@ python run.py
 
       <p><strong>Plot → Hand</strong> 中灰色为当前姿态、浅绿为目标姿态，可叠加掌心画面与触觉数据；<strong>Plot → Curves</strong> 显示所选关节实测与目标曲线。</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-plot-hand.png" width="900" height="523" alt="Plot → Hand：灰色为当前姿态，浅绿为目标姿态，可选叠加掌心画面。" loading="lazy" decoding="async"><figcaption>图 16. Plot → Hand：灰色为当前姿态，浅绿为目标姿态，可选叠加掌心画面。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-plot-hand.png" width="900" height="523" alt="Plot → Hand：灰色为当前姿态，浅绿为目标姿态，可选叠加掌心画面。" loading="lazy" decoding="async"><figcaption>图 27. Plot → Hand：灰色为当前姿态，浅绿为目标姿态，可选叠加掌心画面。</figcaption></figure>
 
       <p>控制台启动时默认开始记录。如需调整记录表：<strong>Stop Recording → Save Data</strong>，勾选表后再点 <strong>Start Recording</strong>。文件写入 <code>logs/recordings_YYYYMMDD_HHMMSS_ffffff/</code>：</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-save-data-scope.png" width="900" height="523" alt="Save Data Scope：选要记录的 CSV 表后再开始记录。" loading="lazy" decoding="async"><figcaption>图 17. Save Data Scope：勾选要记录的 CSV 表后点 Start Recording。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-save-data-scope.png" width="900" height="523" alt="Save Data Scope：选要记录的 CSV 表后再开始记录。" loading="lazy" decoding="async"><figcaption>图 28. Save Data Scope：勾选要记录的 CSV 表后点 Start Recording。</figcaption></figure>
 
       <div class="docs-table-wrap"><table class="docs-table">
 <thead>
@@ -711,7 +744,7 @@ python run.py
 
       <p>打开 <strong>Settings → Diagnostics</strong>（或直接点击状态徽章）查看计数、问题详情与操作历史。</p>
 
-      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-diagnostics.png" width="900" height="523" alt="诊断页：问题列表、操作历史与运行时详情。" loading="lazy" decoding="async"><figcaption>图 18. 诊断页：问题列表、操作历史与运行时详情。</figcaption></figure>
+      <figure class="docs-figure"><img src="../../assets/docs/desktop-software/core-diagnostics.png" width="900" height="523" alt="诊断页：问题列表、操作历史与运行时详情。" loading="lazy" decoding="async"><figcaption>图 29. 诊断页：问题列表、操作历史与运行时详情。</figcaption></figure>
 
       <h3 id="versions-and-files" tabindex="-1"><span class="docs-number">8.5</span> 文件位置与端口</h3>
 

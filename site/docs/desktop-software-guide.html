@@ -152,7 +152,7 @@
 
       <p>What you need: an assembled MM-Hand (left or right) with its power supply, a USB data cable (not charge-only), and a <strong>Linux or Windows</strong> computer with Conda (<a href="https://github.com/conda-forge/miniforge#install">Miniforge</a> or Anaconda).</p>
 
-      <p><strong>Firmware note:</strong> keep the P4 (main controller) and S3 firmware matched to your core software revision. Feetech servos require firmware 3.10 or later.</p>
+      <p><strong>Firmware note:</strong> keep the P4 (main controller) and S3 firmware matched to your core software revision. Feetech servos require firmware 3.10 or later. See <a href="#example-ports">Figure 2a for flashing and debug ports</a>.</p>
 
       <h3 id="install-once" tabindex="-1"><span class="docs-number">1.1</span> Install once (Linux &amp; Windows)</h3>
 
@@ -186,15 +186,19 @@ python run.py
 
       <p>Open the URL printed in the terminal (default <code>http://localhost:8080</code>). Before a hand is connected, status badges show <code>UNKNOWN</code>.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-overview.png" width="1000" alt="MM-Hand console top bar, status badges, and tabs." height="139" loading="lazy" decoding="async"><figcaption>Figure 1. Console top bar: device pickers, Errors, Save Data, STOP. Screenshots were taken without a hand connected, so states show UNKNOWN.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-overview.png" width="1000" alt="MM-Hand console top bar, status badges, and tabs." height="139" loading="lazy" decoding="async"><figcaption>Figure 1. Console top bar: device pickers, Errors, Save Data, STOP. This screenshot shows the disconnected state (UNKNOWN).</figcaption></figure>
 
       <p>1 P4 device and Connect · 2 S3 device and Connect · 3 palm camera and Connect · 4 Errors · 5 Save Data · 6 STOP.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.2.'">
-<li>Support the hand, clear space around the fingers, and locate <strong>■ STOP</strong> in the top bar. Power on the hand and connect the USB data cable to the <strong>P4 native USB</strong> port.</li>
-<li>Pick the P4 serial port (<code>/dev/ttyACM*</code> on Linux or <code>COMx</code> on Windows) and click <strong>Connect</strong>. <strong>Expected:</strong> the button switches to <code>Disconnect</code> and <code>Online · Rx age</code> keeps updating. If not, check <a href="#connection-and-motion">Connection and motion</a>.</li>
+<li>Support the hand, clear space around the fingers, and locate <strong>■ STOP</strong> in the top bar. Power on the hand and connect the USB data cable to the <strong>P4 native USB</strong> port. Use the green carrier’s USB port. The black module’s CH343 port is for recovery flashing. <a href="#example-usb">Figure 2 ①②</a></li>
+<li>Pick the P4 serial port (<code>/dev/ttyACM*</code> on Linux or <code>COMx</code> on Windows) and click <strong>Connect</strong>. <strong>Expected:</strong> the button switches to <code>Disconnect</code> and <code>Online · Rx age</code> keeps updating. If not, check <a href="#connection-and-motion">Connection and motion</a>. <a href="#example-usb">Figure 2 ③④⑤⑥</a></li>
 <li>On a new hand, or after replacing motors, sensors, or tendons, complete <a href="#set-ids">Set IDs</a> and <a href="#calibrate-the-hand">Calibration</a> before normal control.</li>
 </ol>
+
+      <figure class="docs-figure" id="example-usb"><img src="../assets/docs/desktop-software/guide-usb.webp" width="900" height="496" alt="P4 USB ports and connection status (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 2. P4 USB ports and connection status (simulated console data). ① Native USB on the green carrier. ② CH343 recovery port on the black module. Check ③ the port, ④ Disconnect, ⑤ Rx age and ⑥ P4 status.</figcaption></figure>
+
+      <figure class="docs-figure" id="example-ports"><img src="../assets/docs/desktop-software/guide-ports.webp" width="900" height="534" alt="S3 USB-C on the left and P4 CH343 and native USB ports on the right" loading="lazy" decoding="async"><figcaption>Figure 2a. Flashing and debugging. Left: ① S3 native USB for flashing and USB Serial/JTAG. Right: the white cable connects to ② P4 CH343 for recovery flashing and UART diagnostics. For P4 control or JTAG debugging, move the cable to ③ on the green carrier.</figcaption></figure>
 
       <h3 id="move-one-joint-and-stop" tabindex="-1"><span class="docs-number">1.3</span> Move one joint and stop (Direct Control)</h3>
 
@@ -202,10 +206,12 @@ python run.py
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '1.3.'">
 <li>Open <strong>Control → Direct Control</strong>. Make sure the hand is supported and its fingers are clear.</li>
-<li>Pick <strong>one motor</strong> and send a small step relative to its current reading. Watch the physical finger move and confirm the motor responds smoothly in the expected direction.</li>
-<li>Click <strong>■ STOP</strong> right away if anything binds, moves the wrong way, or triggers a fault, then check <strong>Errors</strong>.</li>
+<li>Select one motor and click <strong>ENABLE Selected</strong>. Check the current reading. Use − or + to change the draft by one count, then click <strong>Send</strong>. Releasing the slider sends its value immediately. Verify smooth motion in the expected direction. <a href="#example-direct">Figure 3 ④①⑤⑥⑦</a></li>
+<li>Click <strong>■ STOP</strong> right away if anything binds, moves the wrong way, or triggers a fault, then check <strong>Errors</strong>. <a href="#example-direct">Figure 3 ⑧</a></li>
 <li>When done, click <strong>■ STOP</strong>, press <code>Ctrl+C</code> in the terminal, and power off the hand. Closing the browser tab alone leaves the console running.</li>
 </ol>
+
+      <figure class="docs-figure" id="example-direct"><img src="../assets/docs/desktop-software/guide-direct.png" width="900" height="561" alt="Single-motor test with M15 and the separate initialization prompt (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 3. Single-motor test with M15 and the separate initialization prompt (simulated console data). ① Enable selected, ② enable all, ③ send selected, ④ motor selection, ⑤ readings, ⑥ target slider, ⑦ step and send, ⑧ Errors and STOP. Without motor calibration, initialization sets all online motors to ABS 2048 and clears saved motor calibration.</figcaption></figure>
 
       <h2 id="set-ids" tabindex="-1"><span class="docs-anchor-alias" id="2-calibrate-the-hand" aria-hidden="true"></span><span class="docs-number">2</span> Set IDs</h2>
 
@@ -217,9 +223,7 @@ python run.py
 
       <p><strong>Do not connect all four buses at once when setting IDs.</strong> Work <strong>one BUS at a time</strong>: plug in a single servo bus harness, scan it, use <strong>Buzz</strong> to see which physical motor moves, assign its target ID, and confirm before moving to the next bus.</p>
 
-      <aside class="docs-note">
-        <p><strong>Board photos &amp; wiring diagram needed here.</strong> Insert labeled photos of the P4/servo distribution board showing <code>BUS0–BUS3</code> connectors and the hand's wiring harness map so builders can match physical cables to each bus before scanning.</p>
-      </aside>
+      <figure class="docs-figure" id="example-bus"><img src="../assets/docs/desktop-software/guide-bus.webp" width="900" height="726" alt="P4 and the 22-socket V1.5 distribution board with one servo lead connected" loading="lazy" decoding="async"><figcaption>Figure 4. P4 and the 22-socket V1.5 distribution board with one servo lead connected. ① P4 and XT60 power input. ② Socket groups as marked on the back, with XT60 at the bottom. ③ Single servo lead. Disconnect power before changing cables. Scan each group to identify its software BUS number. This layout applies only to the 22-socket board.</figcaption></figure>
 
       <p>The software only drives servos answering at IDs <code>0–26</code>. The dialog accepts values up to <code>252</code>, but anything above <code>26</code> is not mapped. A complete hand has 27 servos assigned uniquely to IDs <code>0–26</code>.</p>
 
@@ -255,15 +259,15 @@ python run.py
 <tr>
 <td>Assembly target ID</td>
 <td>Number shown in the in-app joint-motor diagram. Equals motor number <code>M</code>.</td>
-<td>Figure 3</td>
+<td>Figure 6</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-renumber-controls.png" width="900" alt="Renumber Motor controls." height="523" loading="lazy" decoding="async"><figcaption>Figure 2. Settings → Renumber Motor: scan buttons, warning, ID table header, and Buzz note. Rows appear after a scan.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-renumber-controls.png" width="900" alt="Renumber Motor controls." height="523" loading="lazy" decoding="async"><figcaption>Figure 5. Settings → Renumber Motor: scan buttons, warning, ID table header, and Buzz note. Rows appear after a scan.</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-joint-motor-ids.png" width="900" alt="In-app joint-motor designation diagram." height="506" loading="lazy" decoding="async"><figcaption>Figure 3. Joint-motor designation diagram from Settings → Renumber Motor. Numbers are target IDs; tendon labels map them to joints. BUS numbers are not shown.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-joint-motor-ids.png" width="900" alt="In-app joint-motor designation diagram." height="506" loading="lazy" decoding="async"><figcaption>Figure 6. Joint-motor designation diagram from Settings → Renumber Motor. Numbers are target IDs; tendon labels map them to joints. BUS numbers are not shown.</figcaption></figure>
 
       <p>The diagram matches the table below and <code>desktop/resources/config/robot_model.json</code>:</p>
 
@@ -304,14 +308,16 @@ python run.py
 </div>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.1.'">
-<li><strong>Isolate one BUS.</strong> Power down, connect only one servo bus to the board (starting with <code>BUS0</code>), then power on and connect P4. Open <strong>Settings → Renumber Motor</strong>.</li>
-<li><strong>Scan that bus.</strong> Click <strong>Scan (0–30)</strong>. If a servo is missing or might be at a factory/high ID, click <strong>Scan (0–253)</strong>.</li>
-<li><strong>Use Buzz to identify each motor.</strong> Hold <strong>Buzz</strong> on one row and watch which physical motor moves (~11.25° toward tendon release and back). Match it to Figure 3 and the table above.</li>
+<li><strong>Isolate one BUS.</strong> Power down, connect only one servo bus to the board, then power on and connect P4. Open <strong>Settings → Renumber Motor</strong>. <a href="#example-bus">Figure 4 ①②③</a></li>
+<li><strong>Scan that bus.</strong> Click <strong>Scan (0–30)</strong>. If a servo is missing or might be at a factory/high ID, click <strong>Scan (0–253)</strong>. <a href="#example-scan">Figure 7 ①②</a></li>
+<li><strong>Use Buzz to identify each motor.</strong> Hold <strong>Buzz</strong> on one row and watch which physical motor moves (~11.25° toward tendon release and back). Match it to Figure 6 and the table above. <a href="#example-scan">Figure 7 ⑦</a></li>
 <li><strong>Fix duplicates immediately.</strong> If more than one motor twitches on a single <strong>Buzz</strong>, they share the same BUS and ID. Power down, unplug all but one of those motors, assign its correct ID, then reconnect and repeat.</li>
-<li><strong>Assign target IDs and apply.</strong> Fill in <strong>New ID</strong> with the matching <code>M</code> number (<code>0–26</code>) and click <strong>Renumber All</strong>. Wait for <code>Motor IDs verified.</code></li>
-<li><strong>Rescan, record, and move to the next BUS.</strong> Run <strong>Scan (0–30)</strong> again to verify no duplicates or missing motors, jot down the BUS number for each motor, then power down and repeat for <code>BUS1</code>, <code>BUS2</code>, and <code>BUS3</code>.</li>
-<li><strong>Final full-hand scan.</strong> Power down, connect all four buses, power back on, and run <strong>Scan (0–30)</strong>. <strong>Expected:</strong> <code>Found 27 servos.</code>—one row per ID <code>0–26</code>, no duplicates.</li>
+<li><strong>Assign target IDs and apply.</strong> Fill in <strong>New ID</strong> with the matching <code>M</code> number (<code>0–26</code>) and click <strong>Renumber All</strong>. Wait for <code>Motor IDs verified.</code> <a href="#example-scan">Figure 7 ⑥③④</a></li>
+<li><strong>Rescan, record, and move to the next BUS.</strong> Run <strong>Scan (0–30)</strong> again to verify no duplicates or missing motors, jot down the BUS number for each motor, then power down and repeat for <code>BUS1</code>, <code>BUS2</code>, and <code>BUS3</code>. <a href="#example-scan">Figure 7 ⑤</a></li>
+<li><strong>Final full-hand scan.</strong> Power down, connect all four buses, power back on, and run <strong>Scan (0–30)</strong>. <strong>Expected:</strong> <code>Found 27 servos.</code>—one row per ID <code>0–26</code>, no duplicates. <a href="#example-scan">Figure 7 ④</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-scan"><img src="../assets/docs/desktop-software/guide-scan.png" width="900" height="480" alt="Single-bus scan, Buzz and ID verification (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 7. Single-bus scan, Buzz and ID verification (simulated console data). ① Standard scan, ② extended scan, ③ renumber, ④ status, ⑤ bus and current ID, ⑥ new ID, ⑦ Buzz. Hold Buzz for repeated motion and release to stop. A click alone does not sustain motion.</figcaption></figure>
 
       <ul>
 <li><strong>ID rules:</strong> integers <code>0–252</code>, unique across all four buses. Never assign <code>253</code> (reserved for temporary swaps).</li>
@@ -321,7 +327,7 @@ python run.py
 
       <h3 id="tactile-sensor-ids-and-mapping" tabindex="-1"><span class="docs-number">2.2</span> Tactile sensor IDs (PaXini tool)</h3>
 
-      <p>Each hand has 15 <strong>PaXini GEN4</strong> tactile modules (5 fingers × 3 modules). Set their IDs <strong>before</strong> installing or checking in the console using the <strong>PaXini host software</strong> and USB adapters—see <a href="assembly-guide.html#install-the-tactile-sensors">Assembly Guide §3.6.7 (Figures 95–97)</a> for adapter wiring and screenshots. The MM-Hand desktop console has no tactile ID editor.</p>
+      <p>Each hand has 15 <strong>PaXini GEN4</strong> tactile modules (5 fingers × 3 modules). Because all three modules on a finger share one bus and the MM-Hand desktop console has no tactile ID editor, you <strong>must</strong> set every module ID <strong>before</strong> mounting and daisy-chaining using the <strong>PaXini host software</strong> and USB adapter (wiring reference in <a href="assembly-guide.html#install-the-tactile-sensors">Assembly Guide §3.6.7, Figures 95–97</a>).</p>
 
       <p><strong>Same numbering on every finger: tip 0, middle pad 1, proximal pad 2.</strong> Numbers reset on every finger (thumb tip is <code>0</code>, not <code>12</code>).</p>
 
@@ -329,27 +335,42 @@ python run.py
 <thead>
 <tr>
 <th scope="col">Position</th>
-<th scope="col">ID</th>
+<th scope="col">Target ID</th>
 <th scope="col">Abbreviation</th>
-<th scope="col">Model</th>
+<th scope="col">Model (PaXini tool selection)</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>Tip</td><td><code>0</code></td><td>T</td><td><code>DP-S2015-Elite PXSR-STDDP03G</code> (52 points)</td></tr>
-<tr><td>Middle pad</td><td><code>1</code></td><td>M</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code> (25 points)</td></tr>
-<tr><td>Proximal pad</td><td><code>2</code></td><td>P</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code> (25 points)</td></tr>
+<tr><td>Tip</td><td><code>0</code></td><td>T</td><td><code>DP-S2015-Elite PXSR-STDDP03G</code> (<code>DP-S2015</code>, 52 points)</td></tr>
+<tr><td>Middle pad</td><td><code>1</code></td><td>M</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code> (<code>IP-S1610</code>, 25 points)</td></tr>
+<tr><td>Proximal pad</td><td><code>2</code></td><td>P</td><td><code>IP-S1610-Elite PXSR-STDIP03B</code> (<code>IP-S1610</code>, 25 points)</td></tr>
 </tbody>
 </table>
 </div>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="900" alt="Left palm tactile map: tip 0 (T), middle pad 1 (M), proximal pad 2 (P)." height="590" loading="lazy" decoding="async"><figcaption>Figure 4. Example tactile layout (left palm). Right hands mirror the fingers; IDs on every finger are always 0, 1, and 2.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-tactile-map.svg?v=0d3c33d0" width="900" alt="Left palm tactile map: tip 0 (T), middle pad 1 (M), proximal pad 2 (P)." height="590" loading="lazy" decoding="async"><figcaption>Figure 8. Example tactile layout (left palm). Right hands mirror the fingers; IDs on every finger are always 0, 1, and 2.</figcaption></figure>
 
-      <ol class="docs-steps" data-depth="2" style="--step-prefix: '2.2.'">
-<li>Keep motion disabled and open <strong>Plot → Hand</strong>. If connecting S3 directly over USB, click S3 <strong>Connect</strong> and verify <code>Rx age</code> updates.</li>
-<li>Touch one module lightly at a time (tip <code>0</code> → middle pad <code>1</code> → proximal pad <code>2</code> on each finger). <strong>Expected:</strong> the force arrow lights up on the matching finger and segment (plus per-point heatmap when <code>FULL</code> data is active).</li>
-<li>If the wrong finger/segment lights up or a module is silent, re-check the harness order and re-verify that module's ID in the PaXini tool.</li>
-<li>To log proof, enable <strong>05_tactile_full</strong> in <strong>Save Data</strong> and inspect <code>finger_name</code> and <code>sensor_index</code> in the CSV.</li>
+      <h4 id="set-paxini-tactile-ids" tabindex="-1"><span class="docs-number">2.2.1</span> Set module IDs in the PaXini host software</h4>
+
+      <ol class="docs-steps" data-depth="3" style="--step-prefix: '2.2.1.'">
+<li><strong>Connect one sensor to a PaXini USB adapter.</strong> Plug a <strong>single</strong> tactile sensor into the PaXini USB adapter and connect it to your PC. Do <strong>not</strong> daisy-chain unnumbered sensors onto one adapter—duplicate IDs collide and cannot be renumbered separately (if using two adapters at once, track which <code>COM</code> port belongs to each). <a href="#example-paxini">Figure 8a ①</a></li>
+<li><strong>Select the series, sensor model, and open the port.</strong> Launch the PaXini host software. Choose <strong>Elite</strong> in the top bar, switch the protocol selector to <strong>USB</strong>, pick the adapter’s <code>COM</code> port, and click <strong>Open</strong> (the indicator turns green and <code>Firmware Version</code> appears below). Select the matching model in the model list: <strong>DP-S2015</strong> for a fingertip sensor or <strong>IP-S1610</strong> for a finger-pad sensor. Lightly press the sensor face to confirm the taxel point cloud responds, and note which number lights up on the <strong>Module 0–7</strong> strip. <a href="#example-paxini">Figure 8a ②③④</a></li>
+<li><strong>Write and save the target module ID.</strong> Click the <strong>gear icon</strong> in the upper-right corner to open the <strong>Setting</strong> dialog. Under <strong>Module number setting</strong>, pick the target ID for that sensor’s position—<strong>0</strong> for fingertip <code>DP-S2015</code>, <strong>1</strong> for middle pad <code>IP-S1610</code>, or <strong>2</strong> for proximal pad <code>IP-S1610</code> (<strong>do not copy the sample dropdown numbers 2 and 0 shown in the Assembly Guide screenshots</strong>). Click <strong>Setting</strong> beside the dropdown, then click <strong>Save</strong> at the bottom. <a href="#example-paxini">Figure 8a ⑤⑥⑦</a></li>
+<li><strong>Verify persistence and label by finger.</strong> Close the <code>Setting</code> dialog, click <strong>Close</strong> then <strong>Open</strong> (or unplug and replug the USB adapter), and check that the <strong>Module 0–7</strong> strip now highlights your target ID. Repeat for all 15 modules (five sets of <code>0 / 1 / 2</code>), label each finger’s set, then mount and daisy-chain them following <a href="assembly-guide.html#install-the-tactile-sensors">Assembly Guide §3.6.7</a>. <a href="#example-paxini">Figure 8a ③④</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-paxini"><img src="../assets/docs/desktop-software/guide-paxini.png" width="900" height="936" alt="PaXini GEN4 USB adapter, Elite model list, module indicator and Setting dialog. Target IDs are 0 for the tip, 1 for the middle pad and 2 for the proximal pad." loading="lazy" decoding="async"><figcaption>Figure 8a. PaXini GEN4 ID setup (composite screenshots). Connect one unnumbered sensor at a time ①. Select the model ② and open the USB port ③. In this example, the current ID is 2 ④ and the fingertip target is 0. Open the gear menu ⑤, click <strong>Setting</strong> ⑥, then <strong>Save</strong> ⑦. Reopen the port ③ and verify the new ID on the Module strip ④.</figcaption></figure>
+
+      <h4 id="verify-tactile-mapping" tabindex="-1"><span class="docs-number">2.2.2</span> Verify tactile mapping in the MM-Hand console</h4>
+
+      <ol class="docs-steps" data-depth="3" style="--step-prefix: '2.2.2.'">
+<li>Keep motion disabled and open <strong>Plot → Hand</strong>. If connecting S3 directly over USB (<a href="#example-ports">Figure 2a ①</a>), click S3 <strong>Connect</strong> and verify <code>Rx age</code> updates. <a href="#example-touch">Figure 9 ①</a></li>
+<li>Touch one module lightly at a time (tip <code>0</code> → middle pad <code>1</code> → proximal pad <code>2</code> on each finger). <strong>Expected:</strong> the red force indicator appears on the matching finger and segment (plus per-point heatmap when <code>FULL</code> data is active). <a href="#example-touch">Figure 9 ②③④</a></li>
+<li>If the wrong finger/segment lights up or a module is silent, check the daisy-chain harness order and S3 wiring, then re-verify in the PaXini tool (<a href="#set-paxini-tactile-ids">§2.2.1</a>) that no two modules on the finger share an ID or have swapped IDs.</li>
+<li>To log proof, enable <strong>05_tactile_full</strong> in <strong>Save Data</strong> and inspect <code>finger_name</code> and <code>sensor_index</code> in the CSV. <a href="#example-touch">Figure 9 ⑤</a></li>
+</ol>
+
+      <figure class="docs-figure" id="example-touch"><img src="../assets/docs/desktop-software/guide-touch.webp" width="900" height="519" alt="S3 board and index fingertip force feedback (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 9. S3 board and index fingertip force feedback (simulated console data). ① S3 connection, ② Tactile FULL status, ③ resultant force, ④ taxels and heatmap, ⑤ Save Data. The red line appears above the display threshold. Release pressure to clear the force and heatmap.</figcaption></figure>
 
       <h2 id="calibrate-the-hand" tabindex="-1"><span class="docs-number">3</span> Calibration</h2>
 
@@ -357,57 +378,67 @@ python run.py
 
       <h3 id="capture-the-joint-endpoints" tabindex="-1"><span class="docs-number">3.1</span> Manually capture joint limits</h3>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-joint-calibration.png" width="820" alt="Joint Calibration detail: toolbar and the Thumb group." height="356" loading="lazy" decoding="async"><figcaption>Figure 5. Joint Calibration detail (Thumb group shown; all other fingers use the same layout).</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-joint-calibration.png" width="820" alt="Joint Calibration detail: toolbar and the Thumb group." height="356" loading="lazy" decoding="async"><figcaption>Figure 10. Joint Calibration detail (Thumb group shown; all other fingers use the same layout).</figcaption></figure>
 
       <p>1 toolbar (Load / Clear Manual / Release tendons) · 2 Manual count · 3 finger group checkbox · 4 joint row (checkbox, joint name, UNKNOWN, Raw) · 5 Manual Min / Set Min · 6 Manual Max / Set Max · 7 manual span, URDF span, and JSON status.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.1.'">
 <li>Open <strong>Calibration → Joint Calibration</strong> and work one joint at a time. Move the joint gently by hand and verify <strong>Raw</strong> changes. If it stays flat, check the encoder and wiring first.</li>
-<li>Move to the <strong>URDF minimum angle</strong> stop and click <strong>Set Min</strong>; move to the <strong>URDF maximum angle</strong> stop and click <strong>Set Max</strong>. Stop at the mechanical limits.</li>
-<li>Reversed or equal limits are rejected automatically. Compare <strong>Manual Span</strong> with <strong>URDF Span</strong> and fix any <code>OFFSET</code> warning before running automatic motor calibration.</li>
-<li>Continue until <code>Manual: 21/21</code>. Do not click <strong>Release Tendons</strong> during normal calibration—it moves the hand and clears motor calibration and multi-turn anchors.</li>
+<li>Gently move the joint to the <strong>URDF minimum angle</strong> stop. Hold it there and click <strong>Set Min</strong> on that joint’s row. Repeat at the maximum stop with <strong>Set Max</strong>. <a href="#example-joint">Figure 11 ①②</a></li>
+<li>Reversed or equal limits are rejected automatically. Compare <strong>Manual Span</strong> with <strong>URDF Span</strong> and fix any <code>OFFSET</code> warning before running automatic motor calibration. <a href="#example-joint">Figure 11 ③</a></li>
+<li>Continue until <code>Manual: 21/21</code>. Do not click <strong>Release Tendons</strong> during normal calibration—it moves the hand and clears motor calibration and multi-turn anchors. <a href="#example-joint">Figure 11 ④</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-joint"><img src="../assets/docs/desktop-software/guide-joint.webp" width="900" height="797" alt="Minimum (Set Min, left) and maximum (Set Max, right) joint stops (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 11. Minimum (Set Min, left) and maximum (Set Max, right) joint stops (simulated console data). ① Hold at the minimum stop and click Set Min. ② Hold at the maximum stop and click Set Max. ③ Compare spans. ④ Check the completed joint count. The console example uses index PIP (J14). Never force the joint past a stop.</figcaption></figure>
 
       <h3 id="refine-fingertip-contact-optional" tabindex="-1"><span class="docs-number">3.2</span> Tactile calibration (optional)</h3>
 
       <p>Skip to <a href="#run-the-motor-sweep">Automatic motor calibration</a> for standard calibration. For dual-tactile calibration, connect S3 over USB and confirm <code>Rx age</code> updates.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-contact-calibration.png" width="900" alt="Contact Calibration page." height="523" loading="lazy" decoding="async"><figcaption>Figure 6. Tactile/Contact Calibration: zero tactile sensors, record a slide, solve, and save.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-contact-calibration.png" width="900" alt="Contact Calibration page." height="523" loading="lazy" decoding="async"><figcaption>Figure 12. Tactile/Contact Calibration: zero tactile sensors, record a slide, solve, and save.</figcaption></figure>
 
       <p>1 tactile zeroing · 2 Start / Stop / Delete recording · 3 Solve / Save / Clear · 4 correction checkboxes · 5 required prerequisites · 6 recorded samples · 7 3D pose preview.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.2.'">
-<li>Open <strong>Calibration → Contact Calibration</strong>. With fingertips unloaded, click <strong>Tactile sensor force zeroing</strong>, then <strong>Start recording</strong>. Hold still ~2 s until <code>Dual tactile · Ready</code>.</li>
-<li>Slide two fingertip sensor faces ~1 cm against each other, then lift. Wait for <code>Trajectory N captured</code> and click <strong>Stop recording</strong>.</li>
-<li>Tick <strong>Encoder correction (k/b)</strong>, click <strong>Solve</strong>, wait for <code>Fit complete</code>, then click <strong>Save Contact Calibration</strong>. Run automatic motor calibration next to apply it.</li>
+<li>Open <strong>Calibration → Contact Calibration</strong>. Select <strong>All fingers</strong> to save a full-hand calibration. With both fingertips clear of all surfaces, click <strong>Tactile sensor force zeroing</strong>. <a href="#example-contact">Figure 13 ①</a></li>
+<li>Lightly touch the two fingertip sensors face to face, slide about 1 cm, then lift. Check for <code>Trajectory N captured</code>. On versions with recording buttons, click <strong>Start recording</strong> before contact, wait for <code>Ready</code>, then click <strong>Stop recording</strong> after capture. <a href="#example-contact">Figure 13 ②</a></li>
+<li>Select <strong>Encoder correction (k/b)</strong> and click <strong>Solve</strong>. Review the fit results. For full-hand calibration, click <strong>Save Contact Calibration</strong> and run motor calibration to apply the corrections. <a href="#example-contact">Figure 13 ③</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-contact"><img src="../assets/docs/desktop-software/guide-contact.png" width="900" height="342" alt="Automatic slide capture and fit results (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 13. Automatic slide capture and fit results (simulated console data). ① Zero unloaded fingertips. ② Check the captured trajectory count. ③ Compare the gap before and after fitting and check the pass counts. The two-finger experiment exports a file without updating active calibration.</figcaption></figure>
 
       <h3 id="run-the-motor-sweep" tabindex="-1"><span class="docs-number">3.3</span> Automatic motor calibration</h3>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-motor-calibration.png" width="900" alt="Motor Calibration page." height="523" loading="lazy" decoding="async"><figcaption>Figure 7. Motor Calibration: automatic sweep with endpoints, ABS limits, return offset, and travel shortfall.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-motor-calibration.png" width="900" alt="Motor Calibration page." height="523" loading="lazy" decoding="async"><figcaption>Figure 14. Motor Calibration: automatic sweep with endpoints, ABS limits, return offset, and travel shortfall.</figcaption></figure>
 
       <p>1 Load Joint &amp; Motor Calibration · 2 Calibrate Selected / Calibrate All · 3 selected count · 4 finger group and joint checkbox · 5 Motor / ABS / Load table · 6 Auto Min/Max/Span, ABS limits, Return offset, Travel shortfall.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '3.3.'">
 <li>Confirm P4 is online and idle, <code>Manual: 21/21</code> is complete, and control parameters show <code>APPLIED</code>.</li>
 <li>Clear the hand and keep <strong>■ STOP</strong> within reach. Open <strong>Calibration → Motor Calibration</strong>, select the joints, and click <strong>Calibrate Selected</strong> (or <strong>Calibrate All</strong>). Joints move automatically.</li>
-<li><strong>Expected:</strong> <code>READY 21/21</code>, <code>Motor multi-turn position: KNOWN</code>, and no <code>FAILED</code> rows. Open <strong>Errors</strong> to diagnose any failure before retrying.</li>
+<li><strong>Expected:</strong> <code>READY 21/21</code>, <code>Motor multi-turn position: KNOWN</code>, and no <code>FAILED</code> rows. Open <strong>Errors</strong> to diagnose any failure before retrying. <a href="#example-motor">Figure 15 ①②③④⑤</a></li>
 <li>Back up <code>calibration_bundle.mmcal.json</code> outside the repo (default folder: <code>desktop/resources/config</code>).</li>
 </ol>
 
+      <figure class="docs-figure" id="example-motor"><img src="../assets/docs/desktop-software/guide-motor.png" width="900" height="567" alt="Successful motor sweep and a separate error example (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 15. Successful motor sweep and a separate error example (simulated console data). ① Calibration and multi-turn status, ② joint readiness, ③ motor readings, ④ endpoints and deviations, ⑤ error history. Warnings start at 350 counts for return offset or 300 counts for travel shortfall.</figcaption></figure>
+
       <h3 id="restore-a-saved-calibration" tabindex="-1"><span class="docs-number">3.4</span> Restore a saved calibration</h3>
 
-      <p>Confirm P4 is online and idle, click <strong>Load Joint &amp; Motor Calibration</strong>, pick the hand's <code>.mmcal.json</code>, review validation scope, and click <strong>Load to P4</strong>. The previous bundle is copied to <code>backups/</code> in the data directory.</p>
+      <p>Confirm P4 is online and idle, click <strong>Load Joint &amp; Motor Calibration</strong>, pick the hand's <code>.mmcal.json</code>, review validation scope, and click <strong>Load to P4</strong>. The previous bundle is copied to <code>backups/</code> in the data directory. <a href="#example-import">Figure 16 ②③④①</a></p>
+
+      <figure class="docs-figure" id="example-import"><img src="../assets/docs/desktop-software/guide-import.png" width="900" height="609" alt="Calibration bundle validation preview (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 16. Calibration bundle validation preview (simulated console data). ① Data directory, ② file picker, ③ validation scope and result, ④ Load to P4. Selecting a file starts validation automatically. The button stays disabled until Validation: Passed appears.</figcaption></figure>
 
       <h2 id="replay" tabindex="-1"><span class="docs-number">4</span> Replay</h2>
 
       <p>After calibration, use <strong>Replay</strong> to verify recorded trajectories play back smoothly before switching to live control or teleoperation.</p>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '4.'">
-<li>Support the hand and clear its full travel. Keep <strong>■ STOP</strong> within reach.</li>
-<li>Open the <strong>Replay</strong> control, load a recorded CSV from <code>logs/recordings_*/</code>, and select the joints you want to replay.</li>
-<li>Start playback and watch the hand follow the recorded motion. Click <strong>■ STOP</strong> immediately if anything looks off or finishes unexpectedly.</li>
+<li>Support the hand and clear its full travel. Keep <strong>■ STOP</strong> within reach. <a href="#example-replay">Figure 17 ⑦</a></li>
+<li>In <strong>Control → Replay</strong>, click <strong>Import CSV</strong>. Select a recording from <code>logs/recordings_*/</code> to import it automatically. Click <strong>Close</strong>, check frame count, duration and warnings, then select the joints to replay. <a href="#example-replay">Figure 17 ①③④</a></li>
+<li>Start playback and watch the hand follow the recorded motion. Click <strong>■ STOP</strong> immediately if anything looks off or finishes unexpectedly. <a href="#example-replay">Figure 17 ②⑤⑥⑦</a></li>
 </ol>
+
+      <figure class="docs-figure" id="example-replay"><img src="../assets/docs/desktop-software/guide-replay.png" width="900" height="622" alt="CSV playback with the index finger selected (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 17. CSV playback with the index finger selected (simulated console data). ① Import CSV, ② Play, ③ recording details and warnings, ④ joint selection, ⑤ target and error, ⑥ frame and progress, ⑦ STOP. Play moves the physical hand.</figcaption></figure>
 
       <p><strong>Note:</strong> Replay actively moves the physical hand. Never leave fingers or cables in its travel path.</p>
 
@@ -415,7 +446,7 @@ python run.py
 
       <p>Use <strong>Feedback Control</strong> to enable calibrated joints and command joint angles directly with live encoder feedback.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-feedback-control.png" width="900" alt="Feedback Control detail: top buttons and the CMC joint row." height="376" loading="lazy" decoding="async"><figcaption>Figure 8. Feedback Control detail: top buttons and one joint row (CMC J20). Other joints share the same layout.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-feedback-control.png" width="900" alt="Feedback Control detail: top buttons and the CMC joint row." height="376" loading="lazy" decoding="async"><figcaption>Figure 18. Feedback Control detail: top buttons and one joint row (CMC J20). Other joints share the same layout.</figcaption></figure>
 
       <p>1 ENABLE Selected · 2 ENABLE All · 3 Send Selected · 4 ROS2 INPUT · 5 joint checkbox · 6 per-joint readouts (Enc, Current, ROS2 Target, Raw, Control ABS) · 7 Target field and slider (releasing the slider sends) · 8 Send · 9 Min/Max range.</p>
 
@@ -482,11 +513,11 @@ python track.py --no-ros
 
       <p>Open the printed URL, select <code>mediapipe</code>, <code>wilor</code>, or <code>manus</code> under <strong>Input</strong>, pick your camera if using vision, and click <strong>Connect</strong>. Show your palm (or move your calibrated glove) and verify the retargeted model tracks smoothly.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/teleop-console-overview.png" width="900" alt="MM-Hand Teleop console." height="506" loading="lazy" decoding="async"><figcaption>Figure 9. Teleop console: connection bar, status bar, gesture camera, and 3D panels.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/teleop-console-overview.png" width="900" alt="MM-Hand Teleop console." height="506" loading="lazy" decoding="async"><figcaption>Figure 19. Teleop console: connection bar, status bar, gesture camera, and 3D panels.</figcaption></figure>
 
       <p>1 Input · 2 Camera · 3 Connect/Disconnect · 4 Palm camera · 5 Palm Connect · 6 ROS output · 7 status bar · 8 gesture camera · 9 MMHand palm stereo · 10 input hand · 11 retargeted MMHand.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="520" alt="MediaPipe hand detection with a 21-point skeleton." height="390" loading="lazy" decoding="async"><figcaption>Figure 10. Example MediaPipe 21-point detection (left hand shown).</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/teleop-mediapipe-left-hand.png" width="520" alt="MediaPipe hand detection with a 21-point skeleton." height="390" loading="lazy" decoding="async"><figcaption>Figure 20. Example MediaPipe 21-point detection (left hand shown).</figcaption></figure>
 
       <h3 id="drive-the-tested-hand" tabindex="-1"><span class="docs-number">6.3</span> Drive the hand over ROS 2</h3>
 
@@ -508,10 +539,12 @@ python track.py
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '6.3.'">
 <li>Open both printed URLs. Connect P4 in the core console. In the tracking console, connect your input and confirm <strong>ROS output</strong> is active.</li>
-<li>Support the hand, clear its travel, and roughly match your input pose to the hand. In <strong>Control → Feedback Control</strong>, enable one calibrated joint and toggle on <strong>ROS2 INPUT</strong>.</li>
-<li><strong>Expected:</strong> <code>ROS2 Target</code> tracks small input motions and <code>Current</code> follows. If not, press <strong>■ STOP</strong> and check <a href="#ros-2">ROS 2</a>.</li>
+<li>Support the hand, clear its travel, and roughly match your input pose to the hand. In <strong>Control → Feedback Control</strong>, enable one calibrated joint and toggle on <strong>ROS2 INPUT</strong>. <a href="#example-ros">Figure 21 ②①</a></li>
+<li><strong>Expected:</strong> <code>ROS2 Target</code> tracks small input motions and <code>Current</code> follows. If not, press <strong>■ STOP</strong> and check <a href="#ros-2">ROS 2</a>. <a href="#example-ros">Figure 21 ③④</a></li>
 <li>To stop, press <strong>■ STOP</strong>, close both terminals with <code>Ctrl+C</code>, and power off.</li>
 </ol>
+
+      <figure class="docs-figure" id="example-ros"><img src="../assets/docs/desktop-software/guide-ros.png" width="900" height="388" alt="ROS 2 tracking on one enabled joint (simulated console data)" loading="lazy" decoding="async"><figcaption>Figure 21. ROS 2 tracking on one enabled joint (simulated console data). ① ROS2 INPUT and ② ENABLED must both be active. ③ Compare target and current angles. Switching tabs does not stop tracking. Press ④ STOP to stop the hand.</figcaption></figure>
 
       <h2 id="agilex-arm-with-pico" tabindex="-1"><span class="docs-anchor-alias" id="4-agilex-arm-with-pico" aria-hidden="true"></span><span class="docs-number">7</span> AgileX arm with PICO</h2>
 
@@ -545,7 +578,7 @@ python run.py
 
       <h3 id="match-the-simulated-and-physical-base" tabindex="-1"><span class="docs-number">7.2</span> Match the simulated and physical base</h3>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-main-ui.png" width="860" alt="Arm teleoperation main interface." height="645" loading="lazy" decoding="async"><figcaption>Figure 11. Arm console: 1 Connect Arms, 2 ROS 2 Output, 3 STOP, 4 tabs, 5 status bar, 6 legend, 7 System Log.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-main-ui.png" width="860" alt="Arm teleoperation main interface." height="645" loading="lazy" decoding="async"><figcaption>Figure 22. Arm console: 1 Connect Arms, 2 ROS 2 Output, 3 STOP, 4 tabs, 5 status bar, 6 legend, 7 System Log.</figcaption></figure>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '7.2.'">
 <li>Press <strong>STOP</strong> until <code>System: STOPPED</code> and the <strong>Start</strong> button appears.</li>
@@ -553,13 +586,13 @@ python run.py
 <li>Click <strong>Apply</strong> and confirm the magenta marker in <strong>Arm Simulation</strong> matches the real power port.</li>
 </ol>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-settings.png" width="860" alt="Arm Settings page." height="645" loading="lazy" decoding="async"><figcaption>Figure 12. Settings: 1 Startup Pose, 2 Base Frames, 3 Power Port Facing, 4 Apply, 5 Restore Defaults.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-settings.png" width="860" alt="Arm Settings page." height="645" loading="lazy" decoding="async"><figcaption>Figure 23. Settings: 1 Startup Pose, 2 Base Frames, 3 Power Port Facing, 4 Apply, 5 Restore Defaults.</figcaption></figure>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-orientation.png" width="820" alt="Front and Down power-port orientations." height="445" loading="lazy" decoding="async"><figcaption>Figure 13. Front and Down power-port orientations. Schematic only: check the real port and magenta marker before Start.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-orientation.png" width="820" alt="Front and Down power-port orientations." height="445" loading="lazy" decoding="async"><figcaption>Figure 24. Front and Down power-port orientations. Schematic only: check the real port and magenta marker before Start.</figcaption></figure>
 
       <h3 id="connect-follow-and-stop" tabindex="-1"><span class="docs-number">7.3</span> Connect, follow and stop</h3>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-connect-dialog.png" width="820" alt="Connect Arms dialog." height="615" loading="lazy" decoding="async"><figcaption>Figure 14. Connect Arms: 1 arm rows, 2 channel, 3 Connect/Disconnect, 4 Close.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-connect-dialog.png" width="820" alt="Connect Arms dialog." height="615" loading="lazy" decoding="async"><figcaption>Figure 25. Connect Arms: 1 arm rows, 2 channel, 3 Connect/Disconnect, 4 Close.</figcaption></figure>
 
       <ol class="docs-steps" data-depth="2" style="--step-prefix: '7.3.'">
 <li>Support the arm, clear its startup path, and keep the hardware E-stop in reach. Open <strong>Connect Arms</strong>, select the arm and CAN channel, and click <strong>Connect</strong>.</li>
@@ -567,7 +600,7 @@ python run.py
 <li>Move the controller slowly and verify real and simulated motion match. Stop immediately if feedback stalls.</li>
 </ol>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-start-dialog.png" width="820" alt="Start dialog." height="615" loading="lazy" decoding="async"><figcaption>Figure 15. Start dialog: 1 message, 2 Cancel, 3 Start.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/arm-start-dialog.png" width="820" alt="Start dialog." height="615" loading="lazy" decoding="async"><figcaption>Figure 26. Start dialog: 1 message, 2 Cancel, 3 Start.</figcaption></figure>
 
       <p>Press <strong>STOP</strong> to end following (holds arm powered). Support the arm before pressing <code>Ctrl+C</code>. Troubleshooting: <a href="#arm-and-headset">Arm and headset</a>.</p>
 
@@ -587,7 +620,7 @@ python run.py
 <tbody>
 <tr>
 <td>No P4 device</td>
-<td>Linux: check <code>lsusb</code> / <code>ls /dev/ttyACM*</code> (native USB <code>303a:1001</code>; CH343 flashing port <code>1a86:55d3</code>) and <code>dialout</code> group. Windows: check <em>Device Manager → Ports (COM &amp; LPT)</em> and the data cable.</td>
+<td>Linux: check <code>lsusb</code> / <code>ls /dev/ttyACM*</code> (native USB <code>303a:1001</code>; CH343 flashing port <code>1a86:55d3</code>) and <code>dialout</code> group. Windows: check <em>Device Manager → Ports (COM &amp; LPT)</em> and the data cable. <a href="#example-ports">Figure 2a ②③ shows both P4 ports</a>.</td>
 </tr>
 <tr>
 <td>Port opens but stays stale</td>
@@ -683,11 +716,11 @@ python run.py
 
       <p><strong>Plot → Hand</strong> shows current pose (grey) and target (light green), with optional palm stereo and tactile overlays. <strong>Plot → Curves</strong> plots measured vs. target angles.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-plot-hand.png" width="900" alt="Plot Hand page." height="523" loading="lazy" decoding="async"><figcaption>Figure 16. Plot → Hand: current pose in grey, target in light green, optional palm stereo feed.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-plot-hand.png" width="900" alt="Plot Hand page." height="523" loading="lazy" decoding="async"><figcaption>Figure 27. Plot → Hand: current pose in grey, target in light green, optional palm stereo feed.</figcaption></figure>
 
       <p>Recording starts with the console. To change saved tables: <strong>Stop Recording → Save Data</strong>, select tables, then <strong>Start Recording</strong>. Files write to <code>logs/recordings_YYYYMMDD_HHMMSS_ffffff/</code>:</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-save-data-scope.png" width="900" alt="Save Data Scope dialog." height="523" loading="lazy" decoding="async"><figcaption>Figure 17. Save Data Scope: choose CSV tables, then Start Recording.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-save-data-scope.png" width="900" alt="Save Data Scope dialog." height="523" loading="lazy" decoding="async"><figcaption>Figure 28. Save Data Scope: choose CSV tables, then Start Recording.</figcaption></figure>
 
       <div class="docs-table-wrap"><table class="docs-table">
 <thead>
@@ -711,7 +744,7 @@ python run.py
 
       <p>Open <strong>Settings → Diagnostics</strong> (or click any status badge) for counts, issues, and operation history.</p>
 
-      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-diagnostics.png" width="900" alt="Diagnostics page." height="523" loading="lazy" decoding="async"><figcaption>Figure 18. Diagnostics: issue list, Operation History, and raw runtime sections.</figcaption></figure>
+      <figure class="docs-figure"><img src="../assets/docs/desktop-software/core-diagnostics.png" width="900" alt="Diagnostics page." height="523" loading="lazy" decoding="async"><figcaption>Figure 29. Diagnostics: issue list, Operation History, and raw runtime sections.</figcaption></figure>
 
       <h3 id="versions-and-files" tabindex="-1"><span class="docs-number">8.5</span> Versions and files</h3>
 

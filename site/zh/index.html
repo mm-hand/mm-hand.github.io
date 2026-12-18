@@ -12,11 +12,12 @@
     self.ModelViewerElement = self.ModelViewerElement || {};
     self.ModelViewerElement.dracoDecoderLocation = '../assets/js/draco/';
   </script>
+  <link rel="preload" href="../assets/models/mmhand2.glb" as="fetch" crossorigin fetchpriority="low">
   <script type="module" src="../assets/js/model-viewer-local-v2.min.js"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=contact-nav">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=hero-preview">
   <link rel="alternate" hreflang="en" href="https://mm-hand.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://mm-hand.github.io/zh/">
-  <script type="module" src="../assets/js/videos.js?v=5"></script>
+  <script type="module" src="../assets/js/videos.js?v=6"></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -51,7 +52,7 @@
   <main>
     <section class="hero">
       <div class="hero-grid site-shell">
-        <div class="hero-copy-block reveal">
+        <div class="hero-copy-block">
           <h1><em>MM-Hand 1.5</em></h1>
           <p class="hero-copy">一款多模态、模块化、21 自由度的低成本灵巧手研究平台。完全开源，可自行制作。</p>
           <div class="hero-actions">
@@ -65,7 +66,7 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" data-delay="1">
+        <div class="hero-visual">
           <div class="model-orbit" aria-hidden="true"></div>
           <div class="model-glow" aria-hidden="true"></div>
           <div class="model-stage">
@@ -73,7 +74,7 @@
               <span><i></i> 交互式模型</span>
               <span>拖动以查看模型</span>
             </div>
-            <p class="model-status" data-model-status>正在加载 3D 模型&hellip;</p>
+            <div class="model-status" data-model-status><img src="../assets/models/mmhand2-preview.webp" fetchpriority="high" alt=""><span>正在加载 3D 模型&hellip;</span></div>
             <!-- 替换模型时：用 gltf-transform 做 Draco 压缩后覆盖 assets/models/mmhand2.glb，解码器在 assets/js/draco/。 -->
             <model-viewer class="hand-model" src="../assets/models/mmhand2.glb" alt="MM-Hand 灵巧机械手的交互式 3D 模型" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="7deg" interaction-prompt="none" loading="eager" reveal="auto" camera-orbit="0deg 75deg auto" field-of-view="29deg" shadow-intensity="1.2" shadow-softness="1" exposure="1.05"></model-viewer>
           </div>
@@ -123,15 +124,15 @@
           </div>
         </div>
         <div class="carousel-viewport reveal" data-delay="1"><div class="carousel-track" data-carousel-track>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-01.jpg" alt="MM-Hand 手势演示 1" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-02.jpg" alt="MM-Hand 手势演示 2" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-03.jpg" alt="MM-Hand 手势演示 3" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-04.jpg" alt="MM-Hand 手势演示 4" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-05.jpg" alt="MM-Hand 手势演示 5" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-06.jpg" alt="MM-Hand 手势演示 6" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-07.jpg" alt="MM-Hand 手势演示 7" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-08.jpg" alt="MM-Hand 手势演示 8" loading="lazy" decoding="async"></figure>
-          <figure class="gesture-slot"><img src="../assets/images/gesture-09.jpg" alt="MM-Hand 手势演示 9" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-01.webp" alt="MM-Hand 手势演示 1" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-02.webp" alt="MM-Hand 手势演示 2" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-03.webp" alt="MM-Hand 手势演示 3" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-04.webp" alt="MM-Hand 手势演示 4" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-05.webp" alt="MM-Hand 手势演示 5" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-06.webp" alt="MM-Hand 手势演示 6" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-07.webp" alt="MM-Hand 手势演示 7" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-08.webp" alt="MM-Hand 手势演示 8" loading="lazy" decoding="async"></figure>
+          <figure class="gesture-slot"><img data-src="../assets/images/gesture-09.webp" alt="MM-Hand 手势演示 9" loading="lazy" decoding="async"></figure>
         </div></div>
         <div class="carousel-footer"><div class="carousel-dots" data-carousel-dots></div><span>拖动查看更多</span></div>
       </div>
@@ -193,9 +194,9 @@
           <h2 id="grasp-gallery-heading" class="paper-section-title"><span class="heading-gradient"><span class="grasp-gallery-name">MM-Hand 1.6</span><br>即将推出</span></h2>
         </div>
         <div class="grasp-gallery-images">
-          <img src="../assets/images/mm-hand-1-6-human.png" alt="人手的背面" width="1005" height="1565" loading="lazy" decoding="async">
-          <img src="../assets/images/mm-hand-1-6-palm.png" alt="MM-Hand 1.6 的掌面与电子元件" width="1086" height="1449" loading="lazy" decoding="async">
-          <img src="../assets/images/mm-hand-1-6-weight.png" alt="放在电子秤上的 MM-Hand 1.6，读数为 305.49 g" width="1536" height="1024" loading="lazy" decoding="async">
+          <img src="../assets/images/mm-hand-1-6-human.webp" alt="人手的背面" width="1005" height="1565" loading="lazy" decoding="async">
+          <img src="../assets/images/mm-hand-1-6-palm.webp" alt="MM-Hand 1.6 的掌面与电子元件" width="1086" height="1449" loading="lazy" decoding="async">
+          <img src="../assets/images/mm-hand-1-6-weight.webp" alt="放在电子秤上的 MM-Hand 1.6，读数为 305.49 g" width="1536" height="1024" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -232,6 +233,6 @@
       <span>© <span data-current-year></span> HKU MMLAB</span>
     </div>
   </footer>
-  <script src="../assets/js/main-v3.js?v=site-i18n"></script>
+  <script src="../assets/js/main-v3.js?v=gallery-lazy"></script>
 </body>
 </html>

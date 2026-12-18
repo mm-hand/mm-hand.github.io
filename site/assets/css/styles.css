@@ -197,6 +197,9 @@ img { max-width: 100%; }
 .model-topline i { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
 .hand-model { position: relative; z-index: 3; display: block; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
 .model-status { position: absolute; z-index: 4; inset: 50% auto auto 50%; margin: 0; transform: translate(-50%, -50%); color: var(--cyan-soft); font-size: 12px; pointer-events: none; }
+.model-status:not(.error) { inset: 0; transform: none; }
+.model-status img { width: 100%; height: 100%; object-fit: contain; }
+.model-status span { position: absolute; inset: auto 0 0; text-align: center; }
 .model-status.loaded { display: none; }
 .model-status.error { max-width: 360px; color: #ff7c96; line-height: 1.6; text-align: center; }
 .model-orbit { position: absolute; z-index: 0; inset: 8% -9% -9% 7%; border: 1px solid rgba(0,231,240,.12); border-radius: 50%; transform: rotate(-18deg); }

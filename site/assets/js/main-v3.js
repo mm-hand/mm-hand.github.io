@@ -66,6 +66,24 @@ if (carousel) {
   const before = slides.slice(-2).map(copySlide);
   track.prepend(...before);
   track.append(...slides.slice(0, 5).map(copySlide));
+
+  // Detached carousel clones can fetch even lazy images before the gallery is visible.
+  function loadSlides() {
+    for (const img of track.querySelectorAll('img[data-src]')) {
+      img.src = img.dataset.src;
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const loader = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      loader.disconnect();
+      loadSlides();
+    }, { rootMargin: '400px 0px' });
+    loader.observe(viewport);
+  } else {
+    loadSlides();
+  }
+
   const first = before.length;
   const last = first + slides.length - 1;
   let position = first;

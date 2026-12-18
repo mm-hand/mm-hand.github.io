@@ -188,7 +188,7 @@ if ('IntersectionObserver' in window) {
       }
     }
     if (changed) refresh();
-  }, { rootMargin: '240px 0px' });
+  }, { rootMargin: document.querySelector('.hand-model') ? '0px' : '240px 0px' });
   for (const slot of players.keys()) observer.observe(slot);
 } else if (players.size) {
   for (const player of players.values()) active.add(player);
