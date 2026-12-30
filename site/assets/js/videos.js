@@ -2,7 +2,7 @@
 // Add a verified Bilibili embed as bilibili: { bvid: '…', page: 1, cid: '…' } (cid is optional).
 const isChinese = document.documentElement.lang.startsWith('zh');
 const videos = {
-  'promotional-film': { youtube: 'AgaGLTgmuiM', bilibili: { bvid: 'BV1fbCqzFEwq', page: 1 } },
+  'promotional-film': { youtube: 'OjnQdfWhJ3U', bilibili: { bvid: 'BV1SJ2uzVEpi', page: 1 } },
   'teleoperation-1': { youtube: '5gD8neGELpE', bilibili: { bvid: 'BV1fbCqzFE3Y', page: 1 } },
   'teleoperation-2': { youtube: 'T_N73eXVC64', bilibili: { bvid: 'BV1E4CqzaE6N', page: 1 } },
   'teleoperation-3': { youtube: 'KXA_4oH7z9o', bilibili: { bvid: 'BV1E4CqzaES7', page: 1 } },
